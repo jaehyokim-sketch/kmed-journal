@@ -25,6 +25,9 @@
   --jade-mid: #3AA88A;
   --amber:    #A05C00;
   --amber-lt: #FEF5E6;
+  --indigo:   #4F46E5;
+  --indigo-mid:#6366F1;
+  --indigo-lt:#EEF2FF;
   --tag-bg:   #E8F2FB;
   --tag-txt:  #1A5F96;
   --nav-w:    220px;
@@ -37,6 +40,7 @@
     --blue:#4AA0DC;--blue-mid:#5DB8F0;--blue-lt:#152840;
     --jade:#3DB890;--jade-lt:#112B22;--jade-mid:#3DB890;
     --amber:#CCA050;--amber-lt:#2C1E08;
+    --indigo:#818CF8;--indigo-mid:#A5B4FC;--indigo-lt:#1E1B4B;
     --tag-bg:#162840;--tag-txt:#4AA0DC;
   }
 }
@@ -116,6 +120,7 @@ body {
 .tool-card-accent.blue  { background:var(--blue); }
 .tool-card-accent.jade  { background:var(--jade); }
 .tool-card-accent.amber { background:var(--amber); }
+.tool-card-accent.indigo { background:var(--indigo); }
 .tool-card-body { padding:20px 22px; }
 .tool-card-head { display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px; }
 .tool-card-title-group {}
@@ -126,6 +131,7 @@ body {
 .tool-tag.blue  { background:var(--blue-lt);color:var(--blue); }
 .tool-tag.jade  { background:var(--jade-lt);color:var(--jade); }
 .tool-tag.amber { background:var(--amber-lt);color:var(--amber); }
+.tool-tag.indigo { background:var(--indigo-lt);color:var(--indigo); }
 .tool-card-name { font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:3px; }
 .tool-card-en { font-size:11.5px;color:var(--text-fnt); }
 .tool-card-links { display:flex;gap:8px;flex-shrink:0;align-items:flex-start;flex-wrap:wrap; }
@@ -140,6 +146,8 @@ body {
 .link-btn.jade-btn:hover  { background:var(--jade-mid); }
 .link-btn.amber-btn { background:var(--amber);color:#fff; }
 .link-btn.amber-btn:hover { filter:brightness(1.1); }
+.link-btn.indigo-btn { background:var(--indigo);color:#fff; }
+.link-btn.indigo-btn:hover { background:var(--indigo-mid); }
 .link-btn.secondary { background:var(--surf-alt);color:var(--text-sec);border:1px solid var(--border); }
 .link-btn.secondary:hover { border-color:var(--blue);color:var(--blue); }
 .tool-card-desc { font-size:13px;color:var(--text-sec);line-height:1.7;margin-bottom:14px; }
@@ -155,6 +163,7 @@ body {
 .chip-dot.blue  { background:var(--blue); }
 .chip-dot.jade  { background:var(--jade); }
 .chip-dot.amber { background:var(--amber); }
+.chip-dot.indigo { background:var(--indigo); }
 
 /* ─── File tree ─── */
 .file-tree {
@@ -165,6 +174,7 @@ body {
 .file-tree .dir   { color:var(--blue);font-weight:600; }
 .file-tree .jade  { color:var(--jade); }
 .file-tree .amber { color:var(--amber); }
+.file-tree .indigo { color:var(--indigo); }
 .file-tree .comment { color:var(--text-fnt);font-size:11.5px; }
 
 /* ─── Fn table ─── */
@@ -244,6 +254,10 @@ body {
     <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1a6 6 0 1 1 0 12A6 6 0 0 1 8 2zm0 1a5 5 0 1 0 0 10A5 5 0 0 0 8 3zm0 1a4 4 0 1 1 0 8A4 4 0 0 1 8 4zm-.5 2v2.5H6a.5.5 0 0 0 0 1h2a.5.5 0 0 0 .5-.5V6a.5.5 0 0 0-1 0z"/></svg>
     생체징후·위생관리
   </a>
+  <a class="nav-link" href="#studylog">
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"/><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+    학습일지 작성 가이드
+  </a>
 
   <div class="nav-divider"></div>
 
@@ -269,7 +283,7 @@ body {
   <div class="page-header" id="tools">
     <div class="page-eyebrow">원광대학교 한의과대학 경혈학교실 &amp; 침구의학교실</div>
     <h1 class="page-h1">경혈학-침구의학 연계 실습 포털</h1>
-    <p class="page-sub">실습일지 · 피험자 동의서 · 사전-사후 체크리스트 통합 접속 포털</p>
+    <p class="page-sub">실습일지 · 피험자 동의서 · 사전-사후 체크리스트 · 학습일지 작성 가이드 통합 접속 포털</p>
   </div>
 
   <!-- ─── 실습 도구 목록 ─── -->
@@ -280,7 +294,7 @@ body {
       </span>
       실습 도구 목록
     </h2>
-    <p class="prose" style="margin-bottom:20px;">아래 세 도구를 순서대로 활용하여 실습을 진행합니다. 브라우저만 있으면 별도 설치 없이 사용 가능합니다.</p>
+    <p class="prose" style="margin-bottom:20px;">아래 네 도구를 목적에 맞게 활용하여 실습 및 학습일지 작성을 진행합니다. 브라우저만 있으면 별도 설치 없이 사용 가능합니다.</p>
 
     <div class="tool-cards">
 
@@ -379,6 +393,37 @@ body {
         </div>
       </div>
 
+      <!-- ④ 경혈학 학습일지 작성 가이드 -->
+      <div class="tool-card" id="studylog">
+        <div class="tool-card-accent indigo"></div>
+        <div class="tool-card-body">
+          <div class="tool-card-head">
+            <div class="tool-card-title-group">
+              <div class="tool-tag indigo">④ 경혈학 학습일지 안내</div>
+              <div class="tool-card-name">경혈학 관련 교과목 학습일지 작성 가이드 (2026 개정판)</div>
+              <div class="tool-card-en">Acupoint Science Study Log Writing Guide · Claude Bernard 5-Step &amp; AI Ethics</div>
+            </div>
+            <div class="tool-card-links">
+              <a class="link-btn indigo-btn" href="study-log.html" target="_blank">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+                작성 가이드 열기
+              </a>
+            </div>
+          </div>
+          <p class="tool-card-desc">클로드 베르나르의 5단계 과학적 탐구학습 방법론과 AI 연구윤리 규범에 기반한 경혈학 교과목 학습일지 종합 안내서입니다. 표준 파일명·제출 규격, 4대 핵심 섹션 구성, 4대 표준 참고문헌 양식, AI 활용 허용·금지 범위 및 필수 투명성 선언문, 5단계 Gate 평가 기준, 제출 전 자가점검 체크리스트를 제공합니다.</p>
+          <div class="chip-row">
+            <div class="chip"><span class="chip-dot indigo"></span>표준 파일명·PDF 규격</div>
+            <div class="chip"><span class="chip-dot indigo"></span>4대 핵심 섹션 구성</div>
+            <div class="chip"><span class="chip-dot indigo"></span>클로드 베르나르 5단계</div>
+            <div class="chip"><span class="chip-dot indigo"></span>4대 표준 참고문헌 양식</div>
+            <div class="chip"><span class="chip-dot indigo"></span>AI 연구윤리·투명성 선언</div>
+            <div class="chip"><span class="chip-dot indigo"></span>5단계 Gate 평가 기준</div>
+            <div class="chip"><span class="chip-dot indigo"></span>제출 전 자가점검</div>
+            <div class="chip"><span class="chip-dot indigo"></span>FAQ · 부정행위 안내</div>
+          </div>
+        </div>
+      </div>
+
     </div><!-- /.tool-cards -->
 
     <div class="info-note" style="margin-top:20px;">
@@ -400,17 +445,19 @@ body {
       ├── <span style="color:var(--blue);font-weight:600;">index.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 포털 대문 (현재 파일)</span><br>
       ├── <span class="jade">checklist.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ① 피험자 동의서 및 사전-사후 체크리스트</span><br>
       ├── <span style="color:var(--blue);">group-journal.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ② 경혈학실습 &amp; 임상술기실습 일지</span><br>
-      └── <span class="amber">vitalsign_CNT.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ③ 생체징후 측정 &amp; 위생관리(CNT) 실습일지</span>
+      ├── <span class="amber">vitalsign_CNT.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ③ 생체징후 측정 &amp; 위생관리(CNT) 실습일지</span><br>
+      └── <span class="indigo">study-log.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ④ 경혈학 학습일지 작성 가이드 (2026 개정판)</span>
     </div>
 
     <div class="fn-table-wrap">
       <table class="fn-table" style="margin-top:14px;">
         <thead><tr><th>파일</th><th>역할</th><th>비고</th></tr></thead>
         <tbody>
-          <tr><td>index.html</td><td>포털 대문 — 세 도구 진입점, 사용 안내</td><td>현재 페이지</td></tr>
+          <tr><td>index.html</td><td>포털 대문 — 네 도구 진입점, 사용 안내</td><td>현재 페이지</td></tr>
           <tr><td>checklist.html</td><td>① 피험자 동의서 + 사전·사후 체크리스트 (3탭)</td><td>Vanilla JS, 외부 의존성 없음</td></tr>
           <tr><td>group-journal.html</td><td>② 조별 실습일지 본체 (섹션 1–5)</td><td>Vanilla JS, 외부 의존성 없음</td></tr>
           <tr><td>vitalsign_CNT.html</td><td>③ 생체징후 측정 (혈압·맥박수·체온·혈당) + 위생관리(CNT) 조별 실습일지</td><td>Vanilla JS, 외부 의존성 없음</td></tr>
+          <tr><td>study-log.html</td><td>④ 경혈학 관련 교과목 학습일지 작성 가이드 (클로드 베르나르 5단계 · AI 윤리 · 5단계 Gate 평가 기준)</td><td>단일 HTML 안내서</td></tr>
         </tbody>
       </table>
     </div>
@@ -433,7 +480,7 @@ body {
           <tr><td>기술 스택</td><td>단일 HTML 파일 · Vanilla JS · CSS · Google Fonts (외부 의존성 없음)</td></tr>
           <tr><td>브라우저 호환</td><td>Chrome, Edge, Safari, Firefox 최신 버전</td></tr>
           <tr><td>저장소</td><td>원광대학교 한의과대학 학술지 아카이브</td></tr>
-          <tr><td>GitHub Pages</td><td><a href="https://damjjaeng.github.io/kmed-journal/" target="_blank" style="color:var(--blue);">damjjaeng.github.io/kmed-journal</a></td></tr>
+          <tr><td>GitHub Pages</td><td><a href="https://jaehyokim-sketch.github.io/kmed-journal/" target="_blank" style="color:var(--blue);">jaehyokim-sketch.github.io/kmed-journal</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -450,7 +497,7 @@ function updateNav() {
   sections.forEach(sec => {
     if (sec.getBoundingClientRect().top <= 70) current = sec.id;
   });
-  const map = { 'tools': '#tools', 'tools-list': '#tools', 'vitalsign': '#vitalsign', 'journal': '#journal', 'checklist': '#checklist', 'structure': '#structure', 'dev': '#dev' };
+  const map = { 'tools': '#tools', 'tools-list': '#tools', 'vitalsign': '#vitalsign', 'journal': '#journal', 'checklist': '#checklist', 'studylog': '#studylog', 'structure': '#structure', 'dev': '#dev' };
   navLinks.forEach(link => {
     link.classList.toggle('active', link.getAttribute('href') === (map[current] || '#' + current));
   });
