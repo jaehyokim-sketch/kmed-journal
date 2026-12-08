@@ -28,6 +28,9 @@
   --indigo:   #4F46E5;
   --indigo-mid:#6366F1;
   --indigo-lt:#EEF2FF;
+  --celadon:  #3B6E5C;
+  --celadon-mid:#4F7F6E;
+  --celadon-lt:#E5F0EC;
   --tag-bg:   #E8F2FB;
   --tag-txt:  #1A5F96;
   --nav-w:    220px;
@@ -40,7 +43,10 @@
     --blue:#4AA0DC;--blue-mid:#5DB8F0;--blue-lt:#152840;
     --jade:#3DB890;--jade-lt:#112B22;--jade-mid:#3DB890;
     --amber:#CCA050;--amber-lt:#2C1E08;
+  --indigo:#818CF8;--indigo-mid:#A5B4FC;--indigo-lt:#1E1B4B;
+  --celadon:#6BB39B;--celadon-mid:#82C7B0;--celadon-lt:#142B24;
     --indigo:#818CF8;--indigo-mid:#A5B4FC;--indigo-lt:#1E1B4B;
+    --celadon:#6BB39B;--celadon-mid:#82C7B0;--celadon-lt:#142B24;
     --tag-bg:#162840;--tag-txt:#4AA0DC;
   }
 }
@@ -51,6 +57,8 @@
   --blue:#4AA0DC;--blue-mid:#5DB8F0;--blue-lt:#152840;
   --jade:#3DB890;--jade-lt:#112B22;--jade-mid:#3DB890;
   --amber:#CCA050;--amber-lt:#2C1E08;
+  --indigo:#818CF8;--indigo-mid:#A5B4FC;--indigo-lt:#1E1B4B;
+  --celadon:#6BB39B;--celadon-mid:#82C7B0;--celadon-lt:#142B24;
   --tag-bg:#162840;--tag-txt:#4AA0DC;
 }
 
@@ -121,6 +129,7 @@ body {
 .tool-card-accent.jade  { background:var(--jade); }
 .tool-card-accent.amber { background:var(--amber); }
 .tool-card-accent.indigo { background:var(--indigo); }
+.tool-card-accent.celadon { background:var(--celadon); }
 .tool-card-body { padding:20px 22px; }
 .tool-card-head { display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px; }
 .tool-card-title-group {}
@@ -132,6 +141,7 @@ body {
 .tool-tag.jade  { background:var(--jade-lt);color:var(--jade); }
 .tool-tag.amber { background:var(--amber-lt);color:var(--amber); }
 .tool-tag.indigo { background:var(--indigo-lt);color:var(--indigo); }
+.tool-tag.celadon { background:var(--celadon-lt);color:var(--celadon); }
 .tool-card-name { font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:3px; }
 .tool-card-en { font-size:11.5px;color:var(--text-fnt); }
 .tool-card-links { display:flex;gap:8px;flex-shrink:0;align-items:flex-start;flex-wrap:wrap; }
@@ -148,6 +158,8 @@ body {
 .link-btn.amber-btn:hover { filter:brightness(1.1); }
 .link-btn.indigo-btn { background:var(--indigo);color:#fff; }
 .link-btn.indigo-btn:hover { background:var(--indigo-mid); }
+.link-btn.celadon-btn { background:var(--celadon);color:#fff; }
+.link-btn.celadon-btn:hover { background:var(--celadon-mid); }
 .link-btn.secondary { background:var(--surf-alt);color:var(--text-sec);border:1px solid var(--border); }
 .link-btn.secondary:hover { border-color:var(--blue);color:var(--blue); }
 .tool-card-desc { font-size:13px;color:var(--text-sec);line-height:1.7;margin-bottom:14px; }
@@ -164,6 +176,7 @@ body {
 .chip-dot.jade  { background:var(--jade); }
 .chip-dot.amber { background:var(--amber); }
 .chip-dot.indigo { background:var(--indigo); }
+.chip-dot.celadon { background:var(--celadon); }
 
 /* ─── File tree ─── */
 .file-tree {
@@ -175,6 +188,7 @@ body {
 .file-tree .jade  { color:var(--jade); }
 .file-tree .amber { color:var(--amber); }
 .file-tree .indigo { color:var(--indigo); }
+.file-tree .celadon { color:var(--celadon); }
 .file-tree .comment { color:var(--text-fnt);font-size:11.5px; }
 
 /* ─── Fn table ─── */
@@ -258,6 +272,10 @@ body {
     <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"/><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
     학습일지 작성 가이드
   </a>
+  <a class="nav-link" href="#curriculum">
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917l-7.5-3.5z"/><path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466 4.176 9.032z"/></svg>
+    경혈학 교육과정 소개
+  </a>
 
   <div class="nav-divider"></div>
 
@@ -283,7 +301,7 @@ body {
   <div class="page-header" id="tools">
     <div class="page-eyebrow">원광대학교 한의과대학 경혈학교실 &amp; 침구의학교실</div>
     <h1 class="page-h1">경혈학-침구의학 연계 실습 포털</h1>
-    <p class="page-sub">실습일지 · 피험자 동의서 · 사전-사후 체크리스트 · 학습일지 작성 가이드 통합 접속 포털</p>
+    <p class="page-sub">실습일지 · 피험자 동의서 · 사전-사후 체크리스트 · 학습일지 작성 가이드 · 경혈학 교육과정 소개 통합 포털</p>
   </div>
 
   <!-- ─── 실습 도구 목록 ─── -->
@@ -294,7 +312,7 @@ body {
       </span>
       실습 도구 목록
     </h2>
-    <p class="prose" style="margin-bottom:20px;">아래 네 도구를 목적에 맞게 활용하여 실습 및 학습일지 작성을 진행합니다. 브라우저만 있으면 별도 설치 없이 사용 가능합니다.</p>
+    <p class="prose" style="margin-bottom:20px;">아래 다섯 도구를 목적에 맞게 활용하여 교육과정 안내, 실습 기록 및 학습일지 작성을 진행합니다. 브라우저만 있으면 별도 설치 없이 사용 가능합니다.</p>
 
     <div class="tool-cards">
 
@@ -424,6 +442,36 @@ body {
         </div>
       </div>
 
+      <!-- ⑤ 경혈학 교육과정 소개 -->
+      <div class="tool-card" id="curriculum">
+        <div class="tool-card-accent celadon"></div>
+        <div class="tool-card-body">
+          <div class="tool-card-head">
+            <div class="tool-card-title-group">
+              <div class="tool-tag celadon">⑤ 교과목·교육과정 안내</div>
+              <div class="tool-card-name">원광대학교 한의과대학 경혈학 교육과정 소개</div>
+              <div class="tool-card-en">Vertically Integrated Acupoint Science Curriculum · 1st &amp; 2nd Year (6 Courses)</div>
+            </div>
+            <div class="tool-card-links">
+              <a class="link-btn celadon-btn" href="curriculum.html" target="_blank">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+                교육과정 보기
+              </a>
+            </div>
+          </div>
+          <p class="tool-card-desc">본과 1·2학년 네 학기에 걸쳐 이론 3과목(경혈학1·경혈학2·경혈침구의학)과 실습 3과목(경혈학실습·경혈학임상술기실습·침구경혈임상술기실습)이 계단처럼 맞물려 이어지는 수직적 통합 교육과정 안내서입니다. 교과목 이수 흐름도, 경맥 지도 매트릭스, 학기별 16주차 강의·실습 대조표, 교과목별 목표·분반·성적평가 비율, 학습성과(PO) 및 실습 운영 원칙을 인터랙티브하게 제공합니다.</p>
+          <div class="chip-row">
+            <div class="chip"><span class="chip-dot celadon"></span>이론 3 · 실습 3 수직통합</div>
+            <div class="chip"><span class="chip-dot celadon"></span>이수 흐름도 (SVG)</div>
+            <div class="chip"><span class="chip-dot celadon"></span>경맥 지도 매트릭스</div>
+            <div class="chip"><span class="chip-dot celadon"></span>학기별 16주차 계획</div>
+            <div class="chip"><span class="chip-dot celadon"></span>교과목별 성적평가</div>
+            <div class="chip"><span class="chip-dot celadon"></span>학습성과 (PO)</div>
+            <div class="chip"><span class="chip-dot celadon"></span>실습 운영 원칙</div>
+          </div>
+        </div>
+      </div>
+
     </div><!-- /.tool-cards -->
 
     <div class="info-note" style="margin-top:20px;">
@@ -446,18 +494,20 @@ body {
       ├── <span class="jade">checklist.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ① 피험자 동의서 및 사전-사후 체크리스트</span><br>
       ├── <span style="color:var(--blue);">group-journal.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ② 경혈학실습 &amp; 임상술기실습 일지</span><br>
       ├── <span class="amber">vitalsign_CNT.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ③ 생체징후 측정 &amp; 위생관리(CNT) 실습일지</span><br>
-      └── <span class="indigo">study-log.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ④ 경혈학 학습일지 작성 가이드 (2026 개정판)</span>
+      ├── <span class="indigo">study-log.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ④ 경혈학 학습일지 작성 가이드 (2026 개정판)</span><br>
+      └── <span class="celadon">curriculum.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ⑤ 원광대학교 한의과대학 경혈학 교육과정 소개</span>
     </div>
 
     <div class="fn-table-wrap">
       <table class="fn-table" style="margin-top:14px;">
         <thead><tr><th>파일</th><th>역할</th><th>비고</th></tr></thead>
         <tbody>
-          <tr><td>index.html</td><td>포털 대문 — 네 도구 진입점, 사용 안내</td><td>현재 페이지</td></tr>
+          <tr><td>index.html</td><td>포털 대문 — 다섯 도구 진입점, 사용 안내</td><td>현재 페이지</td></tr>
           <tr><td>checklist.html</td><td>① 피험자 동의서 + 사전·사후 체크리스트 (3탭)</td><td>Vanilla JS, 외부 의존성 없음</td></tr>
           <tr><td>group-journal.html</td><td>② 조별 실습일지 본체 (섹션 1–5)</td><td>Vanilla JS, 외부 의존성 없음</td></tr>
           <tr><td>vitalsign_CNT.html</td><td>③ 생체징후 측정 (혈압·맥박수·체온·혈당) + 위생관리(CNT) 조별 실습일지</td><td>Vanilla JS, 외부 의존성 없음</td></tr>
           <tr><td>study-log.html</td><td>④ 경혈학 관련 교과목 학습일지 작성 가이드 (클로드 베르나르 5단계 · AI 윤리 · 5단계 Gate 평가 기준)</td><td>단일 HTML 안내서</td></tr>
+          <tr><td>curriculum.html</td><td>⑤ 원광대학교 한의과대학 경혈학 교육과정 소개 (본과 1·2학년 이론 3 · 실습 3 수직통합 · 경맥 지도 · 주차별 계획 · 성적평가 · PO)</td><td>단일 HTML 인터랙티브 안내서</td></tr>
         </tbody>
       </table>
     </div>
@@ -497,7 +547,7 @@ function updateNav() {
   sections.forEach(sec => {
     if (sec.getBoundingClientRect().top <= 70) current = sec.id;
   });
-  const map = { 'tools': '#tools', 'tools-list': '#tools', 'vitalsign': '#vitalsign', 'journal': '#journal', 'checklist': '#checklist', 'studylog': '#studylog', 'structure': '#structure', 'dev': '#dev' };
+  const map = { 'tools': '#tools', 'tools-list': '#tools', 'vitalsign': '#vitalsign', 'journal': '#journal', 'checklist': '#checklist', 'studylog': '#studylog', 'curriculum': '#curriculum', 'structure': '#structure', 'dev': '#dev' };
   navLinks.forEach(link => {
     link.classList.toggle('active', link.getAttribute('href') === (map[current] || '#' + current));
   });
