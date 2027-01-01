@@ -481,9 +481,11 @@ select.fi{cursor:pointer;}
       <div class="participant-cell"><div class="pc-role">시술자 3 (Practitioner)</div><input class="pc-input" id="prac-3" data-prac-idx="2" type="text" placeholder="이름"></div>
       <div class="participant-cell"><div class="pc-role">시술자 4 (Practitioner)</div><input class="pc-input" id="prac-4" data-prac-idx="3" type="text" placeholder="이름"></div>
     </div>
-    <div class="p-row p-row-2">
-      <div class="participant-cell"><div class="pc-role">피시술자 1 (Subject)</div><input class="pc-input" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">피시술자 2 (Subject)</div><input class="pc-input" type="text" placeholder="이름"></div>
+    <div class="p-row p-row-4">
+      <div class="participant-cell"><div class="pc-role">피시술자 1 (Subject)</div><input class="pc-input" id="subj-member-1" data-subj-idx="0" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">피시술자 2 (Subject)</div><input class="pc-input" id="subj-member-2" data-subj-idx="1" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">피시술자 3 (Subject)</div><input class="pc-input" id="subj-member-3" data-subj-idx="2" data-no-val="1" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">피시술자 4 (Subject)</div><input class="pc-input" id="subj-member-4" data-subj-idx="3" data-no-val="1" type="text" placeholder="이름"></div>
     </div>
     <div class="p-row p-row-1">
       <div class="participant-cell"><div class="pc-role">관찰자 (Observer)</div><input class="pc-input" type="text" placeholder="이름"></div>
@@ -611,9 +613,9 @@ select.fi{cursor:pointer;}
       </div>
     </div>
 
-    <!-- 동적 피시술자 카드 (최대 3명 추가) -->
+    <!-- 동적 피시술자 카드 (피시술자 2~4, 총 4명까지) -->
     <div id="subj-wrap"></div>
-    <button type="button" class="btn-add-acu" id="btn-add-subj" onclick="addSubject()" style="margin-bottom:16px;">＋ 피시술자 추가 (최대 3명)</button>
+    <button type="button" class="btn-add-acu" id="btn-add-subj" onclick="addSubject()" style="margin-bottom:16px;">＋ 피시술자 추가 (총 4명까지)</button>
 
   </div>
 </div>
@@ -849,9 +851,15 @@ function addSubject() {
   div.style.cssText = 'background:var(--accent-lt);border:1.5px solid var(--accent-line);border-radius:6px;padding:14px 16px;margin-bottom:16px;';
   div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <div class="subj-lbl" style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;">피시술자 ${num} · Subject ${num}</div>
-      <button type="button" onclick="delSubject(${n},event)" style="background:var(--warn-bg,#fff0f0);border:1px solid var(--warn,#e05);color:var(--warn,#e05);border-radius:4px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:inherit;">삭제</button>
+      <button type="button" class="subj-del-btn" onclick="delSubject(${n},event)" style="background:var(--warn-bg,#fff0f0);border:1px solid var(--warn,#e05);color:var(--warn,#e05);border-radius:4px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:inherit;">삭제</button>
     </div>${subjCardHTML(num)}`;
   wrap.appendChild(div);
+  // 표지 피시술자 명단에 이름이 입력되어 있으면 자동 채움
+  const memberInp = document.getElementById('subj-member-' + num);
+  const nameInp = div.querySelector('.two .fi');
+  if (memberInp && memberInp.value.trim() && nameInp && !nameInp.value.trim()) {
+    nameInp.value = memberInp.value.trim();
+  }
   if (subjCount >= MAX_SUBJ) document.getElementById('btn-add-subj').style.display = 'none';
 }
 
@@ -1740,12 +1748,14 @@ function collectState() {
   }
   // _info: 모달 표시용 메타
   state._info = {
-    date:    (document.getElementById('pd')     || {}).value || '',
-    dateEnd: (document.getElementById('pd-end') || {}).value || '',
-    section: (document.getElementById('cls')    || {}).value || '',
-    group:   (document.getElementById('grp')    || {}).value || '',
-    topic:   (document.getElementById('topic')  || {}).value || '',
-    author:  (document.getElementById('author') || {}).value || '',
+    date:    (document.getElementById('pd')            || {}).value || '',
+    dateEnd: (document.getElementById('pd-end')        || {}).value || '',
+    section: (document.getElementById('cls')           || {}).value || '',
+    group:   (document.getElementById('grp')           || {}).value || '',
+    topic:   (document.getElementById('topic')         || {}).value || '',
+    author:  (document.getElementById('author')        || {}).value || '',
+    subj3:   (document.getElementById('subj-member-3') || {}).value || '',
+    subj4:   (document.getElementById('subj-member-4') || {}).value || '',
   };
   // reflectEntries: 섹션4 성찰 데이터 (통합용)
   const reflectRows = document.querySelectorAll('#reflect-main .rt-row');
@@ -1831,6 +1841,10 @@ function applyState(state) {
   if (authorEl) authorEl.value = (state._info && state._info.author) || '';
   const pdEndEl = document.getElementById('pd-end');
   if (pdEndEl) pdEndEl.value = (state._info && state._info.dateEnd) || '';
+  const subj3El = document.getElementById('subj-member-3');
+  if (subj3El) subj3El.value = (state._info && state._info.subj3) || '';
+  const subj4El = document.getElementById('subj-member-4');
+  if (subj4El) subj4El.value = (state._info && state._info.subj4) || '';
   const aeWrap = document.getElementById('ae-wrap');
   const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
   let nonAeIdx = 0;
@@ -2102,7 +2116,7 @@ function saveToHTML() {
 
   // 3. Expand collapsible cards, remove editor-only buttons, strip inline handlers
   clone.querySelectorAll('.ae-body').forEach(el => { el.style.display = 'block'; });
-  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
+  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, #btn-add-subj, .subj-del-btn, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
   clone.querySelectorAll('.score-btn').forEach(btn => btn.setAttribute('disabled', 'disabled'));
   clone.querySelectorAll('[onclick], [onchange], [oninput]').forEach(el => {
     el.removeAttribute('onclick');
