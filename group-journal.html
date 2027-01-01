@@ -1254,6 +1254,15 @@ function addReflectRow(initData) {
     </div>
   `;
   const ta = row.querySelector('textarea');
+  const roleSel = row.querySelector('.rt-role');
+  const syncReflectPlaceholder = () => {
+    if (!ta || !roleSel) return;
+    ta.placeholder = (roleSel.value === '피시술자')
+      ? '각 시술자의 수행 태도, 의사소통, 술기 능숙도 등에 대한 관찰과 피드백을 기술하시오.'
+      : '오늘 나의 학습 태도, 개선할 점 등을 기술하시오.';
+  };
+  if (roleSel) roleSel.addEventListener('change', syncReflectPlaceholder);
+  syncReflectPlaceholder();
   if (ta) {
     ta.value = contVal;
     if (typeof bindTaResize === 'function') bindTaResize(ta);
