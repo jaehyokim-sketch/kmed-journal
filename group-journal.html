@@ -921,13 +921,13 @@ function addAE() {
     <!-- 자침 기록 -->
     <div class="ssl">자침 기록 · Needling Record</div>
     <div class="fr">
-      <label class="fl">자침 방향 <span style="color:var(--warn);font-size:9px;">필수</span></label>
+      <label class="fl">자침 방향 및 각도 기준 <span style="color:var(--warn);font-size:9px;">필수</span></label>
       <div class="chk-g">
-        <label class="chk-i"><input type="radio" name="nd${n}" value="p" onchange="onNeedleDirChange(${n},'p')"> 직자 (Perpendicular · 90°)</label>
+        <label class="chk-i"><input type="radio" name="nd${n}" value="p" onchange="onNeedleDirChange(${n},'p')"> 직자 (90° 기준)</label>
         <div class="cdiv"></div>
-        <label class="chk-i"><input type="radio" name="nd${n}" value="o" onchange="onNeedleDirChange(${n},'o')"> 사자 (Oblique)</label>
+        <label class="chk-i"><input type="radio" name="nd${n}" value="o" onchange="onNeedleDirChange(${n},'o')"> 사자 (45° 기준)</label>
         <div class="cdiv"></div>
-        <label class="chk-i"><input type="radio" name="nd${n}" value="t" onchange="onNeedleDirChange(${n},'t')"> 횡자 (Transverse)</label>
+        <label class="chk-i"><input type="radio" name="nd${n}" value="t" onchange="onNeedleDirChange(${n},'t')"> 횡자 (0~20° 기준)</label>
         <div class="cdiv"></div>
         <label class="chk-i"><input type="radio" name="nd${n}" value="x" onchange="onNeedleDirChange(${n},'x')"> 자침하지 않음</label>
       </div>
@@ -1634,6 +1634,12 @@ function onNeedleDirChange(n, dir) {
   if (!angEl) return;
   if (dir === 'p') {
     angEl.value = '90';
+    calcNeedlingDepth(n);
+  } else if (dir === 'o') {
+    angEl.value = '45';
+    calcNeedlingDepth(n);
+  } else if (dir === 't') {
+    angEl.value = '15';
     calcNeedlingDepth(n);
   } else if (dir === 'x') {
     angEl.value = '';
