@@ -1,7 +1,5 @@
 <title>경혈학실습 &amp; 경혈학임상술기실습 일지</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
 /* ─── Tokens ─── */
@@ -352,19 +350,19 @@ select.fi{cursor:pointer;}
       <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4.5L10.5 1H2zm8.5 0v3.5H14L10.5 1zM4 9h8v1H4V9zm0 2h5v1H4v-1z"/></svg>
       <span>데이터 저장</span>
     </button>
-    <label class="tb-btn" style="cursor:pointer;" title="저장한 JSON 파일을 불러옵니다">
+    <label class="tb-btn" style="cursor:pointer;" title="저장한 JSON 또는 HTML 파일을 불러옵니다">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9z"/></svg>
       <span>불러오기</span>
-      <input type="file" accept=".json" onchange="loadFromFile(event)" style="display:none">
+      <input type="file" accept=".json,.html,.htm" onchange="loadFromFile(event)" style="display:none">
     </label>
     <button class="tb-btn" onclick="openMergeModal()" title="개별 저장 파일들을 통합하여 최종 일지 완성">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zm-4 4a.5.5 0 0 0 0 1h2.5V9H7a.5.5 0 0 0 0 1h2.5v2.5a.5.5 0 0 0 1 0V10H13a.5.5 0 0 0 0-1h-2.5V6H13a.5.5 0 0 0 0-1h-2.5V2.5a.5.5 0 0 0-1 0V5H7z"/></svg>
       <span>파일 통합</span>
     </button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" onclick="printToPDF()" title="PDF로 저장 (인쇄 대화상자 → PDF로 저장 선택)">
+    <button class="tb-btn" onclick="saveToHTML()" title="작성 내용을 단일 HTML 파일로 저장">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5L9.5 0H4zM9 0v4h4L9 0zM4 9h8v1H4V9zm0 2h5v1H4v-1z"/></svg>
-      <span>PDF 저장</span>
+      <span>HTML 저장</span>
     </button>
     <div class="tb-sep"></div>
     <button class="tb-btn danger" onclick="resetForm()" title="모든 내용 초기화">
@@ -383,12 +381,12 @@ select.fi{cursor:pointer;}
       <button class="modal-close" onclick="closeMergeModal()">✕</button>
     </div>
     <div class="modal-body">
-      <p class="modal-desc">각 실습 참여자가 개별 저장한 JSON 파일을 불러와 통합된 최종 실습일지를 완성합니다. 섹션 3 경혈 기록·섹션 4 성찰·섹션 5 OSCE 이미지는 모든 파일에서 수집하여 통합하고, 기본정보·체크리스트(섹션 1·2)는 기준 파일을 선택하여 적용합니다.</p>
+      <p class="modal-desc">각 실습 참여자가 개별 저장한 JSON 또는 HTML 파일을 불러와 통합된 최종 실습일지를 완성합니다. 섹션 3 경혈 기록·섹션 4 성찰·섹션 5 OSCE 이미지는 모든 파일에서 수집하여 통합하고, 기본정보·체크리스트(섹션 1·2)는 기준 파일을 선택하여 적용합니다.</p>
 
       <label class="merge-drop" id="merge-drop">
         <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/></svg>
-        <span>JSON 파일 선택 (여러 파일 동시 선택 가능)</span>
-        <input type="file" accept=".json" multiple onchange="onMergeFilesSelected(event)" style="display:none">
+        <span>JSON / HTML 파일 선택 (여러 파일 동시 선택 가능)</span>
+        <input type="file" accept=".json,.html,.htm" multiple onchange="onMergeFilesSelected(event)" style="display:none">
       </label>
 
       <div id="merge-content" style="display:none">
@@ -436,8 +434,8 @@ select.fi{cursor:pointer;}
       <div class="journal-sub">탐혈·자침·초음파영상 통합 실습 기록부 (Group Practice Journal)</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
-      <span class="ver-badge"><strong>v41</strong> · 2026-10-08</span>
-      <span class="ver-badge" style="font-size:9px;padding:3px 9px;">탐혈 및 자침 사진 최대 5장 멀티슬롯 추가 · 사진 삭제 기능</span>
+      <span class="ver-badge"><strong>v42</strong> · 2027-01-01</span>
+      <span class="ver-badge" style="font-size:9px;padding:3px 9px;">단일 HTML 저장 방식 전환 · 저장 HTML 재불러오기 및 파일 통합 지원</span>
     </div>
   </div>
   <div class="meta-g" style="margin-bottom:14px;">
@@ -1825,533 +1823,174 @@ function saveToFile() {
   setStatus('✓ 파일로 저장됨 — ' + fname, true);
 }
 
+function _parseJournalFile(raw, filename) {
+  if (/\.html?$/i.test(filename || '') || /^\s*<!doctype html|^\s*<html/i.test(raw || '')) {
+    const doc = new DOMParser().parseFromString(raw, 'text/html');
+    const dataEl = doc.getElementById('group-journal-data');
+    if (!dataEl) throw new Error('저장 데이터가 포함되지 않은 HTML 파일입니다.');
+    return JSON.parse(dataEl.textContent);
+  }
+  return JSON.parse(raw);
+}
+
 function loadFromFile(event) {
   const file = event.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
-    try { applyState(JSON.parse(e.target.result)); }
+    try { applyState(_parseJournalFile(e.target.result, file.name)); }
     catch(err) { alert('파일 읽기 오류: ' + err.message); }
   };
-  reader.readAsText(file); event.target.value = '';
+  reader.readAsText(file, 'utf-8'); event.target.value = '';
 }
 
-/* ── PDF 라이브러리 동적 로더 (html2canvas 1.4.1 + jsPDF 2.5.1) ── */
-function _loadScript(src) {
-  return new Promise((resolve, reject) => {
-    const existing = document.querySelector(`script[src="${src}"]`);
-    if (existing) {
-      if (existing.dataset.loaded === 'true') { resolve(); return; }
-      existing.addEventListener('load', resolve);
-      existing.addEventListener('error', () => reject(new Error(`스크립트 로드 실패: ${src}`)));
-      return;
-    }
-    const s = document.createElement('script');
-    s.src = src;
-    s.onload = () => { s.dataset.loaded = 'true'; resolve(); };
-    s.onerror = () => reject(new Error(`CDN 로드 실패 — 인터넷 연결을 확인하세요: ${src}`));
-    document.head.appendChild(s);
-  });
+/* ── 단일 HTML 저장 (자체완결 읽기전용 HTML + 재불러오기/파일통합용 JSON 내장) ── */
+function _escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-async function _loadPdfLibs() {
-  const hasH2C = typeof window.html2canvas === 'function';
-  const hasJSPDF = typeof (window.jspdf && window.jspdf.jsPDF) === 'function' || typeof window.jsPDF === 'function';
-  if (hasH2C && hasJSPDF) return;
+function saveToHTML() {
+  const pw = document.querySelector('.pw');
+  if (!pw) return;
 
-  if (!hasH2C) {
-    await _loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-  }
-  if (!hasJSPDF) {
-    await _loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-  }
-}
-
-/* ── PDF 렌더링용 DOM 복제 도우미 (input/textarea 값 및 이미지 유지 + textarea div 치환) ── */
-function _cloneForPrint(node) {
-  const clone = node.cloneNode(true);
-  const origInputs = node.querySelectorAll('input, textarea, select');
-  const cloneInputs = clone.querySelectorAll('input, textarea, select');
-
-  for (let i = 0; i < origInputs.length; i++) {
-    const orig = origInputs[i];
-    const cl = cloneInputs[i];
-    if (!orig || !cl) continue;
-
-    if (orig.tagName === 'SELECT') {
-      cl.value = orig.value;
-      cl.selectedIndex = orig.selectedIndex;
-    } else if (orig.type === 'checkbox' || orig.type === 'radio') {
-      cl.checked = orig.checked;
-      if (orig.checked) cl.setAttribute('checked', 'checked');
-      else cl.removeAttribute('checked');
-    } else {
-      cl.value = orig.value;
-      cl.setAttribute('value', orig.value);
-    }
-  }
-
-  // 이미지 복제 동기화
-  const origImgs = node.querySelectorAll('img');
-  const cloneImgs = clone.querySelectorAll('img');
-  for (let i = 0; i < origImgs.length; i++) {
-    const origImg = origImgs[i];
-    const clImg = cloneImgs[i];
-    if (origImg && clImg) {
-      clImg.src = origImg.src;
-      clImg.style.display = origImg.style.display;
-    }
-  }
-
-  // textarea → div 치환 (줄바꿈 버그 해결)
-  clone.querySelectorAll('textarea').forEach(ta => {
-    const cs = window.getComputedStyle(ta);
-    const proxy = document.createElement('div');
-    proxy.style.cssText = [
-      'display:block',
-      'width:100%',
-      'box-sizing:border-box',
-      'white-space:pre-wrap',
-      'word-break:break-word',
-      'overflow-wrap:break-word',
-      'overflow:hidden',
-      'font-family:' + (cs.fontFamily || 'inherit'),
-      'font-size:' + (cs.fontSize || '12.5px'),
-      'line-height:' + (cs.lineHeight || '1.6'),
-      'color:' + (cs.color || 'inherit'),
-      'background:' + (cs.backgroundColor || 'transparent'),
-      'border:' + (cs.border || 'none'),
-      'border-radius:' + (cs.borderRadius || '0px'),
-      'padding:' + (cs.padding || '5px 8px'),
-      'min-height:' + (ta.scrollHeight > 0 ? ta.scrollHeight + 'px' : (cs.minHeight || '56px')),
-    ].join(';');
-    proxy.textContent = ta.value || '';
-    ta.parentNode.insertBefore(proxy, ta);
-    ta.style.display = 'none';
-  });
-
-  return clone;
-}
-
-// 미니 카드 컨테이너 래퍼
-function _wrapMiniCard(elements, customStyle) {
-  const card = document.createElement('div');
-  card.className = 'pdf-mini-card';
-  card.style.cssText = [
-    'background:var(--surface, #ffffff)',
-    'border:1.5px solid var(--border, #c6d3e4)',
-    'border-radius:6px',
-    'padding:14px 18px',
-    'margin-bottom:8px',
-    'box-sizing:border-box',
-    'width:100%',
-    customStyle || ''
-  ].join(';');
-
-  elements.forEach(el => {
-    if (!el) return;
-    card.appendChild(_cloneForPrint(el));
-  });
-  return card;
-}
-
-// 섹션 헤더 생성 도우미
-function _wrapSecHeader(scHead, extraEl) {
-  const wrap = document.createElement('div');
-  wrap.className = 'sc';
-  wrap.style.cssText = 'background:var(--surface, #ffffff);border:1.5px solid var(--border, #c6d3e4);border-radius:7px;margin-bottom:8px;overflow:hidden;box-sizing:border-box;width:100%;';
-  if (scHead) wrap.appendChild(_cloneForPrint(scHead));
-  if (extraEl) {
-    const body = document.createElement('div');
-    body.className = 'sc-body';
-    body.style.padding = '12px 18px';
-    body.appendChild(_cloneForPrint(extraEl));
-    wrap.appendChild(body);
-  }
-  return wrap;
-}
-
-// 경혈 카드(.ae-card)를 원자적 서브블록으로 분할 (사진이나 텍스트가 절대 페이지 경계에서 잘리지 않도록 보장)
-function _splitAECard(card, cIdx) {
-  const headEl = card.querySelector('.ae-head');
-  const bodyEl = card.querySelector('.ae-body');
-  const cardTitle = (card.querySelector('.ae-title') || {}).textContent || `경혈 ${cIdx + 1}`;
-  const cardSub = (card.querySelector('.ae-sub') || {}).textContent || '';
-
-  if (!headEl || !bodyEl) return [{ el: _cloneForPrint(card), isTemp: true, name: cardTitle }];
-
-  const subBlocks = [];
-  const children = Array.from(bodyEl.children);
-
-  function makeCardHeader(badgeText) {
-    const h = document.createElement('div');
-    h.style.cssText = 'background:var(--surface-alt, #eef3fa);border-bottom:1.5px solid var(--border, #c6d3e4);padding:8px 14px;margin:-14px -18px 12px;display:flex;justify-content:space-between;align-items:center;border-radius:5px 5px 0 0;';
-    h.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:2px;">
-        <div style="font-size:12.5px;font-weight:700;color:var(--accent, #1a5f96);">${cardTitle} ${badgeText ? `<span style="font-size:11px;font-weight:600;color:var(--text-sec, #4a6585);">&ensp;· ${badgeText}</span>` : ''}</div>
-        <div style="font-size:10.5px;color:var(--text-sec, #4a6585);">${cardSub}</div>
-      </div>
-      <span style="font-size:10px;font-weight:700;color:var(--accent, #1a5f96);background:var(--accent-lt, #e1edf8);border:1px solid var(--accent-line, #4a9fdc);border-radius:12px;padding:2px 8px;">No. ${cIdx + 1}</span>
-    `;
-    return h;
-  }
-
-  const p1Els = [];
-  const p2Els = [];
-  const p3Els = [];
-  let currentPart = 1;
-
-  children.forEach(child => {
-    const txt = (child.textContent || '').trim();
-    if (child.classList.contains('ssl')) {
-      if (txt.includes('탐혈 과정') || txt.includes('자침 기록')) {
-        currentPart = 2;
-      } else if (txt.includes('초음파 영상')) {
-        currentPart = 3;
-      }
-    }
-    if (currentPart === 1) p1Els.push(child);
-    else if (currentPart === 2) p2Els.push(child);
-    else p3Els.push(child);
-  });
-
-  // Part 1: 선택 및 사전학습
-  if (p1Els.length > 0) {
-    const card1 = _wrapMiniCard(p1Els);
-    card1.insertBefore(makeCardHeader('선택 및 사전학습'), card1.firstChild);
-    subBlocks.push({ el: card1, isTemp: true, name: `${cardTitle} (선택 & 사전학습)` });
-  }
-
-  // Part 2: 탐혈 과정 & 자침 기록 (자침 사진 및 이상반응 포함)
-  if (p2Els.length > 0) {
-    const card2 = _wrapMiniCard(p2Els);
-    card2.insertBefore(makeCardHeader('탐혈 및 자침 기록'), card2.firstChild);
-    subBlocks.push({ el: card2, isTemp: true, name: `${cardTitle} (탐혈 & 자침기록)` });
-  }
-
-  // Part 3: 초음파 영상 실습 기록 (초음파 사진 전체 + 종합 소견)
-  if (p3Els.length > 0) {
-    const card3 = _wrapMiniCard(p3Els);
-    card3.insertBefore(makeCardHeader('초음파 영상 실습 기록'), card3.firstChild);
-    subBlocks.push({ el: card3, isTemp: true, name: `${cardTitle} (초음파 영상)` });
-  }
-
-  return subBlocks;
-}
-
-async function printToPDF() {
-  // ── 파일명 생성 ──
-  const rawDate  = (document.getElementById('pd')    || {}).value || '';
+  const state = collectState();
+  const rawDate  = (document.getElementById('pd')    || {}).value || new Date().toISOString().slice(0, 10);
   const rawCls   = (document.getElementById('cls')   || {}).value || '';
   const rawGrp   = (document.getElementById('grp')   || {}).value || '';
   const rawTopic = (document.getElementById('topic') || {}).value || '';
   const date  = rawDate.replace(/-/g, '');
-  const cls   = rawCls.replace('분반', '').trim();
+  const cls   = rawCls.trim();
   const grp   = rawGrp.trim();
   const topic = rawTopic.replace(/[\\/:*?"<>|]/g, '').trim();
   const parts = [date, cls, grp, topic].filter(Boolean);
-  const pdfTitle = parts.length ? parts.join('_') : (document.title || '실습일지');
+  const baseName = parts.length ? parts.join('_') : '경혈학실습일지';
+  const fname = baseName + '.html';
 
-  // ── PDF 라이브러리 로드 ──
-  setStatus('⏳ PDF 엔진 로딩 중...');
-  try {
-    await _loadPdfLibs();
-  } catch (e) {
-    setStatus('❌ ' + e.message);
-    alert('PDF 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해주세요.\n\n대안: 브라우저 인쇄 기능(Ctrl+P)을 통해 PDF로 저장할 수 있습니다.');
-    return;
+  const now = new Date();
+  const savedLabel = now.getFullYear() + '-' +
+    String(now.getMonth() + 1).padStart(2, '0') + '-' +
+    String(now.getDate()).padStart(2, '0') + ' ' +
+    String(now.getHours()).padStart(2, '0') + ':' +
+    String(now.getMinutes()).padStart(2, '0');
+
+  const clone = pw.cloneNode(true);
+
+  // 1. Live form controls -> read-only snapshot
+  const origControls = pw.querySelectorAll('input, textarea, select');
+  const cloneControls = clone.querySelectorAll('input, textarea, select');
+  for (let i = 0; i < origControls.length; i++) {
+    const orig = origControls[i];
+    const cl = cloneControls[i];
+    if (!orig || !cl) continue;
+
+    if (orig.type === 'file') {
+      cl.remove();
+      continue;
+    }
+    if (orig.type === 'checkbox' || orig.type === 'radio') {
+      if (orig.checked) cl.setAttribute('checked', 'checked');
+      else cl.removeAttribute('checked');
+      cl.setAttribute('disabled', 'disabled');
+      continue;
+    }
+    if (orig.tagName === 'SELECT') {
+      const selTxt = (orig.selectedIndex >= 0 && orig.value) ? orig.options[orig.selectedIndex].text : '';
+      const box = document.createElement('div');
+      box.className = 'ro-val' + (selTxt ? '' : ' ro-empty');
+      box.textContent = selTxt || '미선택';
+      cl.replaceWith(box);
+      continue;
+    }
+    if (orig.tagName === 'TEXTAREA') {
+      const box = document.createElement('div');
+      box.className = 'ro-val ro-ta' + (orig.value.trim() ? '' : ' ro-empty');
+      box.textContent = orig.value || '미입력';
+      cl.replaceWith(box);
+      continue;
+    }
+    const box = document.createElement('div');
+    box.className = 'ro-val' + (orig.value.trim() ? '' : ' ro-empty');
+    box.textContent = orig.value || '—';
+    cl.replaceWith(box);
   }
 
-  const jsPDFClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
-  if (!jsPDFClass || !window.html2canvas) {
-    setStatus('❌ PDF 라이브러리 초기화 실패');
-    return;
+  // 2. Sync images (base64 data URLs)
+  const origImgs = pw.querySelectorAll('img');
+  const cloneImgs = clone.querySelectorAll('img');
+  for (let i = 0; i < origImgs.length; i++) {
+    if (origImgs[i] && cloneImgs[i]) {
+      cloneImgs[i].src = origImgs[i].src;
+      cloneImgs[i].style.display = origImgs[i].style.display;
+    }
   }
 
-  // ── 캡처 전 준비 ──
-  // 1. 인쇄 불필요 요소 숨기기
-  const hideEls = document.querySelectorAll('.toolbar, .ae-del, .btn-add-acu, .btn-print, .modal-backdrop, .us-add-btn, .img-del-btn, .us-slot-del');
-  hideEls.forEach(el => { el.dataset._ph = el.style.display || ''; el.style.setProperty('display', 'none', 'important'); });
+  // 3. Expand collapsible cards, remove editor-only buttons, strip inline handlers
+  clone.querySelectorAll('.ae-body').forEach(el => { el.style.display = 'block'; });
+  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
+  clone.querySelectorAll('.score-btn').forEach(btn => btn.setAttribute('disabled', 'disabled'));
+  clone.querySelectorAll('[onclick], [onchange], [oninput]').forEach(el => {
+    el.removeAttribute('onclick');
+    el.removeAttribute('onchange');
+    el.removeAttribute('oninput');
+  });
 
-  // 2. 접힌 섹션 펼치기
-  document.querySelectorAll('.guide-body').forEach(el => el.style.display = 'block');
-  document.querySelectorAll('.ae-body').forEach(el => el.style.display = 'block');
+  const baseStyles = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
+  const exportCss = `
+.toolbar, .modal-backdrop { display: none !important; }
+.pw { padding-top: 20px !important; }
+.export-banner { background: var(--accent-lt); border: 1px solid var(--accent-line); border-radius: 7px; padding: 10px 16px; margin-bottom: 16px; font-size: 12px; color: var(--text-pri); display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
+.export-banner strong { color: var(--accent); }
+.ro-val { font-family: inherit; font-size: 12.5px; color: var(--text-pri); background: var(--surface-alt); border: 1px solid var(--border-lt); border-radius: 4px; padding: 5px 8px; min-height: 28px; line-height: 1.55; word-break: break-word; width: 100%; }
+.ro-ta { white-space: pre-wrap; min-height: 54px; }
+.ro-empty { color: var(--text-faint); font-style: italic; }
+.score-btn { cursor: default !important; }
+.img-ph, .osce-box, .waffle-box { cursor: default !important; }
+@media print { .export-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+`;
 
-  // 3. 스크롤 최상단 이동
-  const _savedScrollX = window.scrollX;
-  const _savedScrollY = window.scrollY;
-  window.scrollTo(0, 0);
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const safeJson = JSON.stringify(state, null, 2).replace(/<\//g, '<\\/');
 
-  // 임시 렌더링 컨테이너 (화면 밖)
-  const renderSandbox = document.createElement('div');
-  renderSandbox.id = 'pdf-render-sandbox';
-  renderSandbox.style.cssText = 'position:fixed;left:-9999px;top:0;width:924px;background:#ffffff;z-index:-1000;box-sizing:border-box;';
-  document.body.appendChild(renderSandbox);
+  const docHtml = `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${_escHtml(baseName)}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap">
+<style>
+${baseStyles}
+${exportCss}
+</style>
+</head>
+<body>
+<div class="pw">
+<div class="export-banner">
+  <div><strong>문서 형식:</strong> HTML 저장본 (읽기 전용 · 불러오기/파일 통합 가능)</div>
+  <div><strong>저장 시각:</strong> ${_escHtml(savedLabel)}</div>
+  <div><strong>파일명:</strong> ${_escHtml(fname)}</div>
+</div>
+${clone.innerHTML}
+</div>
+<script type="application/json" id="group-journal-data">
+${safeJson}
+<\/script>
+</body>
+</html>`;
 
-  try {
-    // ── 원자적 인쇄 블록 수집 (그림과 텍스트 분할 방지) ──
-    const blocks = [];
+  const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fname;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
 
-    // 1. 표지 (Cover)
-    const coverEl = document.querySelector('.cover');
-    if (coverEl) blocks.push({ el: _cloneForPrint(coverEl), name: '표지 및 참여자' });
-
-    // 2. 가이드 (Guide)
-    const guideEl = document.querySelector('.guide-card');
-    if (guideEl) blocks.push({ el: _cloneForPrint(guideEl), name: '실습 가이드' });
-
-    // 3. 섹션들 순회
-    const secList = document.querySelectorAll('.pw > .sc');
-    secList.forEach((sc, sIdx) => {
-      const scNum = (sc.querySelector('.sc-num') || {}).textContent || (sIdx + 1);
-
-      // 섹션 1: 관찰자 기록
-      if (sc.querySelector('#hygiene-table') || sc.querySelector('#safety-table')) {
-        const scHead = sc.querySelector('.sc-head');
-        const obsInfo = sc.querySelector('.two');
-        if (scHead) blocks.push({ el: _wrapSecHeader(scHead, obsInfo), name: '섹션 1 헤더' });
-
-        const hygTable = sc.querySelector('#hygiene-table');
-        if (hygTable) {
-          const hygSSL = sc.querySelector('.ssl');
-          const hygDesc = sc.querySelector('.sc-body > div[style*="font-size:11px"]');
-          const hygNote = hygTable.nextElementSibling;
-          blocks.push({ el: _wrapMiniCard([hygSSL, hygDesc, hygTable, hygNote].filter(Boolean)), name: '섹션 1 위생관리 점검' });
-        }
-
-        const safeTable = sc.querySelector('#safety-table');
-        if (safeTable) {
-          const allSSL = sc.querySelectorAll('.ssl');
-          const safeSSL = allSSL[1] || safeTable.previousElementSibling;
-          const safeDesc = safeTable.previousElementSibling;
-          const safeNote = safeTable.nextElementSibling;
-          blocks.push({ el: _wrapMiniCard([safeSSL, safeDesc, safeTable, safeNote].filter(Boolean)), name: '섹션 1 안전관리 점검' });
-        }
-        return;
-      }
-
-      // 섹션 2: 피시술자 정보
-      if (sc.querySelector('#subj-0') || sc.querySelector('#subj-wrap')) {
-        const scHead = sc.querySelector('.sc-head');
-        if (scHead) blocks.push({ el: _wrapSecHeader(scHead), name: '섹션 2 헤더' });
-
-        const subj0 = sc.querySelector('#subj-0');
-        if (subj0) blocks.push({ el: _cloneForPrint(subj0), name: '피시술자 1 정보' });
-
-        const extraSubjs = sc.querySelectorAll('#subj-wrap .subj-card');
-        extraSubjs.forEach((sCard, idx) => {
-          const sLbl = (sCard.querySelector('.subj-lbl') || {}).textContent || `피시술자 ${idx + 2}`;
-          blocks.push({ el: _cloneForPrint(sCard), name: `${sLbl} 정보` });
-        });
-        return;
-      }
-
-      // 섹션 3: 탐혈/시술 및 초음파영상 실습 기록 (경혈 카드 3개 파트 분할)
-      const aeWrap = sc.querySelector('#ae-wrap');
-      if (aeWrap) {
-        const scHead = sc.querySelector('.sc-head');
-        const scIntro = sc.querySelector('.sc-body > div:first-child');
-        if (scHead) blocks.push({ el: _wrapSecHeader(scHead, scIntro), name: '섹션 3 헤더' });
-
-        const aeCards = aeWrap.querySelectorAll('.ae-card');
-        aeCards.forEach((card, cIdx) => {
-          const cardSubBlocks = _splitAECard(card, cIdx);
-          cardSubBlocks.forEach(sb => blocks.push(sb));
-        });
-        return;
-      }
-
-      // 섹션 4: 성찰 기록
-      if (sc.querySelector('#reflect-main') || sc.querySelector('#reflect-sf')) {
-        const scHead = sc.querySelector('.sc-head');
-        const scIntro = sc.querySelector('.sc-body > div:first-child');
-        if (scHead) blocks.push({ el: _wrapSecHeader(scHead, scIntro), name: '섹션 4 헤더' });
-
-        const reflMain = sc.querySelector('#reflect-main');
-        if (reflMain) blocks.push({ el: _wrapMiniCard([reflMain]), name: '학습 성찰 기록' });
-
-        const sfWrap = sc.querySelector('#reflect-sf');
-        if (sfWrap) {
-          const sfTitle = sfWrap.previousElementSibling;
-          blocks.push({ el: _wrapMiniCard([sfTitle, sfWrap].filter(Boolean)), name: '시술자 관찰 및 피드백' });
-        }
-        return;
-      }
-
-      // 기본
-      blocks.push({ el: _cloneForPrint(sc), name: `섹션 ${scNum}` });
-    });
-
-    const totalBlocks = blocks.length;
-    if (totalBlocks === 0) throw new Error('출력할 문서 내용이 없습니다.');
-
-    // ── 50페이지 단위 분할 설정 ──
-    const MAX_PAGES_PER_PART = 50;
-
-    let currentPdf = new jsPDFClass({
-      unit: 'mm',
-      format: 'a4',
-      orientation: 'portrait',
-      compress: true
-    });
-
-    let partIndex = 1;
-    let partStartPage = 1;
-    let partPageCount = 1;
-    let globalPageCount = 1;
-    const partsToSave = [];
-
-    const pageW_MM = 210;
-    const pageH_MM = 297;
-    const margin_MM = 10;
-    const contentW_MM = pageW_MM - (margin_MM * 2); // 190mm
-    const contentH_MM = pageH_MM - (margin_MM * 2); // 277mm
-    const maxBottom_MM = pageH_MM - margin_MM;      // 287mm
-
-    let currentY = margin_MM; // 10mm
-
-    // 새 페이지 필요 시 50페이지 도달 여부에 따라 파트 분할 관리
-    function advancePage() {
-      if (partPageCount < MAX_PAGES_PER_PART) {
-        currentPdf.addPage();
-        partPageCount++;
-        globalPageCount++;
-        currentY = margin_MM;
-      } else {
-        // 현재 파트(50페이지) 마감 및 신규 파트 시작
-        partsToSave.push({
-          pdf: currentPdf,
-          partIndex: partIndex,
-          startPage: partStartPage,
-          endPage: globalPageCount,
-          pageCount: partPageCount
-        });
-
-        partIndex++;
-        partStartPage = globalPageCount + 1;
-        partPageCount = 1;
-        globalPageCount++;
-
-        currentPdf = new jsPDFClass({
-          unit: 'mm',
-          format: 'a4',
-          orientation: 'portrait',
-          compress: true
-        });
-        currentY = margin_MM;
-      }
-    }
-
-    // ── 순차 블록 렌더링 & 스마트 페이지네이션 루프 ──
-    for (let i = 0; i < totalBlocks; i++) {
-      const b = blocks[i];
-      const partStatus = partIndex > 1 || partPageCount > 1 ? ` [Part ${partIndex}, ${partPageCount}p]` : '';
-      setStatus(`⏳ PDF 생성 중... (${i + 1}/${totalBlocks}) ${b.name}${partStatus}`);
-
-      // 샌드박스에 임시 추가하여 캡처
-      renderSandbox.innerHTML = '';
-      renderSandbox.appendChild(b.el);
-
-      const canvas = await window.html2canvas(b.el, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: false,
-        logging: false,
-        backgroundColor: '#ffffff'
-      });
-
-      renderSandbox.innerHTML = '';
-
-      if (!canvas || canvas.width === 0 || canvas.height === 0) continue;
-
-      const imgH_MM = (canvas.height / canvas.width) * contentW_MM;
-      const remainingH_MM = maxBottom_MM - currentY;
-
-      // 1. 현재 페이지의 잔여 공간에 블록 전체가 온전히 들어가는 경우
-      if (imgH_MM <= remainingH_MM) {
-        const imgData = canvas.toDataURL('image/jpeg', 0.93);
-        currentPdf.addImage(imgData, 'JPEG', margin_MM, currentY, contentW_MM, imgH_MM);
-        currentY += imgH_MM + 3; // 블록 간 간격 3mm
-      }
-      // 2. 현재 페이지 잔여 공간에 다 안 들어가는 경우: 그림/글자 분할을 방지하고 통째로 새 페이지로 넘김!
-      else {
-        if (currentY > margin_MM + 1) {
-          advancePage();
-        }
-
-        const imgData = canvas.toDataURL('image/jpeg', 0.93);
-        currentPdf.addImage(imgData, 'JPEG', margin_MM, currentY, contentW_MM, imgH_MM);
-        currentY += imgH_MM + 3;
-      }
-
-      await new Promise(r => setTimeout(r, 0));
-    }
-
-    // 마지막 진행 중이던 PDF 파트 마감
-    partsToSave.push({
-      pdf: currentPdf,
-      partIndex: partIndex,
-      startPage: partStartPage,
-      endPage: globalPageCount,
-      pageCount: partPageCount
-    });
-
-    const totalParts = partsToSave.length;
-
-    // ── 파트별 하단 페이지 번호 삽입 및 다운로드 실행 ──
-    for (let pIdx = 0; pIdx < totalParts; pIdx++) {
-      const part = partsToSave[pIdx];
-      const { pdf, partIndex: pNum, startPage, endPage, pageCount } = part;
-
-      // 페이지 번호 기입
-      for (let p = 1; p <= pageCount; p++) {
-        pdf.setPage(p);
-        pdf.setFontSize(8);
-        pdf.setTextColor(130, 145, 165);
-
-        let footerText = '';
-        if (totalParts === 1) {
-          footerText = `${p} / ${pageCount}`;
-        } else {
-          const curGlobalP = startPage + p - 1;
-          footerText = `Part ${pNum} (${p}/${pageCount}) · 전체 p.${curGlobalP}/${globalPageCount}`;
-        }
-        pdf.text(footerText, pageW_MM / 2, pageH_MM - 4, { align: 'center' });
-      }
-
-      // 파일명 결정 (50페이지 초과 시 Part 구분 파일명 생성)
-      let fname = '';
-      if (totalParts === 1) {
-        fname = `${pdfTitle}.pdf`;
-      } else {
-        fname = `${pdfTitle}_Part${pNum}(${startPage}-${endPage}p).pdf`;
-      }
-
-      setStatus(`💾 PDF 저장 중... Part ${pNum}/${totalParts} (${fname})`);
-      pdf.save(fname);
-
-      // 브라우저의 다중 파일 동시 다운로드 차단 방지 딜레이
-      if (pIdx < totalParts - 1) {
-        await new Promise(r => setTimeout(r, 600));
-      }
-    }
-
-    if (totalParts === 1) {
-      setStatus(`✓ PDF 저장 완료 — ${pdfTitle}.pdf (${globalPageCount}페이지)`, true);
-    } else {
-      setStatus(`✓ PDF 분할 저장 완료 — 총 ${totalParts}개 파일 (${globalPageCount}페이지, 50p 단위 분할)`, true);
-    }
-
-  } catch (err) {
-    console.error('PDF Generation Error:', err);
-    setStatus('❌ PDF 생성 실패: ' + err.message);
-    alert('PDF 생성 중 오류가 발생했습니다: ' + err.message + '\n\n대안: 브라우저 인쇄(Ctrl+P)를 시도해보세요.');
-  } finally {
-    // 샌드박스 제거
-    renderSandbox.remove();
-    hideEls.forEach(el => { el.style.display = el.dataset._ph || ''; delete el.dataset._ph; });
-    window.scrollTo(_savedScrollX, _savedScrollY);
-  }
+  setStatus('✓ HTML 저장 완료 — ' + fname, true);
 }
 
 function resetForm() {
@@ -2423,13 +2062,13 @@ function onMergeFilesSelected(event) {
     const reader = new FileReader();
     reader.onload = e => {
       try {
-        const state = JSON.parse(e.target.result);
+        const state = _parseJournalFile(e.target.result, file.name);
         if (!state || !state.v) { alert(file.name + ': 올바른 저장 파일이 아닙니다.'); pending--; if(!pending) renderMergeUI(); return; }
         _mf.push({ name: file.name, state });
       } catch(err) { alert(file.name + ' 읽기 오류: ' + err.message); }
       pending--; if (!pending) renderMergeUI();
     };
-    reader.readAsText(file);
+    reader.readAsText(file, 'utf-8');
   });
 }
 
