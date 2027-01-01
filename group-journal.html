@@ -898,10 +898,6 @@ function addAE() {
     <!-- 사전학습 공동 정리 -->
     <div class="ssl">사전학습 공동 정리 · Pre-Study Summary</div>
     <div class="fr">
-      <label class="fl">탐혈 방법 · Location Method <span style="color:var(--warn);font-size:9px;">필수</span></label>
-      <textarea class="fi" style="min-height:80px;" placeholder="표준 취혈 기준점, 계측법, 체위 등을 기술하시오."></textarea>
-    </div>
-    <div class="fr">
       <label class="fl">부위 및 주변 해부학적 구조물</label>
       <div class="warn-note"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0V5.25A.75.75 0 0 1 8 4.5zm0 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>위험 구조물(신경·혈관·장기)과의 안전거리를 반드시 확인하시오.</div>
       <textarea class="fi" style="min-height:76px;" placeholder="피부층, 피하지방, 근막, 근육, 신경, 혈관 등 자침 경로상의 해부학적 구조 및 위험 구조물을 기재하시오."></textarea>
@@ -911,11 +907,11 @@ function addAE() {
       <textarea class="fi" style="min-height:56px;" placeholder="금기 자세, 자침 각도 특이사항, 이상반응 예방 등을 기재하시오."></textarea>
     </div>
 
-    <!-- 탐혈 과정 -->
-    <div class="ssl">탐혈 과정 · Location Process</div>
+    <!-- 탐혈 방법과 과정 -->
+    <div class="ssl">탐혈 방법과 과정 · Location Method &amp; Process</div>
     <div class="fr">
-      <label class="fl">탐혈 과정 (구체적으로 작성) <span style="color:var(--warn);font-size:9px;">필수</span></label>
-      <textarea class="fi" style="min-height:72px;" placeholder="손가락을 이용한 촉진 방법, 환자 반응 등 탐혈 과정을 구체적으로 기술하시오."></textarea>
+      <label class="fl">탐혈 방법과 과정 (구체적으로 작성) <span style="color:var(--warn);font-size:9px;">필수</span></label>
+      <textarea class="fi" style="min-height:80px;" placeholder="표준 취혈 기준점, 계측법, 체위, 손가락을 이용한 촉진 방법, 환자 반응 등 탐혈 방법과 과정을 구체적으로 기술하시오."></textarea>
     </div>
 
     <!-- 자침 기록 -->
@@ -943,17 +939,7 @@ function addAE() {
     </div>
     <div class="fr">
       <label class="fl">득기감(침감) 및 피시술자 반응</label>
-      <div style="margin-bottom:7px;">
-        <div class="chk-g">
-          <label class="chk-i"><input type="checkbox"> 산(酸)</label>
-          <label class="chk-i"><input type="checkbox"> 마(麻)</label>
-          <label class="chk-i"><input type="checkbox"> 창(脹)</label>
-          <label class="chk-i"><input type="checkbox"> 중(重)</label>
-          <label class="chk-i"><input type="checkbox"> 온(溫)</label>
-          <label class="chk-i"><input type="checkbox"> 무감(無感)</label>
-        </div>
-      </div>
-      <textarea class="fi" placeholder="득기감 발생 시점, 방사 방향, 강도 및 피시술자의 반응을 기술하시오."></textarea>
+      <textarea class="fi" placeholder="예) 침감 유형(산·마·창·중·온·무감 등), 득기감 발생 시점, 방사 방향, 강도 및 피시술자의 반응을 기술하시오."></textarea>
     </div>
     <div class="fr">
       <label class="fl">탐혈 및 자침 사진 첨부 <span style="font-size:10px;color:var(--text-faint);font-weight:400;">(이상반응 발생 시 근거자료로 권장, 최대 5장)</span></label>
@@ -1632,17 +1618,15 @@ function collectAECard(cardEl, n) {
   const targetTissue = depthBoxes[2] ? depthBoxes[2].value : '';
 
   const allTas = Array.from(cardEl.querySelectorAll('textarea'));
-  const preMethod = allTas[0] ? allTas[0].value : '';
-  const preAnatomy = allTas[1] ? allTas[1].value : '';
-  const prePrecautions = allTas[2] ? allTas[2].value : '';
-  const locProcess = allTas[3] ? allTas[3].value : '';
-  const deqiText = allTas[4] ? allTas[4].value : '';
-  const adverseEvent = allTas[5] ? allTas[5].value : '';
-  const usSummary = allTas[6] ? allTas[6].value : '';
+  const preMethod = '';
+  const preAnatomy = allTas[0] ? allTas[0].value : '';
+  const prePrecautions = allTas[1] ? allTas[1].value : '';
+  const locProcess = allTas[2] ? allTas[2].value : '';
+  const deqiText = allTas[3] ? allTas[3].value : '';
+  const adverseEvent = allTas[4] ? allTas[4].value : '';
+  const usSummary = allTas[5] ? allTas[5].value : '';
 
-  const deqiCb = cardEl.querySelector('.chk-g input[type=checkbox]');
-  const deqiGroup = deqiCb ? deqiCb.closest('.chk-g') : (cardEl.querySelectorAll('.chk-g')[1] || null);
-  const deqiChecks = deqiGroup ? Array.from(deqiGroup.querySelectorAll('input[type=checkbox]')).map(c => c.checked) : [];
+  const deqiChecks = [];
 
   const tSlots = [];
   const tSlotEls = cardEl.querySelectorAll('#ae' + n + '-t-list .us-slot');
@@ -1861,13 +1845,29 @@ function renderAECard(n, cardData, cardImgs) {
   }
 
   const allTas = Array.from(cardEl.querySelectorAll('textarea'));
-  if (allTas[0] && cardData.preMethod !== undefined) allTas[0].value = cardData.preMethod;
-  if (allTas[1] && cardData.preAnatomy !== undefined) allTas[1].value = cardData.preAnatomy;
-  if (allTas[2] && cardData.prePrecautions !== undefined) allTas[2].value = cardData.prePrecautions;
-  if (allTas[3] && cardData.locProcess !== undefined) allTas[3].value = cardData.locProcess;
-  if (allTas[4] && cardData.deqiText !== undefined) allTas[4].value = cardData.deqiText;
-  if (allTas[5] && cardData.adverseEvent !== undefined) allTas[5].value = cardData.adverseEvent;
-  if (allTas[6] && cardData.usSummary !== undefined) allTas[6].value = cardData.usSummary;
+  if (allTas[0] && cardData.preAnatomy !== undefined) allTas[0].value = cardData.preAnatomy;
+  if (allTas[1] && cardData.prePrecautions !== undefined) allTas[1].value = cardData.prePrecautions;
+  if (allTas[2]) {
+    // 구버전 preMethod가 있으면 locProcess와 합쳐 보존
+    const mergedLoc = [cardData.preMethod, cardData.locProcess].map(s => (s || '').trim()).filter(Boolean).join('\n');
+    if (mergedLoc) allTas[2].value = mergedLoc;
+    else if (cardData.locProcess !== undefined) allTas[2].value = cardData.locProcess;
+  }
+  if (allTas[3]) {
+    // 구버전 득기감 체크박스가 체크되어 있으면 서술 텍스트 앞에 보존
+    const DEQI_LABELS = ['산(酸)', '마(麻)', '창(脹)', '중(重)', '온(溫)', '무감(無感)'];
+    const checkedLabels = Array.isArray(cardData.deqiChecks)
+      ? cardData.deqiChecks.map((v, i) => v ? DEQI_LABELS[i] : '').filter(Boolean)
+      : [];
+    const baseDeqi = (cardData.deqiText || '').trim();
+    if (checkedLabels.length && !baseDeqi.includes(checkedLabels[0])) {
+      allTas[3].value = `[침감: ${checkedLabels.join(', ')}]` + (baseDeqi ? '\n' + baseDeqi : '');
+    } else if (cardData.deqiText !== undefined) {
+      allTas[3].value = cardData.deqiText;
+    }
+  }
+  if (allTas[4] && cardData.adverseEvent !== undefined) allTas[4].value = cardData.adverseEvent;
+  if (allTas[5] && cardData.usSummary !== undefined) allTas[5].value = cardData.usSummary;
 
   if (cardData.needleDir) {
     const dirRadios = cardEl.querySelectorAll('input[name="nd' + n + '"]');
@@ -1880,15 +1880,6 @@ function renderAECard(n, cardData, cardImgs) {
   if (depthBoxes[0] && cardData.needleDepth !== undefined) depthBoxes[0].value = cardData.needleDepth;
   if (depthBoxes[1] && cardData.needleGauge !== undefined) depthBoxes[1].value = cardData.needleGauge;
   if (depthBoxes[2] && cardData.targetTissue !== undefined) depthBoxes[2].value = cardData.targetTissue;
-
-  if (cardData.deqiChecks && Array.isArray(cardData.deqiChecks)) {
-    const deqiCb = cardEl.querySelector('.chk-g input[type=checkbox]');
-    const deqiGroup = deqiCb ? deqiCb.closest('.chk-g') : (cardEl.querySelectorAll('.chk-g')[1] || null);
-    if (deqiGroup) {
-      const chks = deqiGroup.querySelectorAll('input[type=checkbox]');
-      cardData.deqiChecks.forEach((val, i) => { if (chks[i]) chks[i].checked = !!val; });
-    }
-  }
 
   // Pre-create needle/palpation photo slots based on saved images
   if (cardImgs) {
