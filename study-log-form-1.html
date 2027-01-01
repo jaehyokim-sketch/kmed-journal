@@ -526,12 +526,22 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
       </div>
     </div>
     <div class="field">
-      <label for="f_paper_motive">탐구 동기 (수업 연계 질문)</label>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <label for="f_paper_motive">탐구 동기 (수업 연계 질문)</label>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('motiveImgInput').click()">🖼️ 이미지 추가</button>
+        <input type="file" id="motiveImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'motive')">
+      </div>
       <textarea id="f_paper_motive" placeholder="수업 내용 중 어떤 호기심·의문에서 이 논문을 선정하였는지 기술하십시오."></textarea>
+      <div class="img-grid" id="motiveImgGrid"></div>
     </div>
     <div class="field">
-      <label for="f_paper_bg">논문 이해를 위한 사전 배경지식</label>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <label for="f_paper_bg">논문 이해를 위한 사전 배경지식</label>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('bgImgInput').click()">🖼️ 이미지 추가</button>
+        <input type="file" id="bgImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'bg')">
+      </div>
       <textarea id="f_paper_bg" placeholder="논문의 핵심 병태생리, 생체지표, 해부·신경생리 개념 등 사전 학습 내용을 정리하십시오."></textarea>
+      <div class="img-grid" id="bgImgGrid"></div>
     </div>
 
     <h3 class="sub-h3">
@@ -612,9 +622,14 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
       </table>
     </div>
 
-    <h3 class="sub-h3">2.3. 연구의 한계점·모순 및 불확실성에 대한 비판적 평가 <span class="st-pill st-ok">⭐ 매우 우수 핵심</span></h3>
+    <h3 class="sub-h3">
+      2.3. 연구의 한계점·모순 및 불확실성에 대한 비판적 평가 <span class="st-pill st-ok">⭐ 매우 우수 핵심</span>
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('critiqueImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="critiqueImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'critique')">
+    </h3>
     <div class="field">
       <textarea id="f_paper_critique" class="tall" placeholder="예: 1) 생리지표와 임상효과의 괴리, 2) 복합 배혈로 인한 교란 변수, 3) 샴침(대조군) 맹검 및 위약 한계 등 논문 설계의 약점과 후속 연구 과제를 비판적으로 평가하십시오."></textarea>
+      <div class="img-grid" id="critiqueImgGrid"></div>
     </div>
   </section>
 
@@ -636,14 +651,24 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
       </div>
     </div>
 
-    <h3 class="sub-h3">3.1. 수업 내용과 탐구 논문의 유기적 통합 고찰</h3>
+    <h3 class="sub-h3">
+      3.1. 수업 내용과 탐구 논문의 유기적 통합 고찰
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s3_1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="s3_1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's3_1')">
+    </h3>
     <div class="field">
       <textarea id="f_s3_integrate" class="tall" placeholder="강의에서 배운 경맥 병후·특수혈 작용 기전과 탐구 논문의 현대 신경생리학적 근거가 어떻게 연결·대비되는지 종합 서술하십시오."></textarea>
+      <div class="img-grid" id="s3_1ImgGrid"></div>
     </div>
 
-    <h3 class="sub-h3">3.2. 학습자 독자 가설 수립 및 비교 분석 <span class="st-pill st-ok">⭐ 매우 우수 핵심</span></h3>
+    <h3 class="sub-h3">
+      3.2. 학습자 독자 가설 수립 및 비교 분석 <span class="st-pill st-ok">⭐ 매우 우수 핵심</span>
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s3_2ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="s3_2ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's3_2')">
+    </h3>
     <div class="field">
       <textarea id="f_s3_hypothesis" class="tall" placeholder="자신만의 정리 체계(예: 국소혈 vs 원위혈 반사 경로 비교, 후속 실험 설계 가설 등)를 독자적으로 제시하십시오."></textarea>
+      <div class="img-grid" id="s3_2ImgGrid"></div>
     </div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px;">
@@ -664,9 +689,14 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
       </table>
     </div>
 
-    <h3 class="sub-h3">3.3. 교수자에게 드리는 학술 질문 (Question to Professor)</h3>
+    <h3 class="sub-h3">
+      3.3. 교수자에게 드리는 학술 질문 (Question to Professor)
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s3_3ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="s3_3ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's3_3')">
+    </h3>
     <div class="field">
       <textarea id="f_s3_question" placeholder="수업 및 탐구 논문 분석 과정에서 도출된 심층 학술 질문을 구체적으로 작성하십시오."></textarea>
+      <div class="img-grid" id="s3_3ImgGrid"></div>
     </div>
   </section>
 
@@ -794,7 +824,7 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
 <script>
 const STORAGE_KEY = 'kmed_studylog1_v1';
 const STORAGE_FALLBACK = 'kmed_studylog1_v1_textonly';
-const imgStore = { s1g1: [], s1g2: [], s1m1: [], s1m2: [], cb1: [], cb2: [], cb3: [], cb4: [], cb5: [] };
+const imgStore = { s1g1: [], s1g2: [], s1m1: [], s1m2: [], motive: [], bg: [], cb1: [], cb2: [], cb3: [], cb4: [], cb5: [], critique: [], s3_1: [], s3_2: [], s3_3: [] };
 let isDirty = false;
 let autosaveTimer = null;
 
@@ -1346,21 +1376,27 @@ function collectState() {
       title: document.getElementById('f_paper_title').value,
       src: document.getElementById('f_paper_src').value,
       motive: document.getElementById('f_paper_motive').value,
+      motiveImages: imgStore.motive,
       bg: document.getElementById('f_paper_bg').value,
+      bgImages: imgStore.bg,
       cb: [1,2,3,4,5].map(i => document.getElementById(`f_cb_${i}`).value),
       cbImages: [1,2,3,4,5].map(i => imgStore[`cb${i}`]),
-      critique: document.getElementById('f_paper_critique').value
+      critique: document.getElementById('f_paper_critique').value,
+      critiqueImages: imgStore.critique
     },
     sec3: {
       selfWritten: document.getElementById('f_self_written').checked,
       integrate: document.getElementById('f_s3_integrate').value,
+      images1: imgStore.s3_1,
       hypothesis: document.getElementById('f_s3_hypothesis').value,
+      images2: imgStore.s3_2,
       compare: Array.from(document.querySelectorAll('#compareTbody tr')).map(tr => ({
         key: tr.querySelector('.cmp-key').value,
         a:   tr.querySelector('.cmp-a').value,
         b:   tr.querySelector('.cmp-b').value
       })),
-      question: document.getElementById('f_s3_question').value
+      question: document.getElementById('f_s3_question').value,
+      images3: imgStore.s3_3
     },
     sec4: {
       refs: Array.from(document.querySelectorAll('#refTbody tr')).map(tr => ({
@@ -1429,7 +1465,11 @@ function restoreState(st) {
   document.getElementById('f_paper_title').value = s2.title ?? '';
   document.getElementById('f_paper_src').value = s2.src ?? '';
   document.getElementById('f_paper_motive').value = s2.motive ?? '';
+  imgStore.motive = Array.isArray(s2.motiveImages) ? s2.motiveImages : [];
+  renderImages('motive');
   document.getElementById('f_paper_bg').value = s2.bg ?? '';
+  imgStore.bg = Array.isArray(s2.bgImages) ? s2.bgImages : [];
+  renderImages('bg');
   (s2.cb || ['','','','','']).forEach((v, i) => {
     const el = document.getElementById(`f_cb_${i + 1}`);
     if (el) el.value = v ?? '';
@@ -1439,14 +1479,22 @@ function restoreState(st) {
     renderImages(`cb${i}`);
   });
   document.getElementById('f_paper_critique').value = s2.critique ?? '';
+  imgStore.critique = Array.isArray(s2.critiqueImages) ? s2.critiqueImages : [];
+  renderImages('critique');
 
   const s3 = st.sec3 || {};
   document.getElementById('f_self_written').checked = !!s3.selfWritten;
   document.getElementById('f_s3_integrate').value = s3.integrate ?? '';
+  imgStore.s3_1 = Array.isArray(s3.images1) ? s3.images1 : [];
+  renderImages('s3_1');
   document.getElementById('f_s3_hypothesis').value = s3.hypothesis ?? '';
+  imgStore.s3_2 = Array.isArray(s3.images2) ? s3.images2 : [];
+  renderImages('s3_2');
   document.getElementById('compareTbody').innerHTML = '';
   (s3.compare || []).forEach(r => addCompareRow(r));
   document.getElementById('f_s3_question').value = s3.question ?? '';
+  imgStore.s3_3 = Array.isArray(s3.images3) ? s3.images3 : [];
+  renderImages('s3_3');
 
   const s4 = st.sec4 || {};
   document.getElementById('refTbody').innerHTML = '';
@@ -1490,7 +1538,9 @@ function saveToLocal() {
   } catch {
     try {
       const lite = JSON.parse(JSON.stringify(st));
-      lite.sec1.gImages1 = []; lite.sec1.gImages2 = []; lite.sec1.mImages1 = []; lite.sec1.mImages2 = []; lite.sec2.cbImages = [[],[],[],[],[]];
+      lite.sec1.gImages1 = []; lite.sec1.gImages2 = []; lite.sec1.mImages1 = []; lite.sec1.mImages2 = [];
+      lite.sec2.motiveImages = []; lite.sec2.bgImages = []; lite.sec2.cbImages = [[],[],[],[],[]]; lite.sec2.critiqueImages = [];
+      lite.sec3.images1 = []; lite.sec3.images2 = []; lite.sec3.images3 = [];
       localStorage.setItem(STORAGE_FALLBACK, JSON.stringify(lite));
       statusEl.textContent = `텍스트 백업됨 (${nowStr}) · HTML 저장 권장`;
       statusEl.style.color = 'var(--amber)';
@@ -1614,13 +1664,14 @@ ${sec1BodyHtml}
   <tr><th style="width:22%;">논문 유형</th><td>${st.sec2.paperType === 'non_empirical' ? '문헌고찰·종설·설문 등 비실증 논문' : '가설연역적 실증 논문 (실험·임상 RCT 등)'}</td></tr>
   <tr><th>선정 논문 제목</th><td>${escHtml(st.sec2.title)}</td></tr>
   <tr><th>저자 및 출처 (DOI)</th><td>${escHtml(st.sec2.src)}</td></tr>
-  <tr><th>탐구 동기</th><td>${nl2br(st.sec2.motive)}</td></tr>
-  <tr><th>사전 배경지식</th><td>${nl2br(st.sec2.bg)}</td></tr>
+  <tr><th>탐구 동기</th><td>${nl2br(st.sec2.motive)}${imgHtml(st.sec2.motiveImages)}</td></tr>
+  <tr><th>사전 배경지식</th><td>${nl2br(st.sec2.bg)}${imgHtml(st.sec2.bgImages)}</td></tr>
 </table>
 <h3>2.2. 클로드 베르나르 5단계 과학적 방법론 분석표</h3>
 <table><tbody>${cbRows}</tbody></table>
 <h3>2.3. 연구의 한계점·모순 및 불확실성에 대한 비판적 평가</h3>
 <div class="box">${nl2br(st.sec2.critique) || '-'}</div>
+${imgHtml(st.sec2.critiqueImages)}
 
 <h2>3. 요약 및 토론 (30%) ― 수업–탐구 통합 및 독자적 고찰</h2>
 <div class="box ${st.sec3.selfWritten ? 'ok' : 'warn'}">
@@ -1628,11 +1679,14 @@ ${sec1BodyHtml}
 </div>
 <h3>3.1. 수업 내용과 탐구 논문의 유기적 통합 고찰</h3>
 <div class="box">${nl2br(st.sec3.integrate) || '-'}</div>
+${imgHtml(st.sec3.images1)}
 <h3>3.2. 학습자 독자 가설 수립 및 비교 분석</h3>
 <div class="box">${nl2br(st.sec3.hypothesis) || '-'}</div>
+${imgHtml(st.sec3.images2)}
 ${cmpRows ? `<table><thead><tr><th>비교 항목</th><th>관점 A</th><th>관점 B</th></tr></thead><tbody>${cmpRows}</tbody></table>` : ''}
 <h3>3.3. 교수자에게 드리는 학술 질문</h3>
 <div class="box">${nl2br(st.sec3.question) || '-'}</div>
+${imgHtml(st.sec3.images3)}
 
 <h2>4. 출처 및 참고문헌 표기</h2>
 ${refList}
