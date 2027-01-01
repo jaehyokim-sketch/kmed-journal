@@ -219,15 +219,17 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
 .radio-pill input { accent-color:var(--indigo); cursor:pointer; }
 .radio-pill:has(input:checked) { background:var(--indigo-lt); border-color:var(--indigo); color:var(--indigo); }
 
-/* ─── Image Attachments ─── */
-.img-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; margin-top:10px; }
+/* ─── Image Attachments (문서 흐름형: 이미지 + 이어지는 새 단락 서술) ─── */
+.img-grid { display:flex; flex-direction:column; gap:14px; margin-top:12px; }
+.img-block { display:flex; flex-direction:column; gap:10px; }
 .img-card {
   border:1px solid var(--border); border-radius:7px; padding:10px; background:var(--surf-alt);
-  display:flex; flex-direction:column; gap:7px;
+  display:flex; flex-direction:column; gap:7px; max-width:520px;
 }
-.img-card img { width:100%; max-height:190px; object-fit:contain; background:#fff; border-radius:4px; border:1px solid var(--border-lt); }
+.img-card img { width:100%; max-height:240px; object-fit:contain; background:#fff; border-radius:4px; border:1px solid var(--border-lt); }
 .img-card-foot { display:flex; gap:6px; align-items:center; }
-.img-card textarea { min-height:76px; font-size:12.5px; }
+.img-para-wrap { display:flex; flex-direction:column; gap:4px; }
+.img-para-lbl { font-size:12px; font-weight:600; color:var(--text-sec); }
 
 /* ─── Checklist ─── */
 .checklist { list-style:none; display:flex; flex-direction:column; gap:8px; }
@@ -1157,17 +1159,22 @@ function renderImages(target) {
   if (!grid) return;
   grid.innerHTML = '';
   arr.forEach((item, idx) => {
-    const card = document.createElement('div');
-    card.className = 'img-card';
-    card.innerHTML = `
-      <img src="${item.dataUrl}" alt="첨부 이미지 ${idx + 1}">
-      <div class="img-card-foot">
-        <input type="text" placeholder="이미지 출처 필수 입력 (예: 교재 p.42)" value="${escHtml(item.source || '')}" oninput="updateImgSource('${target}', ${idx}, this.value)">
-        <button type="button" class="btn btn-danger-outline btn-sm no-print" onclick="removeImage('${target}', ${idx})">✕</button>
+    const block = document.createElement('div');
+    block.className = 'img-block';
+    block.innerHTML = `
+      <div class="img-card">
+        <img src="${item.dataUrl}" alt="첨부 이미지 ${idx + 1}">
+        <div class="img-card-foot">
+          <input type="text" placeholder="이미지 출처 필수 입력 (예: 교재 p.42)" value="${escHtml(item.source || '')}" oninput="updateImgSource('${target}', ${idx}, this.value)">
+          <button type="button" class="btn btn-danger-outline btn-sm no-print" onclick="removeImage('${target}', ${idx})">✕</button>
+        </div>
       </div>
-      <textarea placeholder="이미지에 대한 설명 및 관련 내용을 서술하십시오..." oninput="updateImgDesc('${target}', ${idx}, this.value)">${escHtml(item.desc || '')}</textarea>
+      <div class="img-para-wrap">
+        <label class="img-para-lbl">이어지는 서술 단락 ${idx + 1}</label>
+        <textarea class="tall" placeholder="이미지 이후 이어지는 새로운 단락의 본문 내용을 서술하십시오..." oninput="updateImgDesc('${target}', ${idx}, this.value)">${escHtml(item.desc || '')}</textarea>
+      </div>
     `;
-    grid.appendChild(card);
+    grid.appendChild(block);
   });
 }
 
@@ -1487,7 +1494,7 @@ function exportStandaloneHtml() {
     .map(r => `<tr><td><strong>${escHtml(r.name)}</strong></td><td>${nl2br(r.loc)}</td><td>${nl2br(r.anat)}</td><td>${nl2br(r.safe)}</td><td>${nl2br(r.risk)}</td><td>${nl2br(r.ind)}</td></tr>`).join('')
     || '<tr><td colspan="6" style="color:#888;text-align:center;">입력된 경혈 항목 없음</td></tr>';
 
-  const imgHtml = arr => (arr && arr.length) ? `<div class="imgs">${arr.map(im => `<figure><img src="${im.dataUrl}" alt=""><figcaption>출처: ${escHtml(im.source || '(출처 미기재)')}</figcaption>${im.desc && im.desc.trim() ? `<div class="img-desc">${nl2br(im.desc)}</div>` : ''}</figure>`).join('')}</div>` : '';
+  const imgHtml = arr => (arr && arr.length) ? arr.map(im => `<figure class="flow-fig"><img src="${im.dataUrl}" alt=""><figcaption>출처: ${escHtml(im.source || '(출처 미기재)')}</figcaption></figure>${im.desc && im.desc.trim() ? `<div class="box">${nl2br(im.desc)}</div>` : ''}`).join('') : '';
 
   const wkInfo = SYLLABUS_WEEKS[st.sec1.weekPreset];
   const sec1BodyHtml = st.sec1.mode === 'general'
@@ -1553,8 +1560,9 @@ ${imgHtml(st.sec1.mImages2)}
   .imgs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;}
   figure{margin:0;max-width:46%;border:1px solid #DDE8F4;padding:6px;border-radius:6px;}
   figure img{max-width:100%;max-height:65mm;display:block;margin:0 auto;}
+  figure.flow-fig{margin:10px 0;max-width:480px;border:1px solid #DDE8F4;padding:6px;border-radius:6px;}
+  figure.flow-fig img{max-width:100%;max-height:65mm;display:block;margin:0 auto;}
   figcaption{font-size:8.5pt;color:#4A6585;margin-top:4px;text-align:center;}
-  .img-desc{font-size:9.5pt;color:#192E4A;margin-top:6px;padding-top:6px;border-top:1px dashed #DDE8F4;text-align:left;line-height:1.6;}
   .foot{margin-top:28px;padding-top:10px;border-top:1px solid #C8D8EC;font-size:8.5pt;color:#7B92AE;}
   @media print{body{margin:0;padding:0;font-size:10pt;}}
 </style>
