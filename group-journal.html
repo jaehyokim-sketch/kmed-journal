@@ -932,6 +932,7 @@ function addAE() {
         <label class="chk-i"><input type="radio" name="nd${n}" value="x" onchange="onNeedleDirChange(${n},'x')"> 자침하지 않음</label>
       </div>
     </div>
+    <div id="ae-needling-details-${n}">
     <div class="fr">
       <label class="fl">자입 각도(θ), 자입 길이(L) 및 자침 심도(D) 산출 <span style="color:var(--warn);font-size:9px;">필수</span></label>
       <div class="depth-row">
@@ -952,6 +953,7 @@ function addAE() {
     <div class="fr">
       <label class="fl">득기감(침감) 및 피시술자 반응</label>
       <textarea class="fi" placeholder="예) 침감 유형(산·마·창·중·온·무감 등), 득기감 발생 시점, 방사 방향, 강도 및 피시술자의 반응을 기술하시오."></textarea>
+    </div>
     </div>
     <div class="fr">
       <label class="fl">탐혈 및 자침 사진 첨부 <span style="font-size:10px;color:var(--text-faint);font-weight:400;">(이상반응 발생 시 근거자료로 권장, 최대 5장)</span></label>
@@ -1632,6 +1634,8 @@ function onNeedleDirChange(n, dir) {
   const angEl = document.getElementById('ae-angle-' + n);
   const lenEl = document.getElementById('ae-len-' + n);
   const depEl = document.getElementById('ae-depth-' + n);
+  const detailsEl = document.getElementById('ae-needling-details-' + n);
+  if (detailsEl) detailsEl.style.display = (dir === 'x') ? 'none' : '';
   if (!angEl) return;
   if (dir === 'p') {
     angEl.value = '90';
@@ -1928,6 +1932,8 @@ function renderAECard(n, cardData, cardImgs) {
   if (cardData.needleDir) {
     const dirRadios = cardEl.querySelectorAll('input[name="nd' + n + '"]');
     dirRadios.forEach(r => { r.checked = (r.value === cardData.needleDir); });
+    const detailsEl = document.getElementById('ae-needling-details-' + n);
+    if (detailsEl) detailsEl.style.display = (cardData.needleDir === 'x') ? 'none' : '';
   }
 
   const angleInp  = document.getElementById('ae-angle-' + n)  || cardEl.querySelector('.angle-in');
