@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>경혈학-침구의학 연계 실습 포털 · 원광대 한의과대학</title>
+<title>경혈학-침구의학 연계 교육과정 포털 · 원광대 한의과대학</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap">
 
 <style>
@@ -85,6 +85,8 @@ body {
   border-left:2px solid transparent;transition:all .14s;
 }
 .nav-link:hover,.nav-link.active { color:var(--blue);background:var(--blue-lt);border-left-color:var(--blue); }
+.nav-link.nav-sub { padding:5px 20px 5px 36px;font-size:12px;color:var(--text-fnt); }
+.nav-link.nav-sub:hover,.nav-link.nav-sub.active { color:var(--indigo);background:var(--indigo-lt);border-left-color:var(--indigo); }
 .nav-link svg { flex-shrink:0;opacity:.65; }
 .nav-divider { height:1px;background:var(--border-lt);margin:10px 20px; }
 .sidebar-footer { margin-top:auto;padding:16px 20px;border-top:1px solid var(--border-lt);font-size:11px;color:var(--text-fnt);line-height:1.5; }
@@ -249,31 +251,27 @@ body {
     <div class="brand-name">경혈학교실 &amp; 침구의학교실</div>
   </div>
 
-  <div class="nav-section-lbl">실습 도구</div>
-  <a class="nav-link" href="#tools">
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H4z"/></svg>
-    실습 도구 목록
-  </a>
-  <a class="nav-link" href="#checklist">
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M7 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 1 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0zM7 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm-1.496-.854a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 .708-.708l.146.147 1.146-1.147a.5.5 0 0 1 .708 0z"/></svg>
-    동의서·체크리스트
-  </a>
-  <a class="nav-link" href="#journal">
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.746c-.917-.35-2.107-.692-3.287-.811-1.094-.11-2.278-.036-3.213.492V2.687z"/></svg>
-    경혈학 실습일지
-  </a>
-  <a class="nav-link" href="#vitalsign">
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 1a6 6 0 1 1 0 12A6 6 0 0 1 8 2zm0 1a5 5 0 1 0 0 10A5 5 0 0 0 8 3zm0 1a4 4 0 1 1 0 8A4 4 0 0 1 8 4zm-.5 2v2.5H6a.5.5 0 0 0 0 1h2a.5.5 0 0 0 .5-.5V6a.5.5 0 0 0-1 0z"/></svg>
-    생체징후·위생관리
-  </a>
-  <a class="nav-link" href="#studylog">
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"/><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
-    학습일지 작성 가이드
-  </a>
-  <a class="nav-link" href="#curriculum">
+  <div class="nav-section-lbl">교육과정 포털 메뉴</div>
+  <a class="nav-link" href="#curriculum-sec">
     <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917l-7.5-3.5z"/><path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466 4.176 9.032z"/></svg>
-    경혈학 교육과정 소개
+    경혈학교육과정 소개
   </a>
+
+  <a class="nav-link" href="#studylog-sec">
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"/><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+    학습일지 관리
+  </a>
+  <a class="nav-link nav-sub" href="#studylog-guide">└ 작성가이드</a>
+  <a class="nav-link nav-sub" href="#studylog-1">└ 경혈학1 학습일지</a>
+  <a class="nav-link nav-sub" href="#studylog-2">└ 경혈학2 학습일지</a>
+
+  <a class="nav-link" href="#practice-sec">
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H4z"/></svg>
+    실습도구
+  </a>
+  <a class="nav-link nav-sub" href="#checklist">└ 동의서·체크리스트</a>
+  <a class="nav-link nav-sub" href="#journal">└ 경혈학 실습일지</a>
+  <a class="nav-link nav-sub" href="#vitalsign">└ 생체징후·위생관리</a>
 
   <div class="nav-divider"></div>
 
@@ -296,21 +294,158 @@ body {
 <main class="main">
 
   <!-- Page header -->
-  <div class="page-header" id="tools">
+  <div class="page-header" id="top">
     <div class="page-eyebrow">원광대학교 한의과대학 경혈학교실 &amp; 침구의학교실</div>
-    <h1 class="page-h1">경혈학-침구의학 연계 실습 포털</h1>
-    <p class="page-sub">실습일지 · 피험자 동의서 · 사전-사후 체크리스트 · 학습일지 작성 가이드 · 경혈학 교육과정 소개 통합 포털</p>
+    <h1 class="page-h1">경혈학-침구의학 연계 교육과정 포털</h1>
+    <p class="page-sub">경혈학교육과정 소개 · 학습일지 관리(작성가이드·경혈학1·경혈학2) · 실습도구 통합 포털</p>
   </div>
 
-  <!-- ─── 실습 도구 목록 ─── -->
-  <section class="doc-section" id="tools-list">
+  <!-- ─── 1. 경혈학교육과정 소개 ─── -->
+  <section class="doc-section" id="curriculum-sec">
+    <h2 class="section-h2">
+      <span class="h2-icon" style="background:var(--celadon-lt);color:var(--celadon);">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917l-7.5-3.5z"/></svg>
+      </span>
+      경혈학교육과정 소개
+    </h2>
+    <div class="tool-cards">
+      <div class="tool-card" id="curriculum">
+        <div class="tool-card-accent celadon"></div>
+        <div class="tool-card-body">
+          <div class="tool-card-head">
+            <div class="tool-card-title-group">
+              <div class="tool-tag celadon">교과목 · 교육과정 안내</div>
+              <div class="tool-card-name">원광대학교 한의과대학 경혈학 교육과정 소개</div>
+              <div class="tool-card-en">Vertically Integrated Acupoint Science Curriculum · 1st &amp; 2nd Year (6 Courses)</div>
+            </div>
+            <div class="tool-card-links">
+              <a class="link-btn celadon-btn" href="curriculum.html" target="_blank">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+                교육과정 보기
+              </a>
+            </div>
+          </div>
+          <p class="tool-card-desc">본과 1·2학년 네 학기에 걸쳐 이론 3과목(경혈학1·경혈학2·경혈침구의학)과 실습 3과목(경혈학실습·경혈학임상술기실습·침구경혈임상술기실습)이 계단처럼 맞물려 이어지는 수직적 통합 교육과정 안내서입니다. 교과목 이수 흐름도, 경맥 지도 매트릭스, 학기별 16주차 강의·실습 대조표, 교과목별 목표·분반·성적평가 비율, 학습성과(PO) 및 실습 운영 원칙을 인터랙티브하게 제공합니다.</p>
+          <div class="chip-row">
+            <div class="chip"><span class="chip-dot celadon"></span>이론 3 · 실습 3 수직통합</div>
+            <div class="chip"><span class="chip-dot celadon"></span>이수 흐름도 (SVG)</div>
+            <div class="chip"><span class="chip-dot celadon"></span>경맥 지도 매트릭스</div>
+            <div class="chip"><span class="chip-dot celadon"></span>학기별 16주차 계획</div>
+            <div class="chip"><span class="chip-dot celadon"></span>교과목별 성적평가</div>
+            <div class="chip"><span class="chip-dot celadon"></span>학습성과 (PO)</div>
+            <div class="chip"><span class="chip-dot celadon"></span>실습 운영 원칙</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── 2. 학습일지 관리 ─── -->
+  <section class="doc-section" id="studylog-sec">
+    <h2 class="section-h2">
+      <span class="h2-icon" style="background:var(--indigo-lt);color:var(--indigo);">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"/><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+      </span>
+      학습일지 관리
+    </h2>
+    <p class="prose" style="margin-bottom:20px;">클로드 베르나르 5단계 과학적 탐구학습 방법론과 AI 연구윤리 규범(v3.5)에 기반한 작성가이드 및 경혈학1·경혈학2 전용 HTML 학습일지 작성 폼을 제공합니다.</p>
+
+    <div class="tool-cards">
+
+      <!-- 2-1 작성가이드 -->
+      <div class="tool-card" id="studylog-guide">
+        <div class="tool-card-accent indigo"></div>
+        <div class="tool-card-body">
+          <div class="tool-card-head">
+            <div class="tool-card-title-group">
+              <div class="tool-tag indigo">학습일지 · 작성가이드 (v3.5)</div>
+              <div class="tool-card-name">경혈학 관련 교과목 학습일지 작성 가이드</div>
+              <div class="tool-card-en">Acupoint Science Study Log Writing Guide · Claude Bernard 5-Step &amp; AI Ethics</div>
+            </div>
+            <div class="tool-card-links">
+              <a class="link-btn indigo-btn" href="study-log.html" target="_blank">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+                작성가이드 열기
+              </a>
+            </div>
+          </div>
+          <p class="tool-card-desc">표준 파일명·제출 규격, 4대 핵심 섹션 구성, 클로드 베르나르 5단계 탐구학습, 4대 표준 참고문헌 양식, AI 활용 윤리 및 투명성 선언, 5단계 Gate 평가 기준(D1~D8 · R1~R6 · 상한선)과 제출 전 자가점검 체크리스트를 안내합니다.</p>
+          <div class="chip-row">
+            <div class="chip"><span class="chip-dot indigo"></span>표준 파일명·제출 규격</div>
+            <div class="chip"><span class="chip-dot indigo"></span>4대 핵심 섹션</div>
+            <div class="chip"><span class="chip-dot indigo"></span>클로드 베르나르 5단계</div>
+            <div class="chip"><span class="chip-dot indigo"></span>AI 연구윤리·투명성 선언</div>
+            <div class="chip"><span class="chip-dot indigo"></span>5단계 Gate 평가 기준</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-2 경혈학1 학습일지 -->
+      <div class="tool-card" id="studylog-1">
+        <div class="tool-card-accent blue"></div>
+        <div class="tool-card-body">
+          <div class="tool-card-head">
+            <div class="tool-card-title-group">
+              <div class="tool-tag blue">학습일지 · 경혈학1 (총론 1~8차 · 각론 9~12차)</div>
+              <div class="tool-card-name">경혈학1 학습일지 작성 폼</div>
+              <div class="tool-card-en">Acupoint Science 1 Study Log Form · General Theory &amp; Hand Meridians</div>
+            </div>
+            <div class="tool-card-links">
+              <a class="link-btn primary" href="study-log-form-1.html" target="_blank">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10z"/></svg>
+                경혈학1 학습일지 열기
+              </a>
+            </div>
+          </div>
+          <p class="tool-card-desc">경혈학1 12개 차수별 학습주제(총론 1~8차: 경락 정의·기능·경기론·경락계통·수혈론·특정혈·역사 / 각론 9~12차: 수태음폐경·수소음심경·수궐음심포경·수양명대장경·수태양소장경과 경외기혈)를 선택해 작성하는 HTML 폼입니다. 모든 서술항에 이미지 첨부 및 이어지는 단락 자동 생성, 단일 HTML 저장·재불러오기를 지원합니다.</p>
+          <div class="chip-row">
+            <div class="chip"><span class="chip-dot blue"></span>총론 1~8차 · 각론 9~12차 프리셋</div>
+            <div class="chip"><span class="chip-dot blue"></span>서술항별 이미지 + 새 단락 생성</div>
+            <div class="chip"><span class="chip-dot blue"></span>표준 파일명 자동 생성</div>
+            <div class="chip"><span class="chip-dot blue"></span>단일 HTML 저장/불러오기</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-3 경혈학2 학습일지 -->
+      <div class="tool-card" id="studylog-2">
+        <div class="tool-card-accent jade"></div>
+        <div class="tool-card-body">
+          <div class="tool-card-head">
+            <div class="tool-card-title-group">
+              <div class="tool-tag jade">학습일지 · 경혈학2 (1차 자침 개괄 · 2~10차 경맥 및 경외기혈)</div>
+              <div class="tool-card-name">경혈학2 학습일지 작성 폼</div>
+              <div class="tool-card-en">Acupoint Science 2 Study Log Form · Needling Overview &amp; 9 Meridians</div>
+            </div>
+            <div class="tool-card-links">
+              <a class="link-btn jade-btn" href="study-log-form.html" target="_blank">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10z"/></svg>
+                경혈학2 학습일지 열기
+              </a>
+            </div>
+          </div>
+          <p class="tool-card-desc">경혈학2 10개 차수별 학습주제(1차 자침의 개괄, 2~10차 수소양삼초경·임맥·족양명위경·족태음비경·독맥·족태양방광경·족소음신경·족소양담경·족궐음간경과 경외기혈)에 맞춰 작성하는 HTML 폼입니다. 경혈·경외기혈 국소해부 및 안전자침심도 표, 서술항별 이미지+새 단락 생성, 단일 HTML 저장·재불러오기를 지원합니다.</p>
+          <div class="chip-row">
+            <div class="chip"><span class="chip-dot jade"></span>1차 자침 개괄 · 2~10차 9개 경맥</div>
+            <div class="chip"><span class="chip-dot jade"></span>소속 경혈·경외기혈 안전심도 표</div>
+            <div class="chip"><span class="chip-dot jade"></span>서술항별 이미지 + 새 단락 생성</div>
+            <div class="chip"><span class="chip-dot jade"></span>단일 HTML 저장/불러오기</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── 3. 실습도구 ─── -->
+  <section class="doc-section" id="practice-sec">
     <h2 class="section-h2">
       <span class="h2-icon">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H4z"/></svg>
       </span>
-      실습 도구 목록
+      실습도구
     </h2>
-    <p class="prose" style="margin-bottom:20px;">아래 다섯 도구를 목적에 맞게 활용하여 교육과정 안내, 실습 기록 및 학습일지 작성을 진행합니다. 브라우저만 있으면 별도 설치 없이 사용 가능합니다.</p>
+    <p class="prose" style="margin-bottom:20px;">실습 교과목에서 피험자 동의서, 탐혈·자침·초음파 실습일지, 생체징후·위생관리 실습 기록을 브라우저에서 별도 설치 없이 작성·저장할 수 있습니다.</p>
 
     <div class="tool-cards">
 
@@ -407,75 +542,6 @@ body {
         </div>
       </div>
 
-      <!-- ④ 경혈학 학습일지 작성 가이드 -->
-      <div class="tool-card" id="studylog">
-        <div class="tool-card-accent indigo"></div>
-        <div class="tool-card-body">
-          <div class="tool-card-head">
-            <div class="tool-card-title-group">
-              <div class="tool-tag indigo">④ 경혈학 학습일지 안내</div>
-              <div class="tool-card-name">경혈학 관련 교과목 학습일지 작성 가이드 (2026 개정판)</div>
-              <div class="tool-card-en">Acupoint Science Study Log Writing Guide · Claude Bernard 5-Step &amp; AI Ethics</div>
-            </div>
-            <div class="tool-card-links">
-              <a class="link-btn indigo-btn" href="study-log.html" target="_blank">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
-                작성 가이드
-              </a>
-              <a class="link-btn primary" href="study-log-form-1.html" target="_blank">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10z"/></svg>
-                경혈학1 학습일지
-              </a>
-              <a class="link-btn jade-btn" href="study-log-form.html" target="_blank">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10z"/></svg>
-                경혈학2 학습일지
-              </a>
-            </div>
-          </div>
-          <p class="tool-card-desc">클로드 베르나르의 5단계 과학적 탐구학습 방법론과 AI 연구윤리 규범에 기반한 경혈학 교과목 학습일지 종합 안내서입니다. 표준 파일명·제출 규격, 4대 핵심 섹션 구성, 4대 표준 참고문헌 양식, AI 활용 허용·금지 범위 및 필수 투명성 선언문, 5단계 Gate 평가 기준, 제출 전 자가점검 체크리스트를 제공합니다.</p>
-          <div class="chip-row">
-            <div class="chip"><span class="chip-dot indigo"></span>표준 파일명·PDF 규격</div>
-            <div class="chip"><span class="chip-dot indigo"></span>4대 핵심 섹션 구성</div>
-            <div class="chip"><span class="chip-dot indigo"></span>클로드 베르나르 5단계</div>
-            <div class="chip"><span class="chip-dot indigo"></span>4대 표준 참고문헌 양식</div>
-            <div class="chip"><span class="chip-dot indigo"></span>AI 연구윤리·투명성 선언</div>
-            <div class="chip"><span class="chip-dot indigo"></span>5단계 Gate 평가 기준</div>
-            <div class="chip"><span class="chip-dot indigo"></span>제출 전 자가점검</div>
-            <div class="chip"><span class="chip-dot indigo"></span>FAQ · 부정행위 안내</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ⑤ 경혈학 교육과정 소개 -->
-      <div class="tool-card" id="curriculum">
-        <div class="tool-card-accent celadon"></div>
-        <div class="tool-card-body">
-          <div class="tool-card-head">
-            <div class="tool-card-title-group">
-              <div class="tool-tag celadon">⑤ 교과목·교육과정 안내</div>
-              <div class="tool-card-name">원광대학교 한의과대학 경혈학 교육과정 소개</div>
-              <div class="tool-card-en">Vertically Integrated Acupoint Science Curriculum · 1st &amp; 2nd Year (6 Courses)</div>
-            </div>
-            <div class="tool-card-links">
-              <a class="link-btn celadon-btn" href="curriculum.html" target="_blank">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
-                교육과정 보기
-              </a>
-            </div>
-          </div>
-          <p class="tool-card-desc">본과 1·2학년 네 학기에 걸쳐 이론 3과목(경혈학1·경혈학2·경혈침구의학)과 실습 3과목(경혈학실습·경혈학임상술기실습·침구경혈임상술기실습)이 계단처럼 맞물려 이어지는 수직적 통합 교육과정 안내서입니다. 교과목 이수 흐름도, 경맥 지도 매트릭스, 학기별 16주차 강의·실습 대조표, 교과목별 목표·분반·성적평가 비율, 학습성과(PO) 및 실습 운영 원칙을 인터랙티브하게 제공합니다.</p>
-          <div class="chip-row">
-            <div class="chip"><span class="chip-dot celadon"></span>이론 3 · 실습 3 수직통합</div>
-            <div class="chip"><span class="chip-dot celadon"></span>이수 흐름도 (SVG)</div>
-            <div class="chip"><span class="chip-dot celadon"></span>경맥 지도 매트릭스</div>
-            <div class="chip"><span class="chip-dot celadon"></span>학기별 16주차 계획</div>
-            <div class="chip"><span class="chip-dot celadon"></span>교과목별 성적평가</div>
-            <div class="chip"><span class="chip-dot celadon"></span>학습성과 (PO)</div>
-            <div class="chip"><span class="chip-dot celadon"></span>실습 운영 원칙</div>
-          </div>
-        </div>
-      </div>
-
     </div><!-- /.tool-cards -->
 
     <div class="info-note" style="margin-top:20px;">
@@ -494,24 +560,28 @@ body {
 
     <div class="file-tree">
       <span class="dir">kmed-journal/</span><br>
-      ├── <span style="color:var(--blue);font-weight:600;">index.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 포털 대문 (현재 파일)</span><br>
-      ├── <span class="jade">checklist.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ① 피험자 동의서 및 사전-사후 체크리스트</span><br>
-      ├── <span style="color:var(--blue);">group-journal.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ② 경혈학실습 &amp; 임상술기실습 일지</span><br>
-      ├── <span class="amber">vitalsign_CNT.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ③ 생체징후 측정 &amp; 위생관리(CNT) 실습일지</span><br>
-      ├── <span class="indigo">study-log.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ④ 경혈학 학습일지 작성 가이드 (2026 개정판)</span><br>
-      └── <span class="celadon">curriculum.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← ⑤ 원광대학교 한의과대학 경혈학 교육과정 소개</span>
+      ├── <span style="color:var(--blue);font-weight:600;">index.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 교육과정 포털 대문 (현재 파일)</span><br>
+      ├── <span class="celadon">curriculum.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 경혈학교육과정 소개</span><br>
+      ├── <span class="indigo">study-log.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 작성가이드 (v3.5)</span><br>
+      ├── <span style="color:var(--blue);">study-log-form-1.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 경혈학1 학습일지 작성 폼</span><br>
+      ├── <span class="jade">study-log-form.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 경혈학2 학습일지 작성 폼</span><br>
+      ├── <span class="jade">checklist.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 피험자 동의서 및 사전-사후 체크리스트</span><br>
+      ├── <span style="color:var(--blue);">group-journal.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 경혈학실습 &amp; 임상술기실습 일지</span><br>
+      └── <span class="amber">vitalsign_CNT.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 생체징후 측정 &amp; 위생관리(CNT) 실습일지</span>
     </div>
 
     <div class="fn-table-wrap">
       <table class="fn-table" style="margin-top:14px;">
         <thead><tr><th>파일</th><th>역할</th><th>비고</th></tr></thead>
         <tbody>
-          <tr><td>index.html</td><td>포털 대문 — 다섯 도구 진입점, 사용 안내</td><td>현재 페이지</td></tr>
-          <tr><td>checklist.html</td><td>① 피험자 동의서 + 침구술기 사전·사후 체크리스트 (3탭 · 피험자명 포함 단일 HTML 저장)</td><td>v9 · Vanilla JS, 외부 의존성 없음</td></tr>
-          <tr><td>group-journal.html</td><td>② 조별 실습일지 본체 (조장 대표 작성 · 날짜별 명단/점검 · D = L×sin θ 산출 · 다중 파일 무손실 통합 · 단일 HTML 저장)</td><td>v44 · Vanilla JS, 외부 의존성 없음</td></tr>
-          <tr><td>vitalsign_CNT.html</td><td>③ 경혈학실습 생체징후 측정 및 감염예방을 위한 위생 관리 실습 (단일 HTML 저장)</td><td>Vanilla JS, 외부 의존성 없음</td></tr>
-          <tr><td>study-log.html</td><td>④ 경혈학 관련 교과목 학습일지 작성 가이드 (클로드 베르나르 5단계 · AI 윤리 · 5단계 Gate 평가 기준)</td><td>단일 HTML 안내서</td></tr>
-          <tr><td>curriculum.html</td><td>⑤ 원광대학교 한의과대학 경혈학 교육과정 소개 (본과 1·2학년 이론 3 · 실습 3 수직통합 · 경맥 지도 · 주차별 계획 · 성적평가 · PO)</td><td>단일 HTML 인터랙티브 안내서</td></tr>
+          <tr><td>index.html</td><td>경혈학-침구의학 연계 교육과정 포털 대문</td><td>현재 페이지</td></tr>
+          <tr><td>curriculum.html</td><td>경혈학교육과정 소개 (본과 1·2학년 이론 3 · 실습 3 수직통합)</td><td>단일 HTML 인터랙티브 안내서</td></tr>
+          <tr><td>study-log.html</td><td>학습일지 관리 · 작성가이드 (클로드 베르나르 5단계 · AI 윤리 · 5단계 Gate)</td><td>v3.5 · 단일 HTML 안내서</td></tr>
+          <tr><td>study-log-form-1.html</td><td>학습일지 관리 · 경혈학1 학습일지 작성 폼 (총론 1~8차 · 각론 9~12차)</td><td>단일 HTML 저장/불러오기</td></tr>
+          <tr><td>study-log-form.html</td><td>학습일지 관리 · 경혈학2 학습일지 작성 폼 (1차 자침 개괄 · 2~10차 9개 경맥)</td><td>단일 HTML 저장/불러오기</td></tr>
+          <tr><td>checklist.html</td><td>실습도구 · 피험자 동의서 + 침구술기 사전·사후 체크리스트 (3탭)</td><td>v9 · 단일 HTML 저장</td></tr>
+          <tr><td>group-journal.html</td><td>실습도구 · 조별 실습일지 본체 (조장 대표 작성 · D = L×sin θ · 다중 파일 통합)</td><td>v44 · 단일 HTML 저장</td></tr>
+          <tr><td>vitalsign_CNT.html</td><td>실습도구 · 경혈학실습 생체징후 측정 및 감염예방을 위한 위생 관리 실습</td><td>단일 HTML 저장</td></tr>
         </tbody>
       </table>
     </div>
@@ -552,7 +622,7 @@ function updateNav() {
   sections.forEach(sec => {
     if (sec.getBoundingClientRect().top <= 70) current = sec.id;
   });
-  const map = { 'tools': '#tools', 'tools-list': '#tools', 'vitalsign': '#vitalsign', 'journal': '#journal', 'checklist': '#checklist', 'studylog': '#studylog', 'curriculum': '#curriculum', 'structure': '#structure', 'dev': '#dev' };
+  const map = { 'top': '#curriculum-sec', 'curriculum-sec': '#curriculum-sec', 'studylog-sec': '#studylog-sec', 'studylog-guide': '#studylog-guide', 'studylog-1': '#studylog-1', 'studylog-2': '#studylog-2', 'practice-sec': '#practice-sec', 'checklist': '#checklist', 'journal': '#journal', 'vitalsign': '#vitalsign', 'structure': '#structure', 'dev': '#dev' };
   navLinks.forEach(link => {
     link.classList.toggle('active', link.getAttribute('href') === (map[current] || '#' + current));
   });
