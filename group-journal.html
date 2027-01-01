@@ -166,6 +166,14 @@ select.fi{cursor:pointer;}
 .st-total-grid{display:grid;grid-template-columns:minmax(200px,1fr) repeat(4,86px);min-width:560px;background:var(--surface-alt);border-top:1.5px solid var(--border);font-size:12px;font-weight:600;}
 .st-total-lbl{padding:8px 10px;display:flex;align-items:center;}
 .st-total-cell{padding:7px 4px;border-left:1px solid var(--border-lt);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent);}
+.obs-day-card{background:var(--surface);border:1.5px solid var(--border);border-radius:7px;padding:14px 16px;margin-bottom:16px;}
+.obs-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px solid var(--border-lt);}
+.obs-day-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.obs-day-badge{font-size:11px;font-weight:700;color:#fff;background:var(--accent);padding:3px 10px;border-radius:12px;letter-spacing:.3px;}
+.obs-day-date-wrap{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--text-sec);}
+.obs-day-date-wrap .mi{width:148px;padding:4px 8px;font-size:12px;}
+.obs-day-del{background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:inherit;}
+.obs-day-del:hover{background:var(--warn);color:#fff;}
 
 /* ─── Vital signs ─── */
 .vital-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
@@ -523,49 +531,10 @@ select.fi{cursor:pointer;}
   </div>
   <div class="sc-body">
     <div style="font-size:11.5px;color:var(--text-sec);margin-bottom:14px;padding:8px 12px;background:var(--surface-alt);border:1px solid var(--border-lt);border-radius:5px;">
-      ※ 관찰자 및 시술자 명단은 표지의 <strong>실습 참여자 명단</strong>과 자동 연동됩니다. 각 시술자 열에 점수를 입력하시오.
+      ※ 관찰자 및 시술자 명단은 표지의 <strong>실습 참여자 명단</strong>과 자동 연동됩니다. 실습 날짜별로 점검 기록을 추가하고 각 시술자 열에 점수를 입력하시오.
     </div>
-    <div class="ssl">위생관리 점검 · Hygiene Check (시술자별)</div>
-    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다 (선택된 점수를 다시 클릭하면 해제)</div>
-    <div class="score-table" id="hygiene-table">
-      <div class="st-head">
-        <div class="st-th">점검 항목</div>
-        <div class="st-th st-th-prac"><span>시술자 1</span><span class="st-prac-name" data-prac-label="0"></span></div>
-        <div class="st-th st-th-prac"><span>시술자 2</span><span class="st-prac-name" data-prac-label="1"></span></div>
-        <div class="st-th st-th-prac"><span>시술자 3</span><span class="st-prac-name" data-prac-label="2"></span></div>
-        <div class="st-th st-th-prac"><span>시술자 4</span><span class="st-prac-name" data-prac-label="3"></span></div>
-      </div>
-      <div id="hygiene-rows"></div>
-      <div class="st-total-grid">
-        <div class="st-total-lbl">위생관리 총점 · Total</div>
-        <div class="st-total-cell" id="hygiene-total-0">— / 14</div>
-        <div class="st-total-cell" id="hygiene-total-1">— / 14</div>
-        <div class="st-total-cell" id="hygiene-total-2">— / 14</div>
-        <div class="st-total-cell" id="hygiene-total-3">— / 14</div>
-      </div>
-    </div>
-    <div class="fr"><label class="fl">점검 결과 &amp; 보완할 점</label><textarea class="fi" placeholder="위생관리 점검 결과와 개선이 필요한 부분을 기재하시오."></textarea></div>
-
-    <div class="ssl" style="margin-top:20px;">안전관리 점검 · Safety Check (시술자별)</div>
-    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다 (선택된 점수를 다시 클릭하면 해제)</div>
-    <div class="score-table" id="safety-table">
-      <div class="st-head">
-        <div class="st-th">점검 항목</div>
-        <div class="st-th st-th-prac"><span>시술자 1</span><span class="st-prac-name" data-prac-label="0"></span></div>
-        <div class="st-th st-th-prac"><span>시술자 2</span><span class="st-prac-name" data-prac-label="1"></span></div>
-        <div class="st-th st-th-prac"><span>시술자 3</span><span class="st-prac-name" data-prac-label="2"></span></div>
-        <div class="st-th st-th-prac"><span>시술자 4</span><span class="st-prac-name" data-prac-label="3"></span></div>
-      </div>
-      <div id="safety-rows"></div>
-      <div class="st-total-grid">
-        <div class="st-total-lbl">안전관리 총점 · Total</div>
-        <div class="st-total-cell" id="safety-total-0">— / 20</div>
-        <div class="st-total-cell" id="safety-total-1">— / 20</div>
-        <div class="st-total-cell" id="safety-total-2">— / 20</div>
-        <div class="st-total-cell" id="safety-total-3">— / 20</div>
-      </div>
-    </div>
-    <div class="fr"><label class="fl">점검 결과 &amp; 보완할 점</label><textarea class="fi" placeholder="안전관리 점검 결과와 개선이 필요한 부분을 기재하시오."></textarea></div>
+    <div id="obs-days-wrap"></div>
+    <button type="button" class="btn-add-acu" id="btn-add-obs-day" onclick="addObsDay()">＋ 실습 날짜별 점검 추가</button>
   </div>
 </div>
 
@@ -1288,10 +1257,8 @@ const SAFETY_ITEMS = [
   '시술 후 체크리스트를 작성하였는가?',
 ];
 
-function buildScoringRows(containerId, items) {
-  const wrap = document.getElementById(containerId);
-  if (!wrap) return;
-  wrap.innerHTML = items.map((text, itemIdx) => {
+function _buildRowsHTML(items) {
+  return items.map((text, itemIdx) => {
     const cols = Array.from({ length: PRAC_COUNT }, (_, pIdx) =>
       `<div class="st-td-score"><div class="st-score" data-item="${itemIdx}" data-prac="${pIdx}">` +
       `<button type="button" class="score-btn" data-v="2">2</button>` +
@@ -1303,22 +1270,25 @@ function buildScoringRows(containerId, items) {
   }).join('');
 }
 
-function setupScoring(tableId, totalPrefix, maxScore) {
-  const table = document.getElementById(tableId); if (!table) return;
-  table.querySelectorAll('.st-score').forEach(sg => {
-    sg.querySelectorAll('.score-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const wasActive = btn.classList.contains('active');
-        sg.querySelectorAll('.score-btn').forEach(b => b.classList.remove('active'));
-        if (!wasActive) btn.classList.add('active');
-        updateTotal(tableId, totalPrefix, maxScore);
-      });
-    });
-  });
+function _buildScoreTableHTML(kind, title, items, maxScore) {
+  const headCols = Array.from({ length: PRAC_COUNT }, (_, p) =>
+    `<div class="st-th st-th-prac"><span>시술자 ${p + 1}</span><span class="st-prac-name" data-prac-label="${p}"></span></div>`
+  ).join('');
+  const totalCols = Array.from({ length: PRAC_COUNT }, (_, p) =>
+    `<div class="st-total-cell" data-total-kind="${kind}" data-total-prac="${p}">— / ${maxScore}</div>`
+  ).join('');
+  return `
+    <div class="score-table" data-score-kind="${kind}" data-max="${maxScore}">
+      <div class="st-head"><div class="st-th">점검 항목</div>${headCols}</div>
+      <div>${_buildRowsHTML(items)}</div>
+      <div class="st-total-grid"><div class="st-total-lbl">${title}</div>${totalCols}</div>
+    </div>`;
 }
 
-function updateTotal(tableId, totalPrefix, maxScore) {
-  const table = document.getElementById(tableId); if (!table) return;
+function updateTableTotals(table) {
+  if (!table) return;
+  const kind = table.dataset.scoreKind;
+  const maxScore = parseInt(table.dataset.max, 10) || 0;
   for (let p = 0; p < PRAC_COUNT; p++) {
     const groups = table.querySelectorAll(`.st-score[data-prac="${p}"]`);
     let total = 0, scoredCount = 0;
@@ -1326,11 +1296,175 @@ function updateTotal(tableId, totalPrefix, maxScore) {
       const a = g.querySelector('.score-btn.active');
       if (a) { total += parseInt(a.dataset.v, 10); scoredCount++; }
     });
-    const el = document.getElementById(`${totalPrefix}-${p}`);
+    const el = table.querySelector(`.st-total-cell[data-total-kind="${kind}"][data-total-prac="${p}"]`);
     if (!el) continue;
     if (scoredCount === 0) el.textContent = `— / ${maxScore}`;
     else el.textContent = (scoredCount === groups.length ? total : total + '+') + ' / ' + maxScore;
   }
+}
+
+function _nextObsDate() {
+  const pad = n => String(n).padStart(2, '0');
+  const cards = document.querySelectorAll('#obs-days-wrap .obs-day-card');
+  if (cards.length > 0) {
+    const lastVal = (cards[cards.length - 1].querySelector('.obs-day-date') || {}).value;
+    if (lastVal) {
+      const parts = lastVal.split('-').map(Number);
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        const d = new Date(parts[0], parts[1] - 1, parts[2] + 1);
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+    }
+  }
+  const now = new Date();
+  return (document.getElementById('pd') || {}).value || `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+function renumberObsDays() {
+  const cards = document.querySelectorAll('#obs-days-wrap .obs-day-card');
+  cards.forEach((card, idx) => {
+    const badge = card.querySelector('.obs-day-badge');
+    if (badge) badge.textContent = `실습일 ${idx + 1} · Day ${idx + 1}`;
+    const delBtn = card.querySelector('.obs-day-del');
+    if (delBtn) delBtn.style.display = cards.length > 1 ? '' : 'none';
+  });
+}
+
+function addObsDay(initData) {
+  const wrap = document.getElementById('obs-days-wrap');
+  if (!wrap) return null;
+  const dateVal = (initData && initData.date !== undefined) ? initData.date : _nextObsDate();
+
+  const card = document.createElement('div');
+  card.className = 'obs-day-card';
+  card.innerHTML = `
+    <div class="obs-day-head">
+      <div class="obs-day-left">
+        <span class="obs-day-badge">실습일</span>
+        <label class="obs-day-date-wrap">
+          <span>점검 날짜</span>
+          <input type="date" class="mi obs-day-date" data-no-val="1" value="${dateVal}">
+        </label>
+      </div>
+      <button type="button" class="obs-day-del">삭제</button>
+    </div>
+    <div class="ssl" style="margin-top:0;">위생관리 점검 · Hygiene Check (시술자별)</div>
+    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다 (선택된 점수를 다시 클릭하면 해제)</div>
+    ${_buildScoreTableHTML('hygiene', '위생관리 총점 · Total', HYGIENE_ITEMS, 14)}
+    <div class="fr"><label class="fl">점검 결과 &amp; 보완할 점</label><textarea class="fi obs-hygiene-note" data-no-val="1" placeholder="위생관리 점검 결과와 개선이 필요한 부분을 기재하시오."></textarea></div>
+
+    <div class="ssl" style="margin-top:18px;">안전관리 점검 · Safety Check (시술자별)</div>
+    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다 (선택된 점수를 다시 클릭하면 해제)</div>
+    ${_buildScoreTableHTML('safety', '안전관리 총점 · Total', SAFETY_ITEMS, 20)}
+    <div class="fr" style="margin-bottom:0;"><label class="fl">점검 결과 &amp; 보완할 점</label><textarea class="fi obs-safety-note" data-no-val="1" placeholder="안전관리 점검 결과와 개선이 필요한 부분을 기재하시오."></textarea></div>
+  `;
+
+  // Wire score buttons
+  card.querySelectorAll('.score-table').forEach(table => {
+    table.querySelectorAll('.st-score').forEach(sg => {
+      sg.querySelectorAll('.score-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wasActive = btn.classList.contains('active');
+          sg.querySelectorAll('.score-btn').forEach(b => b.classList.remove('active'));
+          if (!wasActive) btn.classList.add('active');
+          updateTableTotals(table);
+        });
+      });
+    });
+  });
+
+  // Wire delete button
+  const delBtn = card.querySelector('.obs-day-del');
+  if (delBtn) {
+    delBtn.addEventListener('click', () => {
+      if (document.querySelectorAll('#obs-days-wrap .obs-day-card').length <= 1) return;
+      card.remove();
+      renumberObsDays();
+    });
+  }
+
+  // Bind textarea auto-resize if available
+  card.querySelectorAll('textarea').forEach(ta => {
+    if (typeof bindTaResize === 'function') bindTaResize(ta);
+  });
+
+  // Apply initial data if provided
+  if (initData) {
+    const applyMatrix = (kind, matrix) => {
+      const tbl = card.querySelector(`.score-table[data-score-kind="${kind}"]`);
+      if (!tbl || !Array.isArray(matrix)) return;
+      matrix.forEach((pracScores, p) => {
+        if (!Array.isArray(pracScores)) return;
+        pracScores.forEach((v, i) => {
+          if (v === null || v === undefined) return;
+          const sg = tbl.querySelector(`.st-score[data-item="${i}"][data-prac="${p}"]`);
+          if (sg) sg.querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
+        });
+      });
+      updateTableTotals(tbl);
+    };
+    if (initData.hygiene) applyMatrix('hygiene', initData.hygiene);
+    if (initData.safety)  applyMatrix('safety',  initData.safety);
+    const hn = card.querySelector('.obs-hygiene-note');
+    const sn = card.querySelector('.obs-safety-note');
+    if (hn && initData.hygieneNote) hn.value = initData.hygieneNote;
+    if (sn && initData.safetyNote)  sn.value = initData.safetyNote;
+  }
+
+  wrap.appendChild(card);
+  renumberObsDays();
+  syncPractitionerLabels();
+  return card;
+}
+
+function collectObsDays() {
+  const cards = Array.from(document.querySelectorAll('#obs-days-wrap .obs-day-card'));
+  const readMatrix = (card, kind, itemCount) => {
+    const tbl = card.querySelector(`.score-table[data-score-kind="${kind}"]`);
+    return Array.from({ length: PRAC_COUNT }, (_, p) =>
+      Array.from({ length: itemCount }, (_, i) => {
+        const sg = tbl && tbl.querySelector(`.st-score[data-item="${i}"][data-prac="${p}"]`);
+        const a = sg && sg.querySelector('.score-btn.active');
+        return a ? a.dataset.v : null;
+      })
+    );
+  };
+  return cards.map(card => ({
+    date:        (card.querySelector('.obs-day-date')     || {}).value || '',
+    hygiene:     readMatrix(card, 'hygiene', HYGIENE_ITEMS.length),
+    hygieneNote: (card.querySelector('.obs-hygiene-note') || {}).value || '',
+    safety:      readMatrix(card, 'safety',  SAFETY_ITEMS.length),
+    safetyNote:  (card.querySelector('.obs-safety-note')  || {}).value || '',
+  }));
+}
+
+function restoreObsDays(state) {
+  const wrap = document.getElementById('obs-days-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  if (Array.isArray(state.obsDays) && state.obsDays.length > 0) {
+    state.obsDays.forEach(day => addObsDay(day));
+  } else if (state.scoresByPrac) {
+    addObsDay({
+      date: (state._info && state._info.date) || '',
+      hygiene: state.scoresByPrac.hygiene,
+      safety:  state.scoresByPrac.safety,
+    });
+  } else if (Array.isArray(state.scores) && state.scores.length) {
+    const hLen = HYGIENE_ITEMS.length;
+    const sLen = SAFETY_ITEMS.length;
+    const hMat = Array.from({ length: PRAC_COUNT }, () => Array(hLen).fill(null));
+    const sMat = Array.from({ length: PRAC_COUNT }, () => Array(sLen).fill(null));
+    if (state.scores.length === hLen + sLen) {
+      for (let i = 0; i < hLen; i++) hMat[0][i] = state.scores[i];
+      for (let i = 0; i < sLen; i++) sMat[0][i] = state.scores[hLen + i];
+    }
+    addObsDay({ date: (state._info && state._info.date) || '', hygiene: hMat, safety: sMat });
+  } else {
+    addObsDay({ date: (state._info && state._info.date) || (document.getElementById('pd') || {}).value || '' });
+  }
+  syncPractitionerLabels();
 }
 
 function syncPractitionerLabels() {
@@ -1343,10 +1477,6 @@ function syncPractitionerLabels() {
   }
 }
 
-buildScoringRows('hygiene-rows', HYGIENE_ITEMS);
-buildScoringRows('safety-rows', SAFETY_ITEMS);
-setupScoring('hygiene-table', 'hygiene-total', 14);
-setupScoring('safety-table', 'safety-total', 20);
 document.querySelectorAll('[data-prac-idx]').forEach(inp => {
   inp.addEventListener('input', syncPractitionerLabels);
 });
@@ -1770,25 +1900,14 @@ function collectState() {
     name:    (row.querySelector('.rt-name input')    || {}).value || '',
     content: (row.querySelector('.rt-text textarea') || {}).value || '',
   }));
-  // 시술자별 점수 저장 (신규 scoresByPrac + 하위호환 scores)
-  function _collectTableScores(tableId, itemCount) {
-    const table = document.getElementById(tableId);
-    return Array.from({ length: PRAC_COUNT }, (_, p) =>
-      Array.from({ length: itemCount }, (_, i) => {
-        const sg = table && table.querySelector(`.st-score[data-item="${i}"][data-prac="${p}"]`);
-        const a = sg && sg.querySelector('.score-btn.active');
-        return a ? a.dataset.v : null;
-      })
-    );
+  // 실습 날짜별 시술자별 점검 기록 저장 (obsDays + 하위호환 scoresByPrac)
+  state.obsDays = collectObsDays();
+  if (state.obsDays.length > 0) {
+    state.scoresByPrac = {
+      hygiene: state.obsDays[0].hygiene,
+      safety:  state.obsDays[0].safety,
+    };
   }
-  state.scoresByPrac = {
-    hygiene: _collectTableScores('hygiene-table', HYGIENE_ITEMS.length),
-    safety:  _collectTableScores('safety-table',  SAFETY_ITEMS.length),
-  };
-  document.querySelectorAll('.st-score').forEach(sg => {
-    const a = sg.querySelector('.score-btn.active');
-    state.scores.push(a ? a.dataset.v : null);
-  });
   document.querySelectorAll('img.img-preview, img.osce-preview').forEach(img => {
     if (img.id && img.src && img.src.startsWith('data:')) state.imgs[img.id] = img.src;
   });
@@ -1858,50 +1977,8 @@ function applyState(state) {
     nonAeIdx++;
   }
 
-  // Restore scores (신규 시술자별 scoresByPrac 우선, 구버전 단일 scores는 시술자 1로 호환 복원)
-  document.querySelectorAll('.score-btn').forEach(btn => btn.classList.remove('active'));
-  if (state.scoresByPrac) {
-    const applyTable = (tableId, matrix) => {
-      const table = document.getElementById(tableId); if (!table || !Array.isArray(matrix)) return;
-      matrix.forEach((pracScores, p) => {
-        if (!Array.isArray(pracScores)) return;
-        pracScores.forEach((v, i) => {
-          if (v === null || v === undefined) return;
-          const sg = table.querySelector(`.st-score[data-item="${i}"][data-prac="${p}"]`);
-          if (sg) sg.querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
-        });
-      });
-    };
-    applyTable('hygiene-table', state.scoresByPrac.hygiene);
-    applyTable('safety-table',  state.scoresByPrac.safety);
-  } else if (Array.isArray(state.scores) && state.scores.length) {
-    const hLen = HYGIENE_ITEMS.length;
-    const sLen = SAFETY_ITEMS.length;
-    if (state.scores.length === hLen + sLen) {
-      // 구버전(단일 시술자): 시술자 1(index 0) 열에 복원
-      const hTable = document.getElementById('hygiene-table');
-      const sTable = document.getElementById('safety-table');
-      for (let i = 0; i < hLen; i++) {
-        const v = state.scores[i];
-        const sg = hTable && hTable.querySelector(`.st-score[data-item="${i}"][data-prac="0"]`);
-        if (sg && v !== null) sg.querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
-      }
-      for (let i = 0; i < sLen; i++) {
-        const v = state.scores[hLen + i];
-        const sg = sTable && sTable.querySelector(`.st-score[data-item="${i}"][data-prac="0"]`);
-        if (sg && v !== null) sg.querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
-      }
-    } else {
-      const sgs = document.querySelectorAll('.st-score');
-      state.scores.forEach((v, gi) => {
-        if (gi >= sgs.length || v === null) return;
-        sgs[gi].querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
-      });
-    }
-  }
-  updateTotal('hygiene-table', 'hygiene-total', 14);
-  updateTotal('safety-table', 'safety-total', 20);
-  syncPractitionerLabels();
+  // Restore 실습 날짜별 관찰자 점검 기록
+  restoreObsDays(state);
 
   // Restore non-AE images (OSCE, waffle etc.)
   Object.entries(migratedImgs).forEach(([id, src]) => {
@@ -2116,7 +2193,7 @@ function saveToHTML() {
 
   // 3. Expand collapsible cards, remove editor-only buttons, strip inline handlers
   clone.querySelectorAll('.ae-body').forEach(el => { el.style.display = 'block'; });
-  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, #btn-add-subj, .subj-del-btn, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
+  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, #btn-add-subj, #btn-add-obs-day, .subj-del-btn, .obs-day-del, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
   clone.querySelectorAll('.score-btn').forEach(btn => btn.setAttribute('disabled', 'disabled'));
   clone.querySelectorAll('[onclick], [onchange], [oninput]').forEach(el => {
     el.removeAttribute('onclick');
@@ -2188,16 +2265,16 @@ function resetForm() {
   document.querySelectorAll('input:not([type=file]), textarea, select').forEach(el => {
     if (el.type === 'checkbox' || el.type === 'radio') el.checked = false; else el.value = '';
   });
-  document.querySelectorAll('.score-btn').forEach(btn => btn.classList.remove('active'));
-  updateTotal('hygiene-table', 'hygiene-total', 14);
-  updateTotal('safety-table', 'safety-total', 20);
-  syncPractitionerLabels();
   document.querySelectorAll('img.img-preview, img.osce-preview').forEach(img => { img.src = ''; img.style.display = 'none'; });
   document.querySelectorAll('.img-ph').forEach(ph => ph.classList.remove('has-img'));
   document.querySelectorAll('.img-ph-ico,.img-ph-txt').forEach(el => el.style.display = '');
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('pd').value = today;
   document.getElementById('pd-end').value = today;
+  const obsWrap = document.getElementById('obs-days-wrap');
+  if (obsWrap) obsWrap.innerHTML = '';
+  addObsDay({ date: today });
+  syncPractitionerLabels();
   addAE(); setStatus('초기화 완료', true);
 }
 
@@ -2513,7 +2590,10 @@ const _todayInit = new Date().toISOString().split('T')[0];
 document.getElementById('pd').value = _todayInit;
 document.getElementById('pd-end').value = _todayInit;
 const _restored = checkAutoSave();
-if (!_restored) addAE();
+if (!_restored) {
+  addObsDay({ date: _todayInit });
+  addAE();
+}
 syncPractitionerLabels();
 _asTimer = setInterval(autoSave, 30000);
 initAllTaResize();
