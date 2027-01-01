@@ -155,8 +155,12 @@ select.fi{cursor:pointer;}
 @media(max-width:480px){.depth-row{grid-template-columns:1fr 1fr;}}
 .depth-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;padding:7px 10px;display:flex;align-items:center;gap:8px;}
 .depth-box label{font-size:11px;color:var(--text-sec);font-weight:500;white-space:nowrap;}
-.depth-box input{background:transparent;border:none;border-bottom:1.5px solid var(--border);outline:none;font-size:13px;color:var(--text-pri);font-family:inherit;width:56px;text-align:right;}
+.depth-box input{background:transparent;border:none;border-bottom:1.5px solid var(--border);outline:none;font-size:13px;color:var(--text-pri);font-family:inherit;width:62px;text-align:right;}
 .depth-box input:focus{border-color:var(--accent-line);}
+.depth-box.depth-calc{background:var(--accent-lt);border-color:var(--accent-line);}
+.depth-box.depth-calc label{color:var(--accent);font-weight:700;}
+.depth-box.depth-calc input{color:var(--accent);font-weight:700;border-bottom-color:var(--accent-line);}
+.depth-formula{font-size:11px;color:var(--text-sec);margin-top:5px;}
 .depth-unit{font-size:11px;color:var(--text-faint);}
 
 /* ─── Warn note ─── */
@@ -917,24 +921,31 @@ function addAE() {
     <!-- 자침 기록 -->
     <div class="ssl">자침 기록 · Needling Record</div>
     <div class="fr">
-      <label class="fl">자침 방향 및 각도 <span style="color:var(--warn);font-size:9px;">필수</span></label>
+      <label class="fl">자침 방향 <span style="color:var(--warn);font-size:9px;">필수</span></label>
       <div class="chk-g">
-        <label class="chk-i"><input type="radio" name="nd${n}" value="p"> 직자 (Perpendicular)</label>
+        <label class="chk-i"><input type="radio" name="nd${n}" value="p" onchange="onNeedleDirChange(${n},'p')"> 직자 (Perpendicular · 90°)</label>
         <div class="cdiv"></div>
-        <label class="chk-i"><input type="radio" name="nd${n}" value="o"> 사자 (Oblique)</label>
+        <label class="chk-i"><input type="radio" name="nd${n}" value="o" onchange="onNeedleDirChange(${n},'o')"> 사자 (Oblique)</label>
         <div class="cdiv"></div>
-        <label class="chk-i"><input type="radio" name="nd${n}" value="t"> 횡자 (Transverse)</label>
+        <label class="chk-i"><input type="radio" name="nd${n}" value="t" onchange="onNeedleDirChange(${n},'t')"> 횡자 (Transverse)</label>
         <div class="cdiv"></div>
-        <label class="chk-i"><input type="radio" name="nd${n}" value="x"> 자침하지 않음</label>
+        <label class="chk-i"><input type="radio" name="nd${n}" value="x" onchange="onNeedleDirChange(${n},'x')"> 자침하지 않음</label>
       </div>
-      <div class="angle-row"><span>각도:</span><input class="angle-in" type="text" placeholder="°"><span style="color:var(--text-faint);font-size:11px;">사자·횡자 시 기재</span></div>
     </div>
     <div class="fr">
-      <label class="fl">자침 깊이, 침 굵기 및 목표 해부학적 구조물 <span style="color:var(--warn);font-size:9px;">필수</span></label>
+      <label class="fl">자입 각도(θ), 자입 길이(L) 및 자침 심도(D) 산출 <span style="color:var(--warn);font-size:9px;">필수</span></label>
       <div class="depth-row">
-        <div class="depth-box"><label>자침 심도</label><input type="text" placeholder="00"><span class="depth-unit">mm</span></div>
-        <div class="depth-box"><label>침 굵기</label><input type="text" placeholder="0.25"><span class="depth-unit">mm</span></div>
-        <div class="depth-box"><label>목표 구조물</label><input type="text" placeholder="예) 전경골근" style="width:100%;text-align:left;max-width:none;"></div>
+        <div class="depth-box"><label>자입 각도 (θ)</label><input class="angle-in" id="ae-angle-${n}" type="number" min="0" max="90" step="any" placeholder="90" oninput="calcNeedlingDepth(${n})"><span class="depth-unit">°</span></div>
+        <div class="depth-box"><label>자입 길이 (L)</label><input class="len-in" id="ae-len-${n}" type="number" min="0" step="any" placeholder="25" oninput="calcNeedlingDepth(${n})"><span class="depth-unit">mm</span></div>
+        <div class="depth-box depth-calc"><label>자침 심도 (D)</label><input class="depth-calc-in" id="ae-depth-${n}" type="text" readonly placeholder="자동 산출"><span class="depth-unit">mm</span></div>
+      </div>
+      <div class="depth-formula">산출식: <strong>D = L × sin θ</strong> (θ: 피부 표면 기준 자입 각도(0~90°), L: 피부 속으로 들어간 침의 길이(mm))</div>
+    </div>
+    <div class="fr">
+      <label class="fl">침 굵기 및 목표 해부학적 구조물 <span style="color:var(--warn);font-size:9px;">필수</span></label>
+      <div class="two">
+        <div class="depth-box"><label>침 굵기</label><input id="ae-gauge-${n}" type="text" placeholder="0.25"><span class="depth-unit">mm</span></div>
+        <div class="depth-box"><label>목표 구조물</label><input id="ae-target-${n}" type="text" placeholder="예) 전경골근" style="width:100%;text-align:left;max-width:none;"></div>
       </div>
     </div>
     <div class="fr">
@@ -1601,6 +1612,38 @@ function syncPractitionerLabels() {
 
 // ══ Data Save / Load ══
 
+function calcNeedlingDepth(n) {
+  const angEl = document.getElementById('ae-angle-' + n);
+  const lenEl = document.getElementById('ae-len-' + n);
+  const depEl = document.getElementById('ae-depth-' + n);
+  if (!angEl || !lenEl || !depEl) return;
+  const theta = parseFloat(angEl.value);
+  const len   = parseFloat(lenEl.value);
+  if (isNaN(theta) || isNaN(len) || len < 0 || theta < 0 || theta > 90) {
+    depEl.value = '';
+    return;
+  }
+  const depth = len * Math.sin((theta * Math.PI) / 180);
+  depEl.value = (Math.round(depth * 10) / 10).toFixed(1);
+}
+
+function onNeedleDirChange(n, dir) {
+  const angEl = document.getElementById('ae-angle-' + n);
+  const lenEl = document.getElementById('ae-len-' + n);
+  const depEl = document.getElementById('ae-depth-' + n);
+  if (!angEl) return;
+  if (dir === 'p') {
+    angEl.value = '90';
+    calcNeedlingDepth(n);
+  } else if (dir === 'x') {
+    angEl.value = '';
+    if (lenEl) lenEl.value = '';
+    if (depEl) depEl.value = '';
+  } else {
+    calcNeedlingDepth(n);
+  }
+}
+
 // Helper: Collect single AE card structured data
 function collectAECard(cardEl, n) {
   const merEl = document.getElementById('ae-mer-' + n);
@@ -1611,11 +1654,15 @@ function collectAECard(cardEl, n) {
   const dirRadios = cardEl.querySelectorAll('input[name="nd' + n + '"]');
   dirRadios.forEach(r => { if (r.checked) needleDir = r.value; });
 
-  const angleInp = cardEl.querySelector('.angle-in');
-  const depthBoxes = cardEl.querySelectorAll('.depth-box input');
-  const needleDepth = depthBoxes[0] ? depthBoxes[0].value : '';
-  const needleGauge = depthBoxes[1] ? depthBoxes[1].value : '';
-  const targetTissue = depthBoxes[2] ? depthBoxes[2].value : '';
+  const angleInp     = document.getElementById('ae-angle-' + n)  || cardEl.querySelector('.angle-in');
+  const lenInp       = document.getElementById('ae-len-' + n)    || cardEl.querySelector('.len-in');
+  const depthInp     = document.getElementById('ae-depth-' + n);
+  const gaugeInp     = document.getElementById('ae-gauge-' + n);
+  const targetInp    = document.getElementById('ae-target-' + n);
+  const needleLength = lenInp    ? lenInp.value    : '';
+  const needleDepth  = depthInp  ? depthInp.value  : '';
+  const needleGauge  = gaugeInp  ? gaugeInp.value  : '';
+  const targetTissue = targetInp ? targetInp.value : '';
 
   const allTas = Array.from(cardEl.querySelectorAll('textarea'));
   const preMethod = '';
@@ -1665,7 +1712,7 @@ function collectAECard(cardEl, n) {
     preMethod, preAnatomy, prePrecautions, locProcess,
     needleDir,
     needleAngle: angleInp ? angleInp.value : '',
-    needleDepth, needleGauge, targetTissue,
+    needleLength, needleDepth, needleGauge, targetTissue,
     deqiChecks, deqiText, adverseEvent,
     tSlots, lSlots,
     layers: layerChks,
@@ -1874,12 +1921,20 @@ function renderAECard(n, cardData, cardImgs) {
     dirRadios.forEach(r => { r.checked = (r.value === cardData.needleDir); });
   }
 
-  const angleInp = cardEl.querySelector('.angle-in');
-  if (angleInp && cardData.needleAngle !== undefined) angleInp.value = cardData.needleAngle;
-  const depthBoxes = cardEl.querySelectorAll('.depth-box input');
-  if (depthBoxes[0] && cardData.needleDepth !== undefined) depthBoxes[0].value = cardData.needleDepth;
-  if (depthBoxes[1] && cardData.needleGauge !== undefined) depthBoxes[1].value = cardData.needleGauge;
-  if (depthBoxes[2] && cardData.targetTissue !== undefined) depthBoxes[2].value = cardData.targetTissue;
+  const angleInp  = document.getElementById('ae-angle-' + n)  || cardEl.querySelector('.angle-in');
+  const lenInp    = document.getElementById('ae-len-' + n)    || cardEl.querySelector('.len-in');
+  const depthInp  = document.getElementById('ae-depth-' + n);
+  const gaugeInp  = document.getElementById('ae-gauge-' + n);
+  const targetInp = document.getElementById('ae-target-' + n);
+  if (angleInp  && cardData.needleAngle  !== undefined) angleInp.value  = cardData.needleAngle;
+  if (lenInp    && cardData.needleLength !== undefined) lenInp.value    = cardData.needleLength;
+  if (cardData.needleAngle && cardData.needleLength) {
+    calcNeedlingDepth(n);
+  } else if (depthInp && cardData.needleDepth !== undefined) {
+    depthInp.value = cardData.needleDepth;
+  }
+  if (gaugeInp  && cardData.needleGauge  !== undefined) gaugeInp.value  = cardData.needleGauge;
+  if (targetInp && cardData.targetTissue !== undefined) targetInp.value = cardData.targetTissue;
 
   // Pre-create needle/palpation photo slots based on saved images
   if (cardImgs) {
