@@ -421,36 +421,16 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
 
     <div id="weekObjectivesBox" class="guide-note jade" style="display:none;margin-bottom:14px;"></div>
 
-    <!-- [A] 총론 모드 (경혈학1 1~11주차) -->
+    <!-- [A] 총론 모드 (경혈학1 1~8차) -->
     <div id="s1GeneralWrap" style="display:none;">
       <h3 class="sub-h3" id="s1_g1_title">1.1. 핵심 개념·정의 및 이론의 형성·변천</h3>
       <div class="field">
-        <textarea id="f_s1_g_concept" class="tall" placeholder="해당 주차의 핵심 개념(경락·경기·영기·위기·종기·수혈·특정혈·자침법 등)의 정의, 동아시아 전통 물질관 및 이론의 기원·변천 과정을 자신의 언어로 요약하십시오."></textarea>
+        <textarea id="f_s1_g_concept" class="tall" placeholder="해당 차수의 핵심 개념(경락·경기·영기·위기·종기·수혈·특정혈 등)의 정의, 동아시아 전통 물질관 및 이론의 기원·변천 과정을 자신의 언어로 요약하십시오."></textarea>
       </div>
 
-      <h3 class="sub-h3" id="s1_g2_title">1.2. 체계 분류·해부·병태생리적 특성 및 작용·술기 원리</h3>
+      <h3 class="sub-h3" id="s1_g2_title">1.2. 체계 분류·해부·병태생리적 특성 및 작용 원리</h3>
       <div class="field">
-        <textarea id="f_s1_g_mech" class="tall" placeholder="경락계통 구성(경맥·기경팔맥·경별·락맥·경근·피부)의 분포·해부학적 특징, 시동병/소생병, 수혈의 정위(골도분촌·체표표지·동신촌법) 및 근치·원치·특수작용, 자침 준비·절차와 안전성·유효성 등을 체계적으로 정리하십시오."></textarea>
-      </div>
-
-      <h3 class="sub-h3">
-        <span id="s1_g3_title">1.3. 핵심 개념·분류·특정혈·술기 비교 정리표</span>
-        <span id="conceptCountBadge" class="st-pill st-warn">0항목 작성</span>
-        <button type="button" class="btn btn-outline btn-sm no-print" onclick="addConceptRow()" style="margin-left:auto;">+ 항목 행 추가</button>
-      </h3>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:18%;">항목 / 분류명</th>
-              <th style="width:27%;">핵심 개념 · 정의 · 분포</th>
-              <th style="width:27%;">해부 · 병태생리적 특징 및 작용</th>
-              <th style="width:24%;">임상 활용 및 의생명과학적 의의</th>
-              <th class="no-print" style="width:4%;">삭제</th>
-            </tr>
-          </thead>
-          <tbody id="conceptTbody"></tbody>
-        </table>
+        <textarea id="f_s1_g_mech" class="tall" placeholder="경락계통 구성(경맥·기경팔맥·경별·락맥·경근·피부)의 분포·해부학적 특징, 시동병/소생병, 수혈의 정위(골도분촌·체표표지·동신촌법) 및 근치·원치·특수작용 등을 체계적으로 정리하십시오."></textarea>
       </div>
     </div>
 
@@ -490,7 +470,7 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
     </div>
 
     <h3 class="sub-h3">
-      1.4. 수업 관련 참고 이미지 첨부 <small style="font-weight:400;color:var(--text-fnt);">(선택 · 1/4페이지 이내 · 하단 출처 필수)</small>
+      <span id="s1_img_title">1.3. 수업 관련 참고 이미지 첨부</span> <small style="font-weight:400;color:var(--text-fnt);">(선택 · 1/4페이지 이내 · 하단 출처 필수)</small>
       <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
       <input type="file" id="s1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1')">
     </h3>
@@ -998,20 +978,6 @@ const SYLLABUS_WEEKS = {
   }
 };
 
-function addConceptRow(data = {}) {
-  const tb = document.getElementById('conceptTbody');
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><input type="text" class="cp-name" placeholder="예: 영기 / 오수혈 / 락맥" value="${escHtml(data.name || '')}"></td>
-    <td><textarea class="cp-def" placeholder="핵심 개념 · 정의 · 분포">${escHtml(data.def || '')}</textarea></td>
-    <td><textarea class="cp-feat" placeholder="해부·병태생리적 특징 및 작용">${escHtml(data.feat || '')}</textarea></td>
-    <td><textarea class="cp-clin" placeholder="임상 활용 및 의생명과학적 의의">${escHtml(data.clin || '')}</textarea></td>
-    <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="this.closest('tr').remove();onFormChange();" title="행 삭제">✕</button></td>
-  `;
-  tb.appendChild(tr);
-  updateStatus();
-}
-
 function renderWeekObjectives(weekKey) {
   const box = document.getElementById('weekObjectivesBox');
   const info = SYLLABUS_WEEKS[weekKey];
@@ -1019,8 +985,7 @@ function renderWeekObjectives(weekKey) {
     box.style.display = 'none';
     box.innerHTML = '';
     document.getElementById('s1_g1_title').textContent = '1.1. 핵심 개념·정의 및 이론의 형성·변천';
-    document.getElementById('s1_g2_title').textContent = '1.2. 체계 분류·해부·병태생리적 특성 및 작용·술기 원리';
-    document.getElementById('s1_g3_title').textContent = '1.3. 핵심 개념·분류·특정혈·술기 비교 정리표';
+    document.getElementById('s1_g2_title').textContent = '1.2. 체계 분류·해부·병태생리적 특성 및 작용 원리';
     document.getElementById('s1_m1_title').textContent = '1.1. 경맥의 유주 분포, 경맥병후 및 소속 경락체계의 특징';
     document.getElementById('s1_m2_title').textContent = '1.2. 해당 영역 경혈·경외기혈의 해부학적 특징 및 탐혈·취혈·시술 안전성·유효성';
     document.getElementById('s1_m3_title').textContent = '1.3. 소속 경혈 및 영역 내 경외기혈 정리표 (해부학·안전자침심도)';
@@ -1031,7 +996,6 @@ function renderWeekObjectives(weekKey) {
   if (info.mode === 'general') {
     document.getElementById('s1_g1_title').textContent = info.g1;
     document.getElementById('s1_g2_title').textContent = info.g2;
-    document.getElementById('s1_g3_title').textContent = info.g3;
     if (info.p1) document.getElementById('f_s1_g_concept').placeholder = info.p1;
     if (info.p2) document.getElementById('f_s1_g_mech').placeholder = info.p2;
   } else {
@@ -1045,7 +1009,7 @@ function applyS1ModeUI(mode) {
   const isGen = mode === 'general';
   document.getElementById('s1GeneralWrap').style.display = isGen ? 'block' : 'none';
   document.getElementById('s1MeridianWrap').style.display = isGen ? 'none' : 'block';
-  if (isGen && document.querySelectorAll('#conceptTbody tr').length === 0) addConceptRow();
+  document.getElementById('s1_img_title').textContent = isGen ? '1.3. 수업 관련 참고 이미지 첨부' : '1.4. 수업 관련 참고 이미지 첨부';
   if (!isGen && document.querySelectorAll('#acupointTbody tr').length === 0) addAcupointRow();
 }
 
@@ -1239,14 +1203,11 @@ function updateStatus() {
   const ptEl = document.getElementById('st-points');
   let s1Count = 0;
   if (s1Mode === 'general') {
-    s1Count = Array.from(document.querySelectorAll('#conceptTbody tr'))
-      .filter(tr => tr.querySelector('.cp-name').value.trim().length > 0).length;
-    s1Lbl.textContent = '핵심 개념 정리표';
-    ptEl.textContent = `${s1Count}항목`;
-    ptEl.className = 'st-pill ' + (s1Count > 0 ? 'st-ok' : 'st-warn');
-    const cpBadge = document.getElementById('conceptCountBadge');
-    cpBadge.textContent = `${s1Count}항목 작성`;
-    cpBadge.className = 'st-pill ' + (s1Count > 0 ? 'st-ok' : 'st-warn');
+    s1Count = ['f_s1_g_concept', 'f_s1_g_mech']
+      .filter(id => document.getElementById(id).value.trim().length > 0).length;
+    s1Lbl.textContent = '총론 수업 요약';
+    ptEl.textContent = `${s1Count} / 2`;
+    ptEl.className = 'st-pill ' + (s1Count === 2 ? 'st-ok' : 'st-warn');
   } else {
     s1Count = Array.from(document.querySelectorAll('#acupointTbody tr'))
       .filter(tr => tr.querySelector('.ap-name').value.trim().length > 0).length;
@@ -1311,12 +1272,6 @@ function collectState() {
       mode: document.querySelector('input[name="s1_mode"]:checked')?.value || 'meridian',
       gConcept: document.getElementById('f_s1_g_concept').value,
       gMech: document.getElementById('f_s1_g_mech').value,
-      concepts: Array.from(document.querySelectorAll('#conceptTbody tr')).map(tr => ({
-        name: tr.querySelector('.cp-name').value,
-        def:  tr.querySelector('.cp-def').value,
-        feat: tr.querySelector('.cp-feat').value,
-        clin: tr.querySelector('.cp-clin').value
-      })),
       origin: document.getElementById('f_s1_origin').value,
       patho: document.getElementById('f_s1_patho').value,
       acupoints: Array.from(document.querySelectorAll('#acupointTbody tr')).map(tr => ({
@@ -1398,8 +1353,6 @@ function restoreState(st) {
   renderWeekObjectives(s1.weekPreset || '');
   document.getElementById('f_s1_g_concept').value = s1.gConcept ?? '';
   document.getElementById('f_s1_g_mech').value    = s1.gMech ?? '';
-  document.getElementById('conceptTbody').innerHTML = '';
-  (s1.concepts && s1.concepts.length ? s1.concepts : [{}]).forEach(r => addConceptRow(r));
   document.getElementById('f_s1_origin').value = s1.origin ?? '';
   document.getElementById('f_s1_patho').value  = s1.patho ?? '';
   document.getElementById('acupointTbody').innerHTML = '';
@@ -1508,22 +1461,13 @@ function exportStandaloneHtml() {
     .map(r => `<tr><td><strong>${escHtml(r.name)}</strong></td><td>${nl2br(r.loc)}</td><td>${nl2br(r.anat)}</td><td>${nl2br(r.safe)}</td><td>${nl2br(r.risk)}</td><td>${nl2br(r.ind)}</td></tr>`).join('')
     || '<tr><td colspan="6" style="color:#888;text-align:center;">입력된 경혈 항목 없음</td></tr>';
 
-  const cpRows = (st.sec1.concepts || []).filter(r => r.name.trim() || r.def.trim())
-    .map(r => `<tr><td><strong>${escHtml(r.name)}</strong></td><td>${nl2br(r.def)}</td><td>${nl2br(r.feat)}</td><td>${nl2br(r.clin)}</td></tr>`).join('')
-    || '<tr><td colspan="4" style="color:#888;text-align:center;">입력된 개념 항목 없음</td></tr>';
-
   const wkInfo = SYLLABUS_WEEKS[st.sec1.weekPreset];
   const sec1BodyHtml = st.sec1.mode === 'general'
     ? `${wkInfo ? `<div class="box"><strong>${escHtml(wkInfo.title)}</strong></div>` : ''}
 <h3>${escHtml(wkInfo ? wkInfo.g1 : '1.1. 핵심 개념·정의 및 이론의 형성·변천')}</h3>
 <div class="box">${nl2br(st.sec1.gConcept) || '-'}</div>
-<h3>${escHtml(wkInfo ? wkInfo.g2 : '1.2. 체계 분류·해부·병태생리적 특성 및 작용·술기 원리')}</h3>
-<div class="box">${nl2br(st.sec1.gMech) || '-'}</div>
-<h3>${escHtml(wkInfo ? wkInfo.g3 : '1.3. 핵심 개념·분류·특정혈·술기 비교 정리표')}</h3>
-<table>
-  <thead><tr><th>항목 / 분류명</th><th>핵심 개념 · 정의 · 분포</th><th>해부 · 병태생리적 특징 및 작용</th><th>임상 활용 및 의생명과학적 의의</th></tr></thead>
-  <tbody>${cpRows}</tbody>
-</table>`
+<h3>${escHtml(wkInfo ? wkInfo.g2 : '1.2. 체계 분류·해부·병태생리적 특성 및 작용 원리')}</h3>
+<div class="box">${nl2br(st.sec1.gMech) || '-'}</div>`
     : `${wkInfo ? `<div class="box"><strong>${escHtml(wkInfo.title)}</strong></div>` : ''}
 <h3>${escHtml(wkInfo && wkInfo.m1 ? wkInfo.m1 : '1.1. 경맥의 유주 분포, 경맥병후 및 소속 경락체계의 특징')}</h3>
 <div class="box">${nl2br(st.sec1.origin) || '-'}</div>
@@ -1684,7 +1628,7 @@ function resetForm() {
   if (!confirm('작성 중인 모든 내용을 초기화하시겠습니까?\n(초기화 전 HTML 파일로 저장해 두는 것을 권장합니다.)')) return;
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem(STORAGE_FALLBACK);
-  restoreState({ meta: { course: '경혈학1', date: localToday() }, sec1: { weekPreset: '', mode: 'meridian', concepts: [{}], acupoints: [{}], images: [] }, sec2: { cb: ['','','','',''], images: [] }, sec3: { compare: [] }, sec4: { refs: [{}] }, sec5: { aiRows: [] }, sec6: { checks: [false,false,false,false,false] } });
+  restoreState({ meta: { course: '경혈학1', date: localToday() }, sec1: { weekPreset: '', mode: 'general', acupoints: [{}], images: [] }, sec2: { cb: ['','','','',''], images: [] }, sec3: { compare: [] }, sec4: { refs: [{}] }, sec5: { aiRows: [] }, sec6: { checks: [false,false,false,false,false] } });
   isDirty = false;
   showToast('폼이 초기화되었습니다.');
 }
@@ -1718,7 +1662,6 @@ window.addEventListener('beforeunload', e => {
       return;
     } catch {}
   }
-  addConceptRow();
   addAcupointRow();
   addRefRow();
   applyS1ModeUI('general');
