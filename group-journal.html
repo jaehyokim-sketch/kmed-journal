@@ -998,11 +998,7 @@ function addAE() {
     </div>
     <div class="fr" style="flex-direction:column;gap:8px;">
       <label class="fl">초음파 영상 종합 소견</label>
-      <div style="display:flex;flex-direction:column;gap:4px;">
-        <label style="font-size:12px;font-weight:600;color:var(--text-sec);">식별 층 확인</label>
-        <div class="chk-layers"><label class="chk-i"><input type="checkbox"> 피부</label><label class="chk-i"><input type="checkbox"> 피하지방</label><label class="chk-i"><input type="checkbox"> 신경</label><label class="chk-i"><input type="checkbox"> 혈관</label><label class="chk-i"><input type="checkbox"> 근막</label><label class="chk-i"><input type="checkbox"> 근육</label><label class="chk-i"><input type="checkbox"> 뼈</label><label class="chk-i"><input type="checkbox"> 내부 장기</label></div>
-      </div>
-      <textarea class="fi" placeholder="해부학적 층 구조, 자침 경로, 득기 후 조직 변화 등을 종합하여 기술하시오."></textarea>
+      <textarea class="fi" placeholder="예) 식별 층(피부·피하지방·근막·근육·신경·혈관·뼈·내부 장기 등), 자침 경로, 득기 후 조직 변화 등을 종합하여 기술하시오."></textarea>
     </div>
 
   </div>`;
@@ -2010,10 +2006,14 @@ function renderAECard(n, cardData, cardImgs) {
     });
   }
 
-  // Identified layers (8 checkboxes: 피부, 피하지방, 신경, 혈관, 근막, 근육, 뼈, 내부 장기)
-  if (cardData.layers && Array.isArray(cardData.layers)) {
-    const layerChks = cardEl.querySelectorAll('.chk-layers input[type=checkbox]');
-    cardData.layers.forEach((val, i) => { if (layerChks[i]) layerChks[i].checked = !!val; });
+  // 구버전 식별 층 체크박스(layers)가 체크되어 있으면 초음파 종합 소견 앞에 보존
+  if (allTas[5] && Array.isArray(cardData.layers) && cardData.layers.some(Boolean)) {
+    const LAYER_LABELS = ['피부', '피하지방', '신경', '혈관', '근막', '근육', '뼈', '내부 장기'];
+    const checkedLayers = cardData.layers.map((v, i) => v ? LAYER_LABELS[i] : '').filter(Boolean);
+    const curSum = (allTas[5].value || '').trim();
+    if (checkedLayers.length && !curSum.includes(checkedLayers[0])) {
+      allTas[5].value = `[식별 층: ${checkedLayers.join(', ')}]` + (curSum ? '\n' + curSum : '');
+    }
   }
 
   // Restore images for this card
