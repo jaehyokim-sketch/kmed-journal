@@ -978,7 +978,7 @@ function addAE() {
         <div class="us-img-list" id="ae${n}-t-list">
           <div class="us-slot">
             <div class="us-slot-lbl">T-1</div>
-            <div class="us-slot-probe">탐촉자: <label class="chk-i"><input type="radio" name="pb${n}-t-0" value="l"> Linear</label><label class="chk-i"><input type="radio" name="pb${n}-t-0" value="c"> Convex</label>&ensp;Depth<input class="probe-val" type="text" placeholder="cm">Gain<input class="probe-val" type="text" placeholder="dB"></div>
+            <div class="us-slot-probe">탐촉자: <label class="chk-i"><input type="radio" name="pb${n}-t-0" value="l"> Linear</label><label class="chk-i"><input type="radio" name="pb${n}-t-0" value="c"> Convex</label>&ensp;Depth<input class="probe-val" type="text" placeholder="cm"></div>
             <div class="img-ph" id="ae${n}-t-0"><input type="file" accept="image/*" onchange="prevImgAE(this,'ae${n}-t-0','ae${n}-iv-t-0')"><img class="img-preview" id="ae${n}-iv-t-0" alt=""><div class="img-ph-ico">🔬</div><div class="img-ph-txt">Transverse 1<br><span style="font-size:10px;">클릭하여 첨부</span></div><button type="button" class="img-del-btn" title="이미지 삭제" onclick="clearImgAE('ae${n}-t-0','ae${n}-iv-t-0',event)">×</button></div>
           </div>
         </div>
@@ -989,7 +989,7 @@ function addAE() {
         <div class="us-img-list" id="ae${n}-l-list">
           <div class="us-slot">
             <div class="us-slot-lbl">L-1</div>
-            <div class="us-slot-probe">탐촉자: <label class="chk-i"><input type="radio" name="pb${n}-l-0" value="l"> Linear</label><label class="chk-i"><input type="radio" name="pb${n}-l-0" value="c"> Convex</label>&ensp;Depth<input class="probe-val" type="text" placeholder="cm">Gain<input class="probe-val" type="text" placeholder="dB"></div>
+            <div class="us-slot-probe">탐촉자: <label class="chk-i"><input type="radio" name="pb${n}-l-0" value="l"> Linear</label><label class="chk-i"><input type="radio" name="pb${n}-l-0" value="c"> Convex</label>&ensp;Depth<input class="probe-val" type="text" placeholder="cm"></div>
             <div class="img-ph" id="ae${n}-l-0"><input type="file" accept="image/*" onchange="prevImgAE(this,'ae${n}-l-0','ae${n}-iv-l-0')"><img class="img-preview" id="ae${n}-iv-l-0" alt=""><div class="img-ph-ico">🔬</div><div class="img-ph-txt">Longitudinal 1<br><span style="font-size:10px;">클릭하여 첨부</span></div><button type="button" class="img-del-btn" title="이미지 삭제" onclick="clearImgAE('ae${n}-l-0','ae${n}-iv-l-0',event)">×</button></div>
           </div>
         </div>
@@ -1158,7 +1158,7 @@ function addUSImg(n, side) {
   const prefix = side === 't' ? 'T' : 'L';
   const slot = document.createElement('div');
   slot.className = 'us-slot';
-  slot.innerHTML = `<div class="us-slot-header"><div class="us-slot-lbl">${prefix}-${idx+1}</div><button type="button" class="us-slot-del" onclick="removeUSSlot(${n},'${side}',${idx},event)">× 슬롯 삭제</button></div><div class="us-slot-probe">탐촉자: <label class="chk-i"><input type="radio" name="pb${n}-${side}-${idx}" value="l"> Linear</label><label class="chk-i"><input type="radio" name="pb${n}-${side}-${idx}" value="c"> Convex</label>&ensp;Depth<input class="probe-val" type="text" placeholder="cm">Gain<input class="probe-val" type="text" placeholder="dB"></div><div class="img-ph" id="ae${n}-${side}-${idx}"><input type="file" accept="image/*" onchange="prevImgAE(this,'ae${n}-${side}-${idx}','ae${n}-iv-${side}-${idx}')"><img class="img-preview" id="ae${n}-iv-${side}-${idx}" alt=""><div class="img-ph-ico">🔬</div><div class="img-ph-txt">${idx+1}번째 영상<br><span style="font-size:10px;">클릭하여 첨부</span></div><button type="button" class="img-del-btn" title="이미지 삭제" onclick="clearImgAE('ae${n}-${side}-${idx}','ae${n}-iv-${side}-${idx}',event)">×</button></div>`;
+  slot.innerHTML = `<div class="us-slot-header"><div class="us-slot-lbl">${prefix}-${idx+1}</div><button type="button" class="us-slot-del" onclick="removeUSSlot(${n},'${side}',${idx},event)">× 슬롯 삭제</button></div><div class="us-slot-probe">탐촉자: <label class="chk-i"><input type="radio" name="pb${n}-${side}-${idx}" value="l"> Linear</label><label class="chk-i"><input type="radio" name="pb${n}-${side}-${idx}" value="c"> Convex</label>&ensp;Depth<input class="probe-val" type="text" placeholder="cm"></div><div class="img-ph" id="ae${n}-${side}-${idx}"><input type="file" accept="image/*" onchange="prevImgAE(this,'ae${n}-${side}-${idx}','ae${n}-iv-${side}-${idx}')"><img class="img-preview" id="ae${n}-iv-${side}-${idx}" alt=""><div class="img-ph-ico">🔬</div><div class="img-ph-txt">${idx+1}번째 영상<br><span style="font-size:10px;">클릭하여 첨부</span></div><button type="button" class="img-del-btn" title="이미지 삭제" onclick="clearImgAE('ae${n}-${side}-${idx}','ae${n}-iv-${side}-${idx}',event)">×</button></div>`;
   listEl.appendChild(slot);
   if (idx + 1 >= 5) {
     const btn = document.getElementById(`ae${n}-${side}-addbtn`);
