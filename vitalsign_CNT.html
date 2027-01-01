@@ -145,17 +145,27 @@ body {
 .ta:focus { border-color: var(--c-primary-mid); border-style: solid; }
 .ta-sm { min-height: 56px; }
 
-/* Proxy div — textarea 대체 (PDF 출력 시 잘림 방지) */
-.ta-proxy {
-  display: none;
-  width: 100%; min-height: 90px;
-  border: 1px dashed var(--c-border); border-radius: 4px;
-  background: var(--c-input-bg);
+/* Read-only export styles (used in saved HTML snapshot) */
+.ro-fi {
+  width: 100%; border-block-end: 1px solid var(--c-border);
   font-family: inherit; font-size: 13px; color: var(--c-text);
+  padding-block: 2px; min-height: 24px; line-height: 1.5; word-break: break-word;
+}
+.ro-fi-inline { display: inline-block; width: auto; min-width: 72px; margin-inline-start: 4px; }
+.ro-fi-center { text-align: center; font-weight: 600; }
+.ro-mi {
+  display: inline-block; min-width: 44px; border-block-end: 1px solid var(--c-primary-mid);
+  font-family: inherit; font-size: 13px; font-weight: 600; color: var(--c-text);
+  text-align: center; padding-block: 1px;
+}
+.ro-ta {
+  width: 100%; min-height: 90px; border: 1px dashed var(--c-border); border-radius: 4px;
+  background: var(--c-input-bg); font-family: inherit; font-size: 13px; color: var(--c-text);
   padding-inline: 10px; padding-block: 8px; line-height: 1.7;
   white-space: pre-wrap; word-break: break-word; box-sizing: border-box;
 }
-.ta-proxy.ta-proxy-sm { min-height: 56px; }
+.ro-ta.ro-ta-sm { min-height: 56px; }
+.ro-empty { color: var(--c-text3); font-style: italic; font-weight: 400; }
 
 /* Measurement block */
 .meas-wrap { margin-block-end: 8px; }
@@ -265,7 +275,8 @@ strong { font-weight: 700; }
 .tb-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.55); }
 .tb-btn-save { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.45); }
 .tb-btn-save:hover { background: rgba(255,255,255,0.24); }
-.tb-btn-print { border-color: rgba(255,255,255,0.25); }
+.tb-btn-html { border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); }
+.tb-btn-html:hover { background: rgba(255,255,255,0.24); }
 .tb-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.2); flex-shrink: 0; }
 .save-time { font-size: 10.5px; opacity: 0.55; white-space: nowrap; }
 
@@ -354,7 +365,6 @@ strong { font-weight: 700; }
   .student-cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -366,7 +376,7 @@ strong { font-weight: 700; }
     <button class="tb-btn" onclick="loadJSON()">📂 불러오기</button>
     <button class="tb-btn tb-btn-save" onclick="saveJSON()">💾 임시저장</button>
     <span class="tb-divider"></span>
-    <button class="tb-btn tb-btn-print" onclick="exportPDF()">🖨️ 인쇄 / PDF</button>
+    <button class="tb-btn tb-btn-html" onclick="exportHTML()">📄 HTML 저장</button>
   </div>
 </div>
 
@@ -833,7 +843,7 @@ strong { font-weight: 700; }
 </div>
 
 <div id="form-toast" class="toast"></div>
-<input type="file" id="json-input" accept=".json" hidden>
+<input type="file" id="json-input" accept=".json,.html,.htm" hidden>
 
 <script>
 // ===== 사진 기능 =====
@@ -949,7 +959,16 @@ document.getElementById('json-input').addEventListener('change', function(e) {
   var reader = new FileReader();
   reader.onload = function(ev) {
     try {
-      var data = JSON.parse(ev.target.result);
+      var raw = ev.target.result;
+      var data;
+      if (/\.html?$/i.test(file.name) || /^\s*<!doctype html|^\s*<html/i.test(raw)) {
+        var doc = new DOMParser().parseFromString(raw, 'text/html');
+        var dataEl = doc.getElementById('vitalsign-data');
+        if (!dataEl) throw new Error('저장 데이터가 없는 HTML 파일');
+        data = JSON.parse(dataEl.textContent);
+      } else {
+        data = JSON.parse(raw);
+      }
       populateFormData(data);
       if (data.savedAt) updateSaveTime(data.savedAt);
       showToast('✅ 불러오기 완료!');
@@ -957,7 +976,7 @@ document.getElementById('json-input').addEventListener('change', function(e) {
       showToast('❌ 파일 형식이 올바르지 않습니다.');
     }
   };
-  reader.readAsText(file);
+  reader.readAsText(file, 'utf-8');
   this.value = '';
 });
 
@@ -1008,129 +1027,136 @@ function showToast(msg) {
   _toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
 }
 
-// ===== PDF 내보내기 (html2pdf.js) =====
-function prepareForPDF() {
-  document.querySelectorAll('.topbar, .modal-overlay, .toast, #photo-add-btn, .photo-remove, .photo-count').forEach(function(el) {
-    el.setAttribute('data-pdf-hidden', '1');
-    el.style.display = 'none';
-  });
-  document.querySelectorAll('textarea:not(.json-display)').forEach(function(ta) {
-    var proxy = document.createElement('div');
-    proxy.className = 'ta-proxy' + (ta.classList.contains('ta-sm') ? ' ta-proxy-sm' : '');
-    proxy.setAttribute('data-pdf-proxy', '1');
-    proxy.textContent = ta.value;
-    ta.parentNode.insertBefore(proxy, ta);
-    proxy.style.display = 'block';
-    ta.setAttribute('data-pdf-hidden', '1');
-    ta.style.display = 'none';
-  });
+// ===== HTML 내보내기 (단일 자체완결 읽기전용 HTML + 재불러오기용 데이터 내장) =====
+function _escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-function restoreFromPDF() {
-  document.querySelectorAll('[data-pdf-hidden]').forEach(function(el) {
-    el.style.display = '';
-    el.removeAttribute('data-pdf-hidden');
-  });
-  document.querySelectorAll('[data-pdf-proxy]').forEach(function(el) {
-    el.parentNode.removeChild(el);
-  });
+function buildHtmlFilename() {
+  var selects = document.querySelectorAll('.wrap select');
+  var bunVal = selects[0] && selects[0].value ? selects[0].value + '분반' : '';
+  var joVal = selects[1] && selects[1].value ? selects[1].value + '조' : '';
+  var dateEl = document.querySelector('.wrap input[type="date"]');
+  var dateVal = (dateEl && dateEl.value) ? dateEl.value : getDateStr();
+  var parts = [bunVal, joVal, dateVal].filter(Boolean);
+  return '위생관리실습일지_' + parts.join('-') + '.html';
 }
 
-// 쪽 경계가 글줄·표 테두리 한가운데를 지나지 않도록,
-// 기본 분할 위치 근처에서 "가로줄 전체가 비어 있는(=글자 없는)" 행을 찾아 그곳에서 자른다.
-function findSafeBreak(canvas, idealEnd, minEnd) {
-  var w = canvas.width, ctx = canvas.getContext('2d');
-  var top = Math.max(1, Math.floor(minEnd));
-  var h = Math.floor(idealEnd) - top + 1;
-  if (h < 3) return Math.floor(idealEnd);
-  var data = ctx.getImageData(0, top - 1, w, h + 1).data;   // 윗행 비교용으로 1행 더
-  var stride = w * 4;
-  function rowDiff(r) {        // r행과 r-1행의 차이(글자가 있으면 큼)
-    var d = 0, o1 = r * stride, o0 = (r - 1) * stride;
-    for (var x = 0; x < w; x += 2) {
-      var i = x * 4;
-      d += Math.abs(data[o1 + i] - data[o0 + i]) +
-           Math.abs(data[o1 + i + 1] - data[o0 + i + 1]) +
-           Math.abs(data[o1 + i + 2] - data[o0 + i + 2]);
-      if (d > 60) return d;
-    }
-    return d;
-  }
-  // 아래쪽(이상적 위치)에서 위로 훑으며 연속 4행이 모두 "변화 없음"인 지점을 찾는다
-  var run = 0;
-  for (var r = h; r >= 1; r--) {
-    if (rowDiff(r) <= 60) { run++; if (run >= 4) return top - 1 + r + 3; }
-    else run = 0;
-  }
-  return Math.floor(idealEnd);   // 못 찾으면 기본 위치
-}
-
-window.exportPDF = function() {
-  var sx = window.scrollX || 0, sy = window.scrollY || 0;
-  window.scrollTo(0, 0);
-  prepareForPDF();
-
+window.exportHTML = function() {
   var wrap = document.querySelector('.wrap');
-  var PDF_W = 860;   // 캡처 기준 폭(px) = .wrap max-width
-  var MARGIN = [10, 12, 10, 12];
+  if (!wrap) return;
 
-  var opt = {
-    margin: MARGIN,
-    filename: '위생관리실습일지_' + getDateStr() + '.pdf',
-    image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      logging: false,
-      scrollX: 0,
-      scrollY: 0,
-      windowWidth: Math.max(window.innerWidth, PDF_W)
-    },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-  };
+  var data = collectFormData();
+  var filename = buildHtmlFilename();
+  var savedNow = new Date();
+  var savedLabel = savedNow.getFullYear() + '-' +
+    String(savedNow.getMonth() + 1).padStart(2, '0') + '-' +
+    String(savedNow.getDate()).padStart(2, '0') + ' ' +
+    String(savedNow.getHours()).padStart(2, '0') + ':' +
+    String(savedNow.getMinutes()).padStart(2, '0');
 
-  function _restore() {
-    restoreFromPDF();
-    window.scrollTo(sx, sy);
-  }
+  var clone = wrap.cloneNode(true);
 
-  // html2pdf는 복제본을 "용지 안쪽 폭(mm)" 컨테이너에 넣어 캡처한다.
-  // 컨테이너 폭을 860px로 직접 고정해야 레이아웃이 잘리거나 축소되지 않는다.
-  html2pdf().set(opt).from(wrap).toContainer().then(function() {
-    var c = this.prop.container;
-    c.style.width = PDF_W + 'px';
-    c.style.left = '0'; c.style.right = 'auto'; c.style.margin = '0';   // 창 폭과 무관하게 x=0 고정
-    c.style.background = getComputedStyle(document.body).backgroundColor || '#fff';
-  }).toCanvas().toPdf().then(function() {
-    // 기본 분할(글줄 중간이 잘릴 수 있음)로 만든 페이지를 버리고, 안전한 위치에서 다시 나눈다.
-    var canvas = this.prop.canvas, pdf = this.prop.pdf;
-    var innerW = this.prop.pageSize.inner.width;              // mm
-    var pxPageH = Math.floor(canvas.width * this.prop.pageSize.inner.ratio);
-    var mmPerPx = innerW / canvas.width;
-    var oldPages = pdf.getNumberOfPages();
-
-    var y = 0, first = true;
-    while (y < canvas.height - 1) {
-      var end = y + pxPageH;
-      if (end >= canvas.height) end = canvas.height;
-      else end = findSafeBreak(canvas, end, y + pxPageH * 0.6);
-      if (end <= y) end = Math.min(y + pxPageH, canvas.height);
-      var sh = end - y;
-
-      var pc = document.createElement('canvas');
-      pc.width = canvas.width; pc.height = sh;
-      var pctx = pc.getContext('2d');
-      pctx.fillStyle = 'white'; pctx.fillRect(0, 0, pc.width, pc.height);
-      pctx.drawImage(canvas, 0, y, canvas.width, sh, 0, 0, canvas.width, sh);
-
-      pdf.addPage();
-      pdf.addImage(pc.toDataURL('image/jpeg', 0.98), 'jpeg', MARGIN[1], MARGIN[0], innerW, sh * mmPerPx);
-      y = end; first = false;
+  // Sync live form controls into clean read-only elements
+  var origControls = wrap.querySelectorAll('input, select, textarea');
+  var cloneControls = clone.querySelectorAll('input, select, textarea');
+  origControls.forEach(function(orig, idx) {
+    var el = cloneControls[idx];
+    if (!el) return;
+    if (orig.type === 'file') {
+      el.remove();
+      return;
     }
-    for (var i = 0; i < oldPages; i++) pdf.deletePage(1);
-  }).save()
-    .then(_restore)
-    .catch(function(e) { console.error(e); _restore(); });
+    if (orig.tagName === 'INPUT' && orig.type === 'checkbox') {
+      if (orig.checked) el.setAttribute('checked', 'checked');
+      else el.removeAttribute('checked');
+      el.setAttribute('disabled', 'disabled');
+      return;
+    }
+    if (orig.tagName === 'SELECT') {
+      var selTxt = (orig.selectedIndex >= 0 && orig.value) ? orig.options[orig.selectedIndex].text : '';
+      var sBox = document.createElement('div');
+      sBox.className = 'ro-fi' + (selTxt ? '' : ' ro-empty');
+      sBox.textContent = selTxt || '미선택';
+      el.replaceWith(sBox);
+      return;
+    }
+    if (orig.tagName === 'TEXTAREA') {
+      var taBox = document.createElement('div');
+      var isSm = orig.classList.contains('ta-sm');
+      taBox.className = 'ro-ta' + (isSm ? ' ro-ta-sm' : '') + (orig.value.trim() ? '' : ' ro-empty');
+      taBox.textContent = orig.value || '미입력';
+      el.replaceWith(taBox);
+      return;
+    }
+    if (orig.classList.contains('mi')) {
+      var mSpan = document.createElement('span');
+      mSpan.className = 'ro-mi' + (orig.value.trim() ? '' : ' ro-empty');
+      mSpan.textContent = orig.value || '—';
+      el.replaceWith(mSpan);
+      return;
+    }
+    var inMeas = !!orig.closest('.meas-box');
+    var inStudent = !!orig.closest('.student-cell');
+    var iBox = document.createElement(inMeas ? 'span' : 'div');
+    iBox.className = 'ro-fi' +
+      (inMeas ? ' ro-fi-inline' : '') +
+      (inStudent ? ' ro-fi-center' : '') +
+      (orig.value.trim() ? '' : ' ro-empty');
+    iBox.textContent = orig.value || (inStudent ? '—' : '미입력');
+    el.replaceWith(iBox);
+  });
+
+  // Remove interactive photo controls in read-only snapshot
+  clone.querySelectorAll('#photo-add-btn, .photo-remove, .photo-count').forEach(function(el) {
+    el.remove();
+  });
+
+  var baseStyles = Array.from(document.querySelectorAll('style')).map(function(s) { return s.textContent; }).join('\n');
+  var exportCss = [
+    '.topbar, .modal-overlay, .toast { display: none !important; }',
+    '.export-banner { background: var(--c-pre-bg); border: 1px solid var(--c-pre-border); border-radius: 6px; padding: 8px 14px; margin-block-end: 14px; font-size: 12px; color: var(--c-text2); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }',
+    '.export-banner strong { color: var(--c-primary); }',
+    '.chk-item { cursor: default; }',
+    '@media print { .export-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }'
+  ].join('\n');
+
+  var safeJson = JSON.stringify(data, null, 2).replace(/<\//g, '<\\/');
+
+  var docHtml = '<!doctype html>\n' +
+    '<html lang="ko">\n<head>\n<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' +
+    '<title>' + _escHtml(filename.replace(/\.html$/, '')) + '</title>\n' +
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">\n' +
+    '<style>\n' + baseStyles + '\n' + exportCss + '\n</style>\n' +
+    '</head>\n<body>\n' +
+    '<div class="wrap">\n' +
+    '<div class="export-banner">' +
+      '<div><strong>문서 형식:</strong> HTML 저장본 (읽기 전용 · 불러오기 재편집 가능)</div>' +
+      '<div><strong>저장 시각:</strong> ' + _escHtml(savedLabel) + '</div>' +
+      '<div><strong>파일명:</strong> ' + _escHtml(filename) + '</div>' +
+    '</div>\n' +
+    clone.innerHTML +
+    '\n</div>\n' +
+    '<script type="application/json" id="vitalsign-data">\n' + safeJson + '\n<\/script>\n' +
+    '</body>\n</html>';
+
+  var blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+
+  updateSaveTime();
+  showToast('✅ HTML 파일이 저장되었습니다!');
 };
 
 // ===== textarea 자동 높이 확장 =====
