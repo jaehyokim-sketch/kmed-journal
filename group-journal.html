@@ -43,7 +43,8 @@ body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:var(
 
 /* ─── Cover ─── */
 .cover{background:var(--surface);border:1.5px solid var(--border);border-top:4px solid var(--accent);border-radius:8px;padding:26px 28px 22px;margin-bottom:20px;}
-.cover-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+.cover-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px;}
+.cover-notice{background:var(--accent-lt);border:1px solid var(--accent-line);border-left:3.5px solid var(--accent);border-radius:5px;padding:8px 13px;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
 .journal-eyebrow{font-size:9px;letter-spacing:3px;color:var(--accent);font-weight:600;text-transform:uppercase;margin-bottom:5px;}
 .journal-h1{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:var(--ink);line-height:1.2;}
 .journal-sub{font-size:11.5px;color:var(--text-sec);margin-top:3px;}
@@ -474,23 +475,24 @@ select.fi{cursor:pointer;}
       <div class="journal-sub">탐혈·자침·초음파영상 통합 실습 기록부 (Group Practice Journal)</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
-      <span class="ver-badge"><strong>v43</strong> · 2027-01-01</span>
-      <span class="ver-badge" style="font-size:9px;padding:3px 9px;">실습기간 · 참여자 역할별 줄 구분 · 시술자별 위생/안전 점검</span>
+      <span class="ver-badge"><strong>v44</strong> · 2027-01-01</span>
+      <span class="ver-badge" style="font-size:9px;padding:3px 9px;">날짜별 참여자 명단 · 시술자별 날짜별 위생/안전 점검</span>
     </div>
   </div>
+  <div class="cover-notice">📌 조장이 대표로 작성한다.</div>
   <div class="meta-g" style="margin-bottom:14px;">
-    <div class="mf mf-full"><span class="ml">실습 주제 · Topic</span><input class="mi" type="text" id="topic" placeholder="예) 족양명경 취혈 및 자침"></div>
+    <div class="mf mf-full"><span class="ml">실습 주제 · Topic</span><input class="mi" type="text" id="topic" data-no-val="1" placeholder="예) 족양명경 취혈 및 자침"></div>
     <div class="mf mf-span2">
       <span class="ml">실습 기간 · Practice Period (시작일 ~ 종료일)</span>
       <div class="date-range">
-        <input class="mi" type="date" id="pd" aria-label="실습 시작일">
+        <input class="mi" type="date" id="pd" data-no-val="1" aria-label="실습 시작일">
         <span class="date-sep">~</span>
         <input class="mi" type="date" id="pd-end" data-no-val="1" aria-label="실습 종료일">
       </div>
     </div>
-    <div class="mf"><span class="ml">분반 · Section</span><select class="mi" id="cls"><option value="">— 선택 —</option><option>01분반</option><option>02분반</option></select></div>
-    <div class="mf"><span class="ml">조 · Group</span><select class="mi" id="grp"><option value="">— 선택 —</option><option>1조</option><option>2조</option><option>3조</option><option>4조</option><option>5조</option><option>6조</option><option>7조</option><option>8조</option><option>9조</option><option>10조</option></select></div>
-    <div class="mf mf-span2"><span class="ml">지도 교수 · Supervisor</span><input class="mi" type="text" placeholder=""></div>
+    <div class="mf"><span class="ml">분반 · Section</span><select class="mi" id="cls" data-no-val="1"><option value="">— 선택 —</option><option>01분반</option><option>02분반</option></select></div>
+    <div class="mf"><span class="ml">조 · Group</span><select class="mi" id="grp" data-no-val="1"><option value="">— 선택 —</option><option>1조</option><option>2조</option><option>3조</option><option>4조</option><option>5조</option><option>6조</option><option>7조</option><option>8조</option><option>9조</option><option>10조</option></select></div>
+    <div class="mf mf-span2"><span class="ml">지도 교수 · Supervisor</span><input class="mi" type="text" id="supervisor" data-no-val="1" placeholder=""></div>
     <div class="mf mf-span2"><span class="ml">조장 이름 · Group Leader</span><input class="mi" type="text" id="author" data-no-val="1" placeholder="조장 이름"></div>
   </div>
   <div class="participants">
@@ -1516,10 +1518,11 @@ function addMemberDay(initData) {
   const obss  = (initData && Array.isArray(initData.observers))     ? initData.observers     : [];
 
   const mkCells = (role, label, count, vals) =>
-    Array.from({ length: count }, (_, i) =>
-      `<div class="participant-cell"><div class="pc-role">${label} ${i + 1}</div>` +
-      `<input class="pc-input" data-role="${role}" data-idx="${i}" data-no-val="1" type="text" placeholder="이름" value="${_escHtml(vals[i] || '')}"></div>`
-    ).join('');
+    Array.from({ length: count }, (_, i) => {
+      const roleTitle = count === 1 ? label : `${label} ${i + 1}`;
+      return `<div class="participant-cell"><div class="pc-role">${roleTitle}</div>` +
+        `<input class="pc-input" data-role="${role}" data-idx="${i}" data-no-val="1" type="text" placeholder="이름" value="${_escHtml(vals[i] || '')}"></div>`;
+    }).join('');
 
   const card = document.createElement('div');
   card.className = 'member-day-card';
@@ -1535,8 +1538,8 @@ function addMemberDay(initData) {
       <button type="button" class="member-day-del">삭제</button>
     </div>
     <div class="p-row p-row-4">${mkCells('prac', '시술자', 4, pracs)}</div>
-    <div class="p-row p-row-4">${mkCells('subj', '피시술자', 4, subjs)}</div>
-    <div class="p-row p-row-3">${mkCells('obs',  '관찰자', 3, obss)}</div>
+    <div class="p-row p-row-3">${mkCells('subj', '피시술자', 3, subjs)}</div>
+    <div class="p-row p-row-1">${mkCells('obs',  '관찰자 (Observer)', 1, obss)}</div>
   `;
 
   card.querySelectorAll('.pc-input[data-role="prac"], .member-day-date').forEach(el => {
@@ -1570,8 +1573,8 @@ function collectMemberDays() {
   return cards.map(card => ({
     date:          (card.querySelector('.member-day-date') || {}).value || '',
     practitioners: readRole(card, 'prac', 4),
-    subjects:      readRole(card, 'subj', 4),
-    observers:     readRole(card, 'obs',  3),
+    subjects:      readRole(card, 'subj', 3),
+    observers:     readRole(card, 'obs',  1),
   }));
 }
 
@@ -2005,14 +2008,15 @@ function collectState() {
     for (const el of allEls) { if (aeWrap.contains(el)) break; beforeCount++; }
     state._ae = { start: beforeCount, end: beforeCount, perCard: 0 };
   }
-  // _info: 모달 표시용 메타
+  // _info: 모달 표시용 메타 + 표지 기본 정보 (ID 기반 보존)
   state._info = {
-    date:    (document.getElementById('pd')     || {}).value || '',
-    dateEnd: (document.getElementById('pd-end') || {}).value || '',
-    section: (document.getElementById('cls')    || {}).value || '',
-    group:   (document.getElementById('grp')    || {}).value || '',
-    topic:   (document.getElementById('topic')  || {}).value || '',
-    author:  (document.getElementById('author') || {}).value || '',
+    date:       (document.getElementById('pd')         || {}).value || '',
+    dateEnd:    (document.getElementById('pd-end')     || {}).value || '',
+    section:    (document.getElementById('cls')        || {}).value || '',
+    group:      (document.getElementById('grp')        || {}).value || '',
+    topic:      (document.getElementById('topic')      || {}).value || '',
+    supervisor: (document.getElementById('supervisor') || {}).value || '',
+    author:     (document.getElementById('author')     || {}).value || '',
   };
   state.memberDays = collectMemberDays();
   // reflectEntries: 섹션4 성찰 데이터 (통합용)
@@ -2083,11 +2087,16 @@ function applyState(state) {
     addAE();
   }
 
-  // Restore non-AE inputs (Cover, Checklist, Subjects) from state.vals
-  const authorEl = document.getElementById('author');
-  if (authorEl) authorEl.value = (state._info && state._info.author) || '';
-  const pdEndEl = document.getElementById('pd-end');
-  if (pdEndEl) pdEndEl.value = (state._info && state._info.dateEnd) || '';
+  // Restore Cover metadata by ID from state._info (순서 변경과 무관하게 정확히 복원)
+  const info = state._info || {};
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v || ''; };
+  setVal('topic',      info.topic);
+  setVal('pd',         info.date);
+  setVal('pd-end',     info.dateEnd || info.date);
+  setVal('cls',        info.section);
+  setVal('grp',        info.group);
+  setVal('supervisor', info.supervisor);
+  setVal('author',     info.author);
   restoreMemberDays(state);
   const aeWrap = document.getElementById('ae-wrap');
   const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
@@ -2415,7 +2424,7 @@ function setStatus(msg, flash) {
 let _asTimer;
 function autoSave() {
   try {
-    localStorage.setItem('kmed_jnl_v2', JSON.stringify(collectState()));
+    localStorage.setItem('kmed_jnl_v3', JSON.stringify(collectState()));
     const t = new Date();
     const ts = t.getHours().toString().padStart(2,'0') + ':' + t.getMinutes().toString().padStart(2,'0') + ':' + t.getSeconds().toString().padStart(2,'0');
     setStatus('자동저장 ' + ts);
@@ -2424,7 +2433,7 @@ function autoSave() {
 
 function checkAutoSave() {
   try {
-    const saved = localStorage.getItem('kmed_jnl_v2');
+    const saved = localStorage.getItem('kmed_jnl_v3');
     if (!saved) return false;
     const state = JSON.parse(saved);
     const ts = state.ts ? new Date(state.ts).toLocaleString('ko-KR') : '알 수 없음';
