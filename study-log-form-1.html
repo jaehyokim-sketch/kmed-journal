@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>경혈학1 학습일지 작성 폼 · 원광대학교 한의과대학</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
+
+<style>
+/* ─── Tokens (index.html / study-log.html 통일) ─── */
+:root {
+  --bg:         #F4F8FC;
+  --surface:    #FFFFFF;
+  --surf-alt:   #EDF3FB;
+  --border:     #C8D8EC;
+  --border-lt:  #DDE8F4;
+  --text:       #192E4A;
+  --text-sec:   #4A6585;
+  --text-fnt:   #7B92AE;
+  --blue:       #1A5F96;
+  --blue-mid:   #2678BB;
+  --blue-lt:    #E1EDF8;
+  --jade:       #2D8B72;
+  --jade-lt:    #E1F4EE;
+  --jade-bd:    #9FD6C5;
+  --amber:      #A05C00;
+  --amber-lt:   #FEF5E6;
+  --amber-bd:   #F2C97D;
+  --indigo:     #4F46E5;
+  --indigo-mid: #6366F1;
+  --indigo-lt:  #EEF2FF;
+  --indigo-bd:  #C7D2FE;
+  --danger:     #C0392B;
+  --danger-lt:  #FDECEC;
+  --danger-bd:  #F5B7B1;
+  --nav-w:      250px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0D1B2A;--surface:#162435;--surf-alt:#1C2E42;
+    --border:#2A3F5A;--border-lt:#1F3450;
+    --text:#DCEAF8;--text-sec:#8EB5D6;--text-fnt:#5E80A3;
+    --blue:#4AA0DC;--blue-mid:#5DB8F0;--blue-lt:#152840;
+    --jade:#3DB890;--jade-lt:#112B22;--jade-bd:#225E4B;
+    --amber:#E0AE56;--amber-lt:#2C1E08;--amber-bd:#6B4A14;
+    --indigo:#818CF8;--indigo-mid:#A5B4FC;--indigo-lt:#1E1B4B;--indigo-bd:#3B3686;
+    --danger:#F1887E;--danger-lt:#331518;--danger-bd:#7A2B2B;
+  }
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  background:var(--bg); color:var(--text); font-size:14px; line-height:1.7;
+  display:flex; min-height:100vh;
+}
+
+/* ─── Sidebar ─── */
+.sidebar {
+  width:var(--nav-w); flex-shrink:0;
+  position:sticky; top:0; height:100vh;
+  background:var(--surface); border-right:1.5px solid var(--border);
+  overflow-y:auto; display:flex; flex-direction:column;
+}
+.sidebar-brand { padding:20px 18px 16px; border-bottom:1px solid var(--border-lt); }
+.brand-eyebrow { font-size:9px; letter-spacing:2px; color:var(--blue); font-weight:600; text-transform:uppercase; margin-bottom:4px; }
+.brand-name { font-family:'Noto Serif KR',serif; font-size:13px; font-weight:700; color:var(--text); line-height:1.35; }
+
+.portal-links { display:flex; flex-direction:column; gap:6px; padding:12px 14px 4px; }
+.portal-home-link {
+  display:flex; align-items:center; gap:6px; padding:7px 11px;
+  background:var(--surf-alt); border:1px solid var(--border); border-radius:6px;
+  font-size:12px; font-weight:600; color:var(--blue); text-decoration:none; transition:all .15s;
+}
+.portal-home-link:hover { background:var(--blue-lt); border-color:var(--blue); }
+.portal-home-link.indigo { color:var(--indigo); }
+.portal-home-link.indigo:hover { background:var(--indigo-lt); border-color:var(--indigo); }
+
+.nav-section-lbl { font-size:9.5px; letter-spacing:1.4px; font-weight:600; color:var(--text-fnt); text-transform:uppercase; padding:14px 18px 6px; }
+.nav-link {
+  display:flex; align-items:center; gap:8px; padding:6px 18px;
+  font-size:12.5px; color:var(--text-sec); text-decoration:none;
+  border-left:2.5px solid transparent; transition:all .14s;
+}
+.nav-link:hover, .nav-link.active { color:var(--indigo); background:var(--indigo-lt); border-left-color:var(--indigo); font-weight:600; }
+.nav-num { font-size:10.5px; font-weight:700; color:var(--text-fnt); width:18px; flex-shrink:0; }
+.nav-link:hover .nav-num, .nav-link.active .nav-num { color:var(--indigo); }
+
+/* Live status panel in sidebar */
+.status-panel {
+  margin:12px 14px 8px; padding:11px 12px;
+  background:var(--surf-alt); border:1px solid var(--border); border-radius:8px;
+  font-size:11.5px;
+}
+.status-title { font-weight:700; color:var(--text); margin-bottom:6px; font-size:11.5px; display:flex; justify-content:space-between; align-items:center; }
+.status-row { display:flex; justify-content:space-between; align-items:center; padding:2.5px 0; color:var(--text-sec); }
+.st-pill { font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+.st-ok { background:var(--jade-lt); color:var(--jade); }
+.st-warn { background:var(--amber-lt); color:var(--amber); }
+.st-no { background:var(--danger-lt); color:var(--danger); }
+
+.sidebar-actions { padding:8px 14px 12px; display:flex; flex-direction:column; gap:6px; }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 12px; border-radius:6px; border:1px solid transparent;
+  font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:all .15s;
+}
+.btn-primary { background:var(--indigo); color:#fff; }
+.btn-primary:hover { background:var(--indigo-mid); }
+.btn-blue { background:var(--blue); color:#fff; }
+.btn-blue:hover { background:var(--blue-mid); }
+.btn-outline { background:var(--surface); color:var(--text); border-color:var(--border); }
+.btn-outline:hover { background:var(--surf-alt); border-color:var(--blue); color:var(--blue); }
+.btn-danger-outline { background:var(--surface); color:var(--danger); border-color:var(--danger-bd); }
+.btn-danger-outline:hover { background:var(--danger-lt); }
+.btn-sm { padding:5px 10px; font-size:12px; }
+
+.sidebar-footer { margin-top:auto; padding:12px 18px; border-top:1px solid var(--border-lt); font-size:11px; color:var(--text-fnt); line-height:1.5; }
+.autosave-msg { font-size:11px; color:var(--jade); font-weight:600; margin-top:2px; }
+
+/* ─── Main ─── */
+.main { flex:1; min-width:0; padding:32px 44px 80px; max-width:980px; }
+
+.page-header { margin-bottom:28px; padding-bottom:20px; border-bottom:1.5px solid var(--border); }
+.page-eyebrow { font-size:10px; letter-spacing:2.2px; font-weight:600; color:var(--indigo); text-transform:uppercase; margin-bottom:8px; }
+.page-h1 { font-family:'Noto Serif KR',serif; font-size:25px; font-weight:700; color:var(--text); line-height:1.3; margin-bottom:6px; }
+.page-sub { font-size:13px; color:var(--text-sec); margin-bottom:12px; }
+.meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.meta-pill {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px;
+  background:var(--surf-alt); border:1px solid var(--border); color:var(--text-sec);
+}
+.meta-pill.accent { background:var(--indigo-lt); border-color:var(--indigo-bd); color:var(--indigo); }
+.meta-pill.filename { font-family:'Consolas',monospace; background:var(--blue-lt); border-color:var(--border); color:var(--blue); }
+
+/* ─── Section & Cards ─── */
+.doc-section {
+  background:var(--surface); border:1.5px solid var(--border); border-radius:10px;
+  padding:24px 26px; margin-bottom:24px; scroll-margin-top:20px;
+}
+.section-h2 {
+  font-family:'Noto Serif KR',serif; font-size:17.5px; font-weight:700; color:var(--text);
+  margin-bottom:16px; padding-bottom:10px; border-bottom:1.5px solid var(--border-lt);
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+.h2-left { display:flex; align-items:center; gap:10px; }
+.h2-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:26px; height:26px; padding:0 7px; border-radius:6px;
+  background:var(--indigo-lt); color:var(--indigo);
+  font-family:'Noto Sans KR',sans-serif; font-size:12.5px; font-weight:700;
+}
+.weight-badge {
+  font-family:'Noto Sans KR',sans-serif; font-size:11.5px; font-weight:700;
+  padding:2px 9px; border-radius:999px; background:var(--blue-lt); color:var(--blue);
+}
+.weight-badge.indigo { background:var(--indigo-lt); color:var(--indigo); }
+.weight-badge.amber { background:var(--amber-lt); color:var(--amber); }
+
+h3.sub-h3 { font-size:14px; font-weight:700; color:var(--text); margin:18px 0 8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.guide-note {
+  background:var(--surf-alt); border-left:3.5px solid var(--blue); border-radius:6px;
+  padding:10px 14px; font-size:12.5px; color:var(--text-sec); margin-bottom:14px;
+}
+.guide-note.amber { background:var(--amber-lt); border-left-color:var(--amber); color:var(--text); }
+.guide-note.jade { background:var(--jade-lt); border-left-color:var(--jade); color:var(--text); }
+.guide-note.danger { background:var(--danger-lt); border-left-color:var(--danger); color:var(--text); }
+
+/* ─── Form Controls ─── */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.field { display:flex; flex-direction:column; gap:4px; margin-bottom:12px; }
+.field label { font-size:12.5px; font-weight:600; color:var(--text); }
+.field label small { font-weight:400; color:var(--text-fnt); margin-left:4px; }
+input[type="text"], input[type="date"], input[type="number"], select, textarea {
+  width:100%; padding:8px 11px; border:1px solid var(--border); border-radius:6px;
+  background:var(--surface); color:var(--text); font-family:inherit; font-size:13.5px; line-height:1.6;
+  transition:border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline:none; border-color:var(--indigo); box-shadow:0 0 0 3px rgba(79,70,229,.12);
+}
+textarea { resize:vertical; min-height:92px; }
+textarea.tall { min-height:130px; }
+
+/* ─── Tables ─── */
+.tbl-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:7px; margin:8px 0 12px; }
+table { width:100%; border-collapse:collapse; font-size:12.5px; background:var(--surface); }
+th {
+  background:var(--surf-alt); color:var(--text); font-weight:700; text-align:left;
+  padding:8px 9px; border-bottom:1.5px solid var(--border); border-right:1px solid var(--border-lt);
+  white-space:nowrap;
+}
+td { padding:6px 7px; border-bottom:1px solid var(--border-lt); border-right:1px solid var(--border-lt); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+th:last-child, td:last-child { border-right:none; }
+td textarea { min-height:54px; font-size:12.5px; padding:6px 8px; }
+td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
+
+.step-label { font-weight:700; color:var(--indigo); white-space:nowrap; }
+.step-guide { font-size:11.5px; color:var(--text-sec); line-height:1.5; }
+
+/* ─── Declaration & Radio Boxes ─── */
+.decl-box {
+  background:var(--indigo-lt); border:1.5px solid var(--indigo-bd); border-radius:8px;
+  padding:13px 16px; margin-bottom:14px;
+}
+.decl-label { display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:13px; color:var(--text); font-weight:500; }
+.decl-label input[type="checkbox"] { width:18px; height:18px; margin-top:2px; accent-color:var(--indigo); flex-shrink:0; cursor:pointer; }
+
+.radio-group { display:flex; flex-wrap:wrap; gap:14px; margin:6px 0; }
+.radio-pill {
+  display:inline-flex; align-items:center; gap:7px; padding:7px 14px;
+  background:var(--surf-alt); border:1.5px solid var(--border); border-radius:7px;
+  cursor:pointer; font-size:13px; font-weight:600; color:var(--text); transition:all .15s;
+}
+.radio-pill input { accent-color:var(--indigo); cursor:pointer; }
+.radio-pill:has(input:checked) { background:var(--indigo-lt); border-color:var(--indigo); color:var(--indigo); }
+
+/* ─── Image Attachments ─── */
+.img-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; margin-top:10px; }
+.img-card {
+  border:1px solid var(--border); border-radius:7px; padding:10px; background:var(--surf-alt);
+  display:flex; flex-direction:column; gap:7px;
+}
+.img-card img { width:100%; max-height:160px; object-fit:contain; background:#fff; border-radius:4px; border:1px solid var(--border-lt); }
+.img-card-foot { display:flex; gap:6px; align-items:center; }
+
+/* ─── Checklist ─── */
+.checklist { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.checklist li {
+  display:flex; align-items:flex-start; gap:10px; padding:10px 14px;
+  background:var(--surf-alt); border:1px solid var(--border); border-left:3px solid var(--indigo);
+  border-radius:6px; font-size:13px;
+}
+.checklist input[type="checkbox"] { margin-top:3px; width:16px; height:16px; accent-color:var(--indigo); flex-shrink:0; cursor:pointer; }
+
+/* ─── Toast ─── */
+.toast {
+  position:fixed; bottom:24px; right:24px; z-index:999;
+  background:#192E4A; color:#fff; padding:10px 16px; border-radius:8px;
+  font-size:13px; font-weight:600; box-shadow:0 6px 20px rgba(0,0,0,.22);
+  opacity:0; transform:translateY(10px); pointer-events:none; transition:all .2s;
+}
+.toast.show { opacity:1; transform:translateY(0); }
+
+/* ─── Responsive ─── */
+@media (max-width:860px) {
+  body { flex-direction:column; }
+  .sidebar { width:100%; height:auto; position:static; border-right:none; border-bottom:1.5px solid var(--border); }
+  .sidebar-brand { padding:14px 16px; }
+  .nav-section-lbl, .status-panel, .sidebar-footer { display:none; }
+  .portal-links { flex-direction:row; flex-wrap:wrap; padding:8px 14px; }
+  .sidebar-actions { flex-direction:row; flex-wrap:wrap; padding:8px 14px 12px; }
+  .main { padding:20px 16px 60px; }
+  .grid-2, .grid-3 { grid-template-columns:1fr; }
+}
+
+/* ─── Print / PDF (v3.5 편집 규격: 대제목 12pt, 소제목 11pt, 본문 10pt) ─── */
+@media print {
+  .sidebar, .no-print, .toast { display:none !important; }
+  body { background:#fff; color:#000; display:block; font-size:10pt; line-height:1.5; }
+  .main { max-width:100%; padding:0; }
+  .doc-section { border:none; border-bottom:1px solid #ccc; border-radius:0; padding:10px 0; margin-bottom:14px; page-break-inside:avoid; }
+  .page-h1 { font-size:14pt; }
+  .section-h2 { font-size:12pt; }
+  h3.sub-h3 { font-size:11pt; }
+  input, select, textarea { border:none !important; background:transparent !important; padding:2px 0 !important; box-shadow:none !important; font-size:10pt !important; }
+  .img-card img { max-height:60mm; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─── -->
+<nav class="sidebar" aria-label="학습일지 작성 목차">
+  <div class="sidebar-brand">
+    <div class="brand-eyebrow">원광대학교 한의과대학</div>
+    <div class="brand-name">경혈학1 학습일지 작성 폼</div>
+  </div>
+
+  <div class="portal-links">
+    <a class="portal-home-link" href="index.html">← 실습 포털 대문</a>
+    <a class="portal-home-link indigo" href="study-log.html" target="_blank">📖 작성 가이드 (v3.5)</a>
+    <a class="portal-home-link" href="study-log-form.html">🩺 경혈학2 학습일지 폼 →</a>
+  </div>
+
+  <div class="nav-section-lbl">작성 섹션 이동</div>
+  <a class="nav-link active" href="#sec-meta"><span class="nav-num">00</span>기본 정보 · 파일명</a>
+  <a class="nav-link" href="#sec-1"><span class="nav-num">01</span>수업 내용 요약 (30%)</a>
+  <a class="nav-link" href="#sec-2"><span class="nav-num">02</span>자가 탐구학습 (40%)</a>
+  <a class="nav-link" href="#sec-3"><span class="nav-num">03</span>요약 및 토론 (30%)</a>
+  <a class="nav-link" href="#sec-4"><span class="nav-num">04</span>출처 · 참고문헌</a>
+  <a class="nav-link" href="#sec-5"><span class="nav-num">05</span>AI 활용 · 연구윤리</a>
+  <a class="nav-link" href="#sec-6"><span class="nav-num">06</span>제출 전 자가점검</a>
+
+  <div class="status-panel" aria-live="polite">
+    <div class="status-title">실시간 작성 현황 <span id="st-total" class="st-pill st-warn">작성중</span></div>
+    <div class="status-row"><span id="st-s1-lbl">정리된 경혈 수</span><span id="st-points" class="st-pill st-warn">0혈</span></div>
+    <div class="status-row"><span>베르나르 5단계</span><span id="st-steps" class="st-pill st-warn">0 / 5</span></div>
+    <div class="status-row"><span>토론 직접작성 선언</span><span id="st-self" class="st-pill st-no">미체크</span></div>
+    <div class="status-row"><span>AI 활용 선언</span><span id="st-ai" class="st-pill st-no">미선택</span></div>
+    <div class="status-row"><span>최종 체크리스트</span><span id="st-chk" class="st-pill st-warn">0 / 5</span></div>
+  </div>
+
+  <div class="sidebar-actions">
+    <button type="button" class="btn btn-primary" onclick="exportStandaloneHtml()">💾 HTML 파일로 저장</button>
+    <button type="button" class="btn btn-outline" onclick="document.getElementById('loadFileInput').click()">📂 저장된 HTML 불러오기</button>
+    <button type="button" class="btn btn-danger-outline btn-sm" onclick="resetForm()">🗑️ 전체 초기화</button>
+    <input type="file" id="loadFileInput" accept=".html,.htm,.json" style="display:none" onchange="handleLoadFile(event)">
+  </div>
+
+  <div class="sidebar-footer">
+    경혈학교실 · v3.5 표준 폼
+    <div class="autosave-msg" id="autosaveStatus">자동저장 대기 중</div>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <div class="page-header">
+    <div class="page-eyebrow">원광대학교 한의과대학 경혈학교실 · 경혈학1 Study Log Form</div>
+    <h1 class="page-h1">원광대학교 한의과대학 경혈학1 학습일지</h1>
+    <p class="page-sub">경혈학1 수업계획서(1~15주차 총론·각론)와 클로드 베르나르 5단계 · AI 연구윤리 규범(v3.5)을 반영한 표준 HTML 작성 폼입니다.</p>
+    <div class="meta-row">
+      <span class="meta-pill accent">v3.5 표준 폼 · HTML 저장/재편집 지원</span>
+      <span class="meta-pill filename" id="filenamePreview">저장 파일명: 차수_이름_학번_주제.html</span>
+    </div>
+  </div>
+
+  <!-- 00. 기본 정보 -->
+  <section class="doc-section" id="sec-meta">
+    <h2 class="section-h2">
+      <span class="h2-left"><span class="h2-num">00</span>기본 정보 (본문 머리표)</span>
+      <span class="weight-badge">자동 파일명 연동</span>
+    </h2>
+    <div class="guide-note">
+      입력한 <strong>차수 · 성명 · 학번 · 주제(경맥 정식 명칭)</strong>를 바탕으로 v3.5 표준 파일명(<code>[차수]_[이름]_[학번]_[경맥명 또는 학습주제].html</code>)이 자동 생성됩니다. 차수 앞 불필요한 0은 자동 정리됩니다.
+    </div>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="f_course">교과목명</label>
+        <input type="text" id="f_course" placeholder="예: 경혈학1" value="경혈학1">
+      </div>
+      <div class="field">
+        <label for="f_round">차수 <small>(숫자만 입력해도 자동 '차' 표기)</small></label>
+        <input type="text" id="f_round" placeholder="예: 4차">
+      </div>
+      <div class="field">
+        <label for="f_topic">학습주제 / 경맥 정식 명칭</label>
+        <input type="text" id="f_topic" placeholder="예: 족양명위경, 독맥, 경혈학기초">
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="f_sid">학번</label>
+        <input type="text" id="f_sid" placeholder="예: 20240001">
+      </div>
+      <div class="field">
+        <label for="f_name">성명</label>
+        <input type="text" id="f_name" placeholder="본인 성명 입력">
+      </div>
+      <div class="field">
+        <label for="f_date">제출일</label>
+        <input type="date" id="f_date">
+      </div>
+    </div>
+
+    <label class="decl-label" style="margin-top:4px;font-size:12.5px;">
+      <input type="checkbox" id="f_is_final">
+      <span><strong>수정 재제출본 (<code>_최종</code> 표기)</strong> — 마감 기한 내 수정본을 재제출할 때 체크하면 파일명 끝에 <code>_최종</code>이 자동 추가됩니다.</span>
+    </label>
+  </section>
+
+  <!-- 01. 수업 내용 요약 -->
+  <section class="doc-section" id="sec-1">
+    <h2 class="section-h2">
+      <span class="h2-left"><span class="h2-num">01</span>수업 내용 요약</span>
+      <span class="weight-badge">평가 비중 30% · R2</span>
+    </h2>
+    <div class="guide-note">
+      온라인 동영상 선행학습 및 수업·토론 내용을 단순 복사하지 않고 <strong>자신의 언어로 재구성</strong>합니다. 아래에서 <strong>경혈학1 주차별 학습 주제</strong>를 선택하면 해당 주차의 공식 학습내용 안내와 함께 <strong>총론(1~11주차)</strong> 또는 <strong>각론·경맥(12~15주차·경혈학2)</strong> 양식으로 자동 전환됩니다.
+    </div>
+
+    <div class="grid-2" style="margin-bottom:10px;align-items:end;">
+      <div class="field" style="margin-bottom:0;">
+        <label for="f_s1_week">경혈학1 주차별 학습 주제 선택 <small>(수업계획서 연동)</small></label>
+        <select id="f_s1_week" onchange="onWeekPresetChange(true)">
+          <option value="">— 직접 입력 (각론: 경맥·경혈 중심 / 경혈학2 등) —</option>
+          <optgroup label="경혈학1 총론 (1~11주차 · 이론·체계·특정혈·자침법)">
+            <option value="w1">1주차 · 경혈학1 교수학습 안내 및 경락의 정의와 개괄</option>
+            <option value="w2">2주차 · 경락의 기능</option>
+            <option value="w3">3주차 · 경기론과 동아시아의 물질관</option>
+            <option value="w4">4주차 · 경락계통의 구성 Part 1 (경맥·기경팔맥·경별)</option>
+            <option value="w5">5주차 · 경락계통의 구성 Part 2 (락맥·경근·피부)</option>
+            <option value="w6">6주차 · 수혈의 정의, 명칭과 분류</option>
+            <option value="w7">7주차 · 수혈의 정위, 작용, 특정혈</option>
+            <option value="w9">9주차 · 특정혈의 분류와 특징</option>
+            <option value="w10">10주차 · 경락과 수혈의 역사; 기원과 변천</option>
+            <option value="w11">11주차 · 자침법 개괄</option>
+          </optgroup>
+          <optgroup label="경혈학1 각론 (12~15주차 · 경맥·경혈·경외기혈)">
+            <option value="w12">12주차 · 수태음폐경의 개괄 및 경혈·경외기혈</option>
+            <option value="w13">13주차 · 수양명대장경의 개괄 및 경혈·경외기혈</option>
+            <option value="w14">14주차 · 임맥의 개괄 및 경혈·경외기혈 Part 1</option>
+            <option value="w15">15주차 · 임맥의 개괄 및 경혈·경외기혈 Part 2</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>작성 양식 유형 <small>(수동 전환 가능)</small></label>
+        <div class="radio-group" style="margin:0;">
+          <label class="radio-pill" style="padding:6px 11px;font-size:12.5px;"><input type="radio" name="s1_mode" value="general" checked onchange="onS1ModeChange()"> 📘 총론 (이론·체계·술기)</label>
+          <label class="radio-pill" style="padding:6px 11px;font-size:12.5px;"><input type="radio" name="s1_mode" value="meridian" onchange="onS1ModeChange()"> 🩺 각론 (경맥·경혈·경외기혈)</label>
+        </div>
+      </div>
+    </div>
+
+    <div id="weekObjectivesBox" class="guide-note jade" style="display:none;margin-bottom:14px;"></div>
+
+    <!-- [A] 총론 모드 (경혈학1 1~11주차) -->
+    <div id="s1GeneralWrap" style="display:none;">
+      <h3 class="sub-h3" id="s1_g1_title">1.1. 핵심 개념·정의 및 이론의 형성·변천</h3>
+      <div class="field">
+        <textarea id="f_s1_g_concept" class="tall" placeholder="해당 주차의 핵심 개념(경락·경기·영기·위기·종기·수혈·특정혈·자침법 등)의 정의, 동아시아 전통 물질관 및 이론의 기원·변천 과정을 자신의 언어로 요약하십시오."></textarea>
+      </div>
+
+      <h3 class="sub-h3" id="s1_g2_title">1.2. 체계 분류·해부·병태생리적 특성 및 작용·술기 원리</h3>
+      <div class="field">
+        <textarea id="f_s1_g_mech" class="tall" placeholder="경락계통 구성(경맥·기경팔맥·경별·락맥·경근·피부)의 분포·해부학적 특징, 시동병/소생병, 수혈의 정위(골도분촌·체표표지·동신촌법) 및 근치·원치·특수작용, 자침 준비·절차와 안전성·유효성 등을 체계적으로 정리하십시오."></textarea>
+      </div>
+
+      <h3 class="sub-h3">
+        <span id="s1_g3_title">1.3. 핵심 개념·분류·특정혈·술기 비교 정리표</span>
+        <span id="conceptCountBadge" class="st-pill st-warn">0항목 작성</span>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="addConceptRow()" style="margin-left:auto;">+ 항목 행 추가</button>
+      </h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">항목 / 분류명</th>
+              <th style="width:27%;">핵심 개념 · 정의 · 분포</th>
+              <th style="width:27%;">해부 · 병태생리적 특징 및 작용</th>
+              <th style="width:24%;">임상 활용 및 의생명과학적 의의</th>
+              <th class="no-print" style="width:4%;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="conceptTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- [B] 각론 모드 (경혈학1 12~15주차 및 경혈학2) -->
+    <div id="s1MeridianWrap">
+      <h3 class="sub-h3">1.1. 경맥의 원류, 유주 분포 및 경락체계 구성 개괄</h3>
+      <div class="field">
+        <textarea id="f_s1_origin" class="tall" placeholder="예: 마왕퇴의서(『족비십일맥구경』, 『음양십일맥구경』)와 『영추·경맥』의 유주 경로 변천, 해당 경맥에 분류된 경락체계(경별·락맥·경근·피부)의 분포와 특징을 자신의 언어로 서술하십시오."></textarea>
+      </div>
+
+      <h3 class="sub-h3">1.2. 경맥 병후 (시동병과 소생병의 병태생리적 분석)</h3>
+      <div class="field">
+        <textarea id="f_s1_patho" class="tall" placeholder="예: 시동병과 소생병의 특징을 단순 나열하지 않고, 해당 경맥의 유주·장부 연관성과 현대 신경생리학(예: 장-뇌 축, 자율신경 반사 등) 관점을 연결하여 분석하십시오."></textarea>
+      </div>
+
+      <h3 class="sub-h3">
+        1.3. 소속 경혈 및 경외기혈의 국소 해부학·안전자침심도 정리
+        <span id="pointCountBadge" class="st-pill st-warn">0혈 작성</span>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="addAcupointRow()" style="margin-left:auto;">+ 경혈 행 추가</button>
+      </h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:13%;">혈위명(코드)</th>
+              <th style="width:19%;">표준 취혈 위치</th>
+              <th style="width:20%;">국소 해부학(근육·신경·혈관)</th>
+              <th style="width:14%;">안전자침심도</th>
+              <th style="width:15%;">위험심도(위험구조)</th>
+              <th style="width:15%;">주요 주치 및 특수혈</th>
+              <th class="no-print" style="width:4%;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="acupointTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sub-h3">
+      1.4. 수업 관련 참고 이미지 첨부 <small style="font-weight:400;color:var(--text-fnt);">(선택 · 1/4페이지 이내 · 하단 출처 필수)</small>
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="s1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1')">
+    </h3>
+    <div class="img-grid" id="s1ImgGrid"></div>
+  </section>
+
+  <!-- 02. 자가 학습 (탐구 학습) -->
+  <section class="doc-section" id="sec-2">
+    <h2 class="section-h2">
+      <span class="h2-left"><span class="h2-num">02</span>자가 학습 (탐구 학습) ― 클로드 베르나르 5단계</span>
+      <span class="weight-badge indigo">평가 비중 40% (최대) · R3</span>
+    </h2>
+    <div class="guide-note">
+      수업 중 생긴 호기심에서 출발해 학술 논문 1편 이상을 선정하고, <strong>질문–조작–측정–결과–해석</strong> 5단계로 분해·분석합니다. <strong>가설연역적 실증 논문(실험·임상 RCT) 5/5 완결</strong> 시 '매우 우수' 자격을 충족합니다.
+    </div>
+
+    <h3 class="sub-h3">2.1. 탐구 동기 및 분석 대상 논문 정보</h3>
+    <div class="field">
+      <label>선정 논문 유형</label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="paper_type" value="empirical" checked onchange="onPaperTypeChange()"> 가설연역적 실증 논문 (실험·임상 RCT 등)</label>
+        <label class="radio-pill"><input type="radio" name="paper_type" value="non_empirical" onchange="onPaperTypeChange()"> 문헌고찰·종설(Review)·설문 등 비실증 논문</label>
+      </div>
+      <div id="paperTypeWarn" class="guide-note amber" style="display:none;margin-top:6px;margin-bottom:0;">
+        ⚠️ <strong>Gate 4 안내:</strong> 비실증 논문(문헌고찰·원전 비교·종설·설문 등)은 5단계 형식을 갖추었더라도 최고 등급이 <strong>'우수(4/5)'로 상한 제한</strong>됩니다.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="f_paper_title">선정 논문 제목 (Title)</label>
+        <input type="text" id="f_paper_title" placeholder="예: Acupuncture for Functional Dyspepsia: A Single Blinded, Randomized, Controlled Trial.">
+      </div>
+      <div class="field">
+        <label for="f_paper_src">저자 및 출처 (Journal / Year / DOI / PMID)</label>
+        <input type="text" id="f_paper_src" placeholder="예: Jin Y et al. Evid Based Complement Alternat Med. 2015;2015:904926. doi:10.1155/2015/904926">
+      </div>
+    </div>
+    <div class="field">
+      <label for="f_paper_motive">탐구 동기 (수업 연계 질문)</label>
+      <textarea id="f_paper_motive" placeholder="수업 내용 중 어떤 호기심·의문에서 이 논문을 선정하였는지 기술하십시오."></textarea>
+    </div>
+    <div class="field">
+      <label for="f_paper_bg">논문 이해를 위한 사전 배경지식</label>
+      <textarea id="f_paper_bg" placeholder="논문의 핵심 병태생리, 생체지표, 해부·신경생리 개념 등 사전 학습 내용을 정리하십시오."></textarea>
+    </div>
+
+    <h3 class="sub-h3">
+      2.2. 클로드 베르나르의 5단계 과학적 방법론 분석표
+      <span id="stepsCountBadge" class="st-pill st-warn">0 / 5 작성</span>
+    </h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:17%;">5단계 구분</th>
+            <th style="width:28%;">핵심 점검 기준 (가이드)</th>
+            <th style="width:55%;">학습자의 분석 내용 (직접 작성란)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="step-label">① 질문<br><small>(Question)</small></td>
+            <td class="step-guide">연구자가 무엇을 궁금해했는가? 임상적·학술적 미해결 질문과 검증 가능한 가설을 어떻게 구체화했는가?</td>
+            <td><textarea id="f_cb_1" placeholder="연구 질문 및 가설을 구체적으로 서술하십시오."></textarea></td>
+          </tr>
+          <tr>
+            <td class="step-label">② 조작<br><small>(Manipulation)</small></td>
+            <td class="step-guide">가설 검증을 위해 어떤 변수를 조작했는가? (실험군/대조군, 수기·전침·Sham 조건, 자극 강도·빈도)</td>
+            <td><textarea id="f_cb_2" placeholder="독립 변인, 군 배정, 처치 및 대조군(Sham 등) 조건을 기술하십시오."></textarea></td>
+          </tr>
+          <tr>
+            <td class="step-label">③ 측정<br><small>(Measurement)</small></td>
+            <td class="step-guide">조작의 결과를 무엇으로 어떻게 측정했는가? (종속 변인, 정량 생체지표, 장비, 평가 척도, 통계법)</td>
+            <td><textarea id="f_cb_3" placeholder="평가지표(EGG, fMRI, 사이토카인, 임상 척도 등)와 측정 방법을 기술하십시오."></textarea></td>
+          </tr>
+          <tr>
+            <td class="step-label">④ 결과<br><small>(Result)</small></td>
+            <td class="step-guide">측정된 데이터가 무엇을 보여주는가? (통계적 유의성 p값, 정량 수치, 대조군 대비 변화폭)</td>
+            <td><textarea id="f_cb_4" placeholder="핵심 정량 결과와 통계적 유의성(p-value 등)을 정리하십시오."></textarea></td>
+          </tr>
+          <tr>
+            <td class="step-label">⑤ 해석<br><small>(Interpretation)</small></td>
+            <td class="step-guide">결과가 최초 질문에 대해 어떤 의미를 갖는가? (신경해부생리학적 기전, 임상적 시사점)</td>
+            <td><textarea id="f_cb_5" placeholder="생체 기전 해석과 임상적 의의를 서술하십시오."></textarea></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h3">2.3. 연구의 한계점·모순 및 불확실성에 대한 비판적 평가 <span class="st-pill st-ok">⭐ 매우 우수 핵심</span></h3>
+    <div class="field">
+      <textarea id="f_paper_critique" class="tall" placeholder="예: 1) 생리지표와 임상효과의 괴리, 2) 복합 배혈로 인한 교란 변수, 3) 샴침(대조군) 맹검 및 위약 한계 등 논문 설계의 약점과 후속 연구 과제를 비판적으로 평가하십시오."></textarea>
+    </div>
+
+    <h3 class="sub-h3">
+      2.4. 논문 도표·이미지 첨부 <small style="font-weight:400;color:var(--text-fnt);">(선택 · 1/4페이지 이내 · 하단 출처 필수)</small>
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s2ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="s2ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's2')">
+    </h3>
+    <div class="img-grid" id="s2ImgGrid"></div>
+  </section>
+
+  <!-- 03. 요약 및 토론 -->
+  <section class="doc-section" id="sec-3">
+    <h2 class="section-h2">
+      <span class="h2-left"><span class="h2-num">03</span>요약 및 토론 (수업–탐구 통합 및 독자적 고찰)</span>
+      <span class="weight-badge">평가 비중 30% · R4</span>
+    </h2>
+
+    <div class="decl-box">
+      <label class="decl-label">
+        <input type="checkbox" id="f_self_written">
+        <span><strong>[⭐ 매우 우수 필수 관문] 본인 직접 작성 확인:</strong><br>
+        본 "요약 및 토론" 내용은 생성형 AI를 사용하지 않고, 수업 내용과 자가 탐구를 종합하여 학생 본인이 직접 사유하고 독자적으로 작성하였음을 확인합니다.</span>
+      </label>
+      <div id="selfWrittenWarn" style="font-size:12px;color:var(--danger);margin-top:6px;padding-left:28px;">
+        ※ 미체크 시 Gate 4에 따라 최고 등급이 '우수(4/5)'로 제한됩니다.
+      </div>
+    </div>
+
+    <h3 class="sub-h3">3.1. 수업 내용과 탐구 논문의 유기적 통합 고찰</h3>
+    <div class="field">
+      <textarea id="f_s3_integrate" class="tall" placeholder="강의에서 배운 경맥 병후·특수혈 작용 기전과 탐구 논문의 현대 신경생리학적 근거가 어떻게 연결·대비되는지 종합 서술하십시오."></textarea>
+    </div>
+
+    <h3 class="sub-h3">3.2. 학습자 독자 가설 수립 및 비교 분석 <span class="st-pill st-ok">⭐ 매우 우수 핵심</span></h3>
+    <div class="field">
+      <textarea id="f_s3_hypothesis" class="tall" placeholder="자신만의 정리 체계(예: 국소혈 vs 원위혈 반사 경로 비교, 후속 실험 설계 가설 등)를 독자적으로 제시하십시오."></textarea>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px;">
+      <strong style="font-size:12.5px;color:var(--text-sec);">선택: 독자 비교 분석 표 (필요 시 행 추가)</strong>
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="addCompareRow()">+ 비교 행 추가</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">비교 항목 / 기준</th>
+            <th style="width:37%;">관점 A (예: 고전 경맥 이론 / 국소혈)</th>
+            <th style="width:37%;">관점 B (예: 현대 신경생리 / 원위혈)</th>
+            <th class="no-print" style="width:4%;">삭제</th>
+          </tr>
+        </thead>
+        <tbody id="compareTbody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h3">3.3. 교수자에게 드리는 학술 질문 (Question to Professor)</h3>
+    <div class="guide-note amber" style="margin-bottom:8px;">
+      ※ 질문 작성 시 구글 클래스룸 과제 제출 메뉴의 <strong>「비공개 댓글」</strong>에도 동일한 질문을 함께 올려야 교수자 1:1 답변이 제공됩니다.
+    </div>
+    <div class="field">
+      <textarea id="f_s3_question" placeholder="수업 및 탐구 논문 분석 과정에서 도출된 심층 학술 질문을 구체적으로 작성하십시오."></textarea>
+    </div>
+  </section>
+
+  <!-- 04. 출처 및 참고문헌 -->
+  <section class="doc-section" id="sec-4">
+    <h2 class="section-h2">
+      <span class="h2-left"><span class="h2-num">04</span>출처 및 참고문헌 표기</span>
+      <span class="weight-badge amber">필수 관문 · R5</span>
+    </h2>
+    <div class="guide-note">
+      본문 인용 시 어깨번호 <code>[1]</code>, <code>[2]</code> 형태로 표시하고, 아래 목록은 인용 순서대로 <strong>4대 표준 양식(학술지·단행본·단행본 장·웹자료, Vancouver 스타일, 6인 초과 시 et al.)</strong>에 맞춰 작성하십시오. 이미지 출처도 빠짐없이 포함합니다.
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="addRefRow()">+ 참고문헌 추가</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:7%;">번호</th>
+            <th style="width:17%;">유형</th>
+            <th style="width:72%;">참고문헌 서지 정보 (Vancouver 4대 양식 · DOI 포함)</th>
+            <th class="no-print" style="width:4%;">삭제</th>
+          </tr>
+        </thead>
+        <tbody id="refTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05. AI 활용 현황 및 연구윤리 -->
+  <section class="doc-section" id="sec-5">
+    <h2 class="section-h2">
+      <span class="h2-left"><span class="h2-num">05</span>AI 활용 현황 및 연구윤리 준수 확인</span>
+      <span class="weight-badge amber">필수 관문 · R6 / D4~D7</span>
+    </h2>
+
+    <div class="field">
+      <label>생성형 AI 활용 여부 <small>(필수 선택 — 미사용 시에도 반드시 선택)</small></label>
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="ai_used" value="no" onchange="onAiUsedChange()"> 활용 안함 (미사용)</label>
+        <label class="radio-pill"><input type="radio" name="ai_used" value="yes" onchange="onAiUsedChange()"> 활용함 (아래 5대 지표 명세표 필수)</label>
+      </div>
+    </div>
+
+    <div id="aiNoBox" class="guide-note jade" style="display:none;">
+      <strong>[AI 활용 현황: 해당 없음(미사용)]</strong><br>
+      본 학습일지 작성 과정에서 일체의 생성형 AI 도구를 활용하지 않았으며, 전 내용을 직접 교재와 원저 논문을 열람하여 작성·편집하였음을 선언합니다.
+    </div>
+
+    <div id="aiYesBox" style="display:none;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px;">
+        <strong style="font-size:13px;">■ AI 세부 활용 명세표 (투명성 5대 지표 필수)</strong>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="addAiRow()">+ AI 활용 내역 추가</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:15%;">사용 도구·모델명</th>
+              <th style="width:17%;">활용 목적</th>
+              <th style="width:24%;">입력 프롬프트 / 질문 요약</th>
+              <th style="width:26%;">생성 내용 및 본인 수정·검증 내역</th>
+              <th style="width:14%;">적용 위치</th>
+              <th class="no-print" style="width:4%;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="aiTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sub-h3" style="margin-top:20px;">타인(선배·동기) 학습일지 참고 여부</h3>
+    <div class="field">
+      <div class="radio-group">
+        <label class="radio-pill"><input type="radio" name="peer_used" value="no" checked onchange="onPeerUsedChange()"> 참고 안함</label>
+        <label class="radio-pill"><input type="radio" name="peer_used" value="yes" onchange="onPeerUsedChange()"> 참고함 (원작성자 학번·성명 필수)</label>
+      </div>
+    </div>
+    <div id="peerYesBox" style="display:none;">
+      <div class="guide-note amber" style="margin-bottom:10px;">
+        ⚠️ 타인 학습일지를 참고한 경우 최초 작성자의 <strong>학번·성명을 반드시 명시</strong>해야 하며(미표기 시 D3 미흡), 출처를 밝혔더라도 Gate 4에 따라 최고 등급은 <strong>'우수(4/5)'로 제한</strong>됩니다.
+      </div>
+      <div class="grid-3">
+        <div class="field"><label for="f_peer_sid">원작성자 학번</label><input type="text" id="f_peer_sid" placeholder="예: 20230001"></div>
+        <div class="field"><label for="f_peer_name">원작성자 성명</label><input type="text" id="f_peer_name" placeholder="원작성자 성명"></div>
+        <div class="field"><label for="f_peer_scope">참고 범위</label><input type="text" id="f_peer_scope" placeholder="예: 1.3 경혈 표 구성 참고"></div>
+      </div>
+    </div>
+
+    <h3 class="sub-h3" style="margin-top:18px;">표절 검사 결과 (권고 사항 · CopyKiller)</h3>
+    <div class="grid-3">
+      <div class="field"><label for="f_ck_plag">표절률 (%)</label><input type="text" id="f_ck_plag" placeholder="예: 4%"></div>
+      <div class="field"><label for="f_ck_ai">AI 생성률 (%)</label><input type="text" id="f_ck_ai" placeholder="예: 0%"></div>
+      <div class="field"><label for="f_ck_date">검사일자</label><input type="date" id="f_ck_date"></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-fnt);">원광대학교 중앙도서관 무료 표절 검사: <a href="https://wku.copykiller.com/" target="_blank" style="color:var(--blue);">https://wku.copykiller.com/</a></p>
+  </section>
+
+  <!-- 06. 최종 체크리스트 -->
+  <section class="doc-section" id="sec-6">
+    <h2 class="section-h2">
+      <span class="h2-left"><span class="h2-num">06</span>최종 제출 전 자가 체크리스트</span>
+      <span id="chkBadge" class="st-pill st-warn">0 / 5 확인</span>
+    </h2>
+    <ul class="checklist">
+      <li><input type="checkbox" class="final-chk" id="chk_1"><label for="chk_1"><strong>[형식]</strong> 파일명이 <code>[차수]_[이름]_[학번]_[경맥명 또는 학습주제]</code> 형식(차수 앞 0 생략, 재제출 시 <code>_최종</code>)이며 머리표 정보가 정확한가?</label></li>
+      <li><input type="checkbox" class="final-chk" id="chk_2"><label for="chk_2"><strong>[수업 요약 30%]</strong> 강의를 자기 언어로 재구성하고 해당 경맥 필수·우선순위 상용경혈을 <strong>80% 이상(매우 우수 90% 이상)</strong> 정리하였는가?</label></li>
+      <li><input type="checkbox" class="final-chk" id="chk_3"><label for="chk_3"><strong>[자가 탐구 40%]</strong> 클로드 베르나르 5단계(질문–조작–측정–결과–해석)와 연구 한계 비판이 모두 포함되었는가?</label></li>
+      <li><input type="checkbox" class="final-chk" id="chk_4"><label for="chk_4"><strong>[요약·토론 30%]</strong> 수업–탐구 연계, 독자 가설, 본인 직접 작성(AI 미사용) 확인 표기 및 교수자 질문이 완료되었는가?</label></li>
+      <li><input type="checkbox" class="final-chk" id="chk_5"><label for="chk_5"><strong>[출처·윤리 필수]</strong> 본문 <code>[1]</code> 인용, 4대 참고문헌 양식, 이미지 출처, AI 활용 현황(5대 지표 또는 미사용 선언)과 DOI 교차 검증을 마쳤는가?</label></li>
+    </ul>
+
+    <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border-lt);">
+      <button type="button" class="btn btn-primary" onclick="exportStandaloneHtml()">💾 단일 HTML 파일로 저장</button>
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('loadFileInput').click()">📂 저장된 HTML 다시 불러오기</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'kmed_studylog1_v1';
+const STORAGE_FALLBACK = 'kmed_studylog1_v1_textonly';
+let s1Images = []; // [{dataUrl, source}]
+let s2Images = [];
+let isDirty = false;
+let autosaveTimer = null;
+
+function localToday() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function normalizeRound(raw) {
+  const t = (raw || '').trim();
+  if (!t) return '';
+  const m = t.match(/^0*(\d+)\s*차?$/);
+  return m ? `${m[1]}차` : t;
+}
+
+function sanitizeFilePart(s) {
+  return (s || '').trim().replace(/[\\/:*?"<>|\s]+/g, '');
+}
+
+function buildBaseFilename() {
+  const round = sanitizeFilePart(normalizeRound(document.getElementById('f_round').value)) || '차수';
+  const name  = sanitizeFilePart(document.getElementById('f_name').value) || '이름';
+  const sid   = sanitizeFilePart(document.getElementById('f_sid').value) || '학번';
+  const topic = sanitizeFilePart(document.getElementById('f_topic').value) || '주제';
+  const fin   = document.getElementById('f_is_final').checked ? '_최종' : '';
+  return `${round}_${name}_${sid}_${topic}${fin}`;
+}
+
+/* ─── 경혈학1 수업계획서 주차별 프리셋 ─── */
+const SYLLABUS_WEEKS = {
+  w1:  { round: '1차',  topic: '경락의정의와개괄', mode: 'general', title: '1주차 · 경혈학1 교수학습 안내 및 경락의 정의와 개괄',
+         items: ['경혈학1의 수업목표, 수업내용 및 평가방법 이해', '경락의 기본 개념과 정의 개괄'],
+         g1: '1.1. 경혈학1 교과목 목표 및 경락의 정의 개괄', g2: '1.2. 경락·경혈 학습 체계와 의생명과학 연계 의의', g3: '1.3. 핵심 용어 및 학습 영역 정리표' },
+  w2:  { round: '2차',  topic: '경락의기능', mode: 'general', title: '2주차 · 경락의 기능',
+         items: ['인체의 유기적 연계 이해', '경락의 개념과 정의', '경락의 작용과 의학적 의의 및 분류체계'],
+         g1: '1.1. 인체의 유기적 연계 및 경락의 개념·정의', g2: '1.2. 경락의 생리·병리적 작용과 의학적 의의', g3: '1.3. 경락 분류체계 및 기능 비교 정리표' },
+  w3:  { round: '3차',  topic: '경기론과동아시아물질관', mode: 'general', title: '3주차 · 경기론과 동아시아의 물질관',
+         items: ['경기론의 개념', '기와 경기(經氣)의 개념', '영기(營氣)와 위기(衛氣)의 개념과 작용', '종기(宗氣)의 개념과 작용', '동아시아 전통 물질관'],
+         g1: '1.1. 경기론(經氣論) 및 동아시아 전통 물질관 개괄', g2: '1.2. 기·경기·영기·위기·종기의 상호관계와 생리 작용', g3: '1.3. 경기·영기·위기·종기 비교 정리표' },
+  w4:  { round: '4차',  topic: '경락계통Part1_경맥기경팔맥경별', mode: 'general', title: '4주차 · 경락계통의 구성 Part 1 (경맥·기경팔맥·경별)',
+         items: ['십이경맥의 명칭·주행·병후', '시동병과 소생병의 개념 및 경락 상관성', '십이경별의 개요·작용·의미', '기경팔맥의 명칭·주행·작용·병후'],
+         g1: '1.1. 십이경맥·십이경별·기경팔맥의 명칭 및 주행 개괄', g2: '1.2. 시동병·소생병의 경락 상관성 및 기경팔맥·경별의 병태생리 작용', g3: '1.3. 십이경맥 · 십이경별 · 기경팔맥 비교 정리표' },
+  w5:  { round: '5차',  topic: '경락계통Part2_락맥경근피부', mode: 'general', title: '5주차 · 경락계통의 구성 Part 2 (락맥·경근·피부)',
+         items: ['락맥(絡脈)의 개념·해부학적 특징·병태생리 작용·임상 활용', '경근(經筋)의 개념·해부학적 특징·분포·작용·병태생리·임상 활용', '피부(皮部)의 개념·해부학적 특징·병태생리 작용·임상 활용'],
+         g1: '1.1. 락맥·경근·피부의 개념 및 체표·해부학적 분포 특징', g2: '1.2. 락맥·경근·피부의 병태생리적 작용 및 임상 진단·치료 활용', g3: '1.3. 락맥 · 경근 · 피부 구조 및 임상 비교 정리표' },
+  w6:  { round: '6차',  topic: '수혈의정의명칭과분류', mode: 'general', title: '6주차 · 수혈의 정의, 명칭과 분류',
+         items: ['경혈론의 형성과 발전', '경혈을 포괄한 수혈(腧穴)의 분류(정경혈·경외기혈·아시혈 등)', '수혈의 명칭 원리와 명명 체계'],
+         g1: '1.1. 경혈론의 형성·발전 및 수혈의 정의', g2: '1.2. 수혈의 분류 체계 및 명명 원리 분석', g3: '1.3. 수혈 분류 및 명칭 유형 비교 정리표' },
+  w7:  { round: '7차',  topic: '수혈의정위작용특정혈', mode: 'general', title: '7주차 · 수혈의 정위, 작용, 특정혈',
+         items: ['골도분촌·체표표지·동신촌법 등 취혈 정위법', '수혈의 근치작용·원치작용·특수작용', '침구치료의 과학적 근거', '특정혈(오수혈·하합혈·원/락/극혈·배수/모혈·팔회/팔맥교회혈) 개요'],
+         g1: '1.1. 수혈의 정위법(골도분촌·체표표지·동신촌법) 개괄', g2: '1.2. 근치·원치·특수작용 및 침구치료의 의생명과학적 기전', g3: '1.3. 수혈 정위법 · 작용 유형 · 특정혈 개요 정리표' },
+  w9:  { round: '9차',  topic: '특정혈의분류와특징', mode: 'general', title: '9주차 · 특정혈의 분류와 특징',
+         items: ['오수혈의 개념과 작용', '하합혈의 개념과 작용', '원혈·락혈·극혈의 개념과 작용', '배수혈·모혈의 개념과 작용', '팔회혈·팔맥교회혈의 개념과 작용'],
+         g1: '1.1. 특정혈 분류 체계의 이론적 근거와 임상 의의', g2: '1.2. 사지부(오수·원·락·극·하합·팔맥교회) 및 체간부(배수·모·팔회) 특정혈 작용 기전', g3: '1.3. 7대 특정혈(오수·하합·원락극·배수·모·팔회·팔맥교회) 비교 정리표' },
+  w10: { round: '10차', topic: '경락과수혈의역사', mode: 'general', title: '10주차 · 경락과 수혈의 역사; 기원과 변천',
+         items: ['침구이론체계의 형성과 발전', '경락론의 형성과 발전(출토문헌~황제내경 등)', '수혈 및 경혈 이론의 형성과 발전'],
+         g1: '1.1. 침구이론체계 및 경락론의 기원과 역사적 변천', g2: '1.2. 수혈·경혈 이론의 형성 과정과 고전문헌(갑을경·대성 등) 계보', g3: '1.3. 시대별·문헌별 경락 및 수혈 이론 변천 정리표' },
+  w11: { round: '11차', topic: '자침법개괄', mode: 'general', title: '11주차 · 자침법 개괄',
+         items: ['자침을 위한 의료인의 준비와 절차(위생·감염예방·환자 체위 등)', '자침법의 내용과 과정(자입 각도·심도·득기·수기법·발침·안전관리)'],
+         g1: '1.1. 자침을 위한 의료인의 사전 준비 및 시술 절차', g2: '1.2. 자침법의 세부 과정과 침구시술의 안전성·유효성 확보 원리', g3: '1.3. 자침 단계별 핵심 술기 및 안전관리 비교 정리표' },
+  w12: { round: '12차', topic: '수태음폐경', mode: 'meridian', title: '12주차 · 수태음폐경의 개괄 및 경혈·경외기혈',
+         items: ['수태음폐경의 유주분포와 경맥병후', '수태음폐경에 분류된 경락체계의 분포와 특징', '몸통·팔 부위 소속 경혈 및 경외기혈 기초지식', '해부학적 특징 및 탐혈·취혈·침구치료의 안전성과 유효성'] },
+  w13: { round: '13차', topic: '수양명대장경', mode: 'meridian', title: '13주차 · 수양명대장경의 개괄 및 경혈·경외기혈',
+         items: ['수양명대장경의 유주분포와 경맥병후', '수양명대장경에 분류된 경락체계의 분포와 특징', '팔·얼굴 부위 소속 경혈 및 경외기혈 기초지식', '해부학적 특징 및 탐혈·취혈·침구치료의 안전성과 유효성'] },
+  w14: { round: '14차', topic: '임맥_Part1', mode: 'meridian', title: '14주차 · 임맥의 개괄 및 경혈·경외기혈 Part 1',
+         items: ['임맥의 유주분포와 경맥병후', '임맥에 분류된 경락체계의 분포와 특징', '임맥 소속 경혈(Part 1) 및 경외기혈 기초지식', '해부학적 특징 및 탐혈·취혈·침구치료의 안전성과 유효성'] },
+  w15: { round: '15차', topic: '임맥_Part2', mode: 'meridian', title: '15주차 · 임맥의 개괄 및 경혈·경외기혈 Part 2',
+         items: ['임맥 소속 경혈(Part 2) 및 경외기혈 기초지식', '해부학적 특징 및 탐혈·취혈·침구치료의 안전성과 유효성(복부·흉부·경부 안전심도 포함)'] }
+};
+
+function addConceptRow(data = {}) {
+  const tb = document.getElementById('conceptTbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" class="cp-name" placeholder="예: 영기 / 오수혈 / 락맥" value="${escHtml(data.name || '')}"></td>
+    <td><textarea class="cp-def" placeholder="핵심 개념 · 정의 · 분포">${escHtml(data.def || '')}</textarea></td>
+    <td><textarea class="cp-feat" placeholder="해부·병태생리적 특징 및 작용">${escHtml(data.feat || '')}</textarea></td>
+    <td><textarea class="cp-clin" placeholder="임상 활용 및 의생명과학적 의의">${escHtml(data.clin || '')}</textarea></td>
+    <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="this.closest('tr').remove();onFormChange();" title="행 삭제">✕</button></td>
+  `;
+  tb.appendChild(tr);
+  updateStatus();
+}
+
+function renderWeekObjectives(weekKey) {
+  const box = document.getElementById('weekObjectivesBox');
+  const info = SYLLABUS_WEEKS[weekKey];
+  if (!info) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    document.getElementById('s1_g1_title').textContent = '1.1. 핵심 개념·정의 및 이론의 형성·변천';
+    document.getElementById('s1_g2_title').textContent = '1.2. 체계 분류·해부·병태생리적 특성 및 작용·술기 원리';
+    document.getElementById('s1_g3_title').textContent = '1.3. 핵심 개념·분류·특정혈·술기 비교 정리표';
+    return;
+  }
+  box.style.display = 'block';
+  box.innerHTML = `<strong>📌 ${escHtml(info.title)} — 수업계획서 핵심 학습내용</strong><ul style="margin:5px 0 0;padding-left:18px;">${info.items.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>`;
+  if (info.mode === 'general') {
+    document.getElementById('s1_g1_title').textContent = info.g1;
+    document.getElementById('s1_g2_title').textContent = info.g2;
+    document.getElementById('s1_g3_title').textContent = info.g3;
+  }
+}
+
+function applyS1ModeUI(mode) {
+  const isGen = mode === 'general';
+  document.getElementById('s1GeneralWrap').style.display = isGen ? 'block' : 'none';
+  document.getElementById('s1MeridianWrap').style.display = isGen ? 'none' : 'block';
+  if (isGen && document.querySelectorAll('#conceptTbody tr').length === 0) addConceptRow();
+  if (!isGen && document.querySelectorAll('#acupointTbody tr').length === 0) addAcupointRow();
+}
+
+function onWeekPresetChange(autoFillMeta) {
+  const key = document.getElementById('f_s1_week').value;
+  const info = SYLLABUS_WEEKS[key];
+  renderWeekObjectives(key);
+  if (info) {
+    const r = document.querySelector(`input[name="s1_mode"][value="${info.mode}"]`);
+    if (r) r.checked = true;
+    applyS1ModeUI(info.mode);
+    if (autoFillMeta) {
+      const courseEl = document.getElementById('f_course');
+      if (!courseEl.value.trim() || courseEl.value.trim() === '경혈학') courseEl.value = '경혈학1';
+      document.getElementById('f_round').value = info.round;
+      document.getElementById('f_topic').value = info.topic;
+    }
+  }
+  onFormChange();
+}
+
+function onS1ModeChange() {
+  const mode = document.querySelector('input[name="s1_mode"]:checked')?.value || 'meridian';
+  applyS1ModeUI(mode);
+  onFormChange();
+}
+
+/* ─── Dynamic Table Rows ─── */
+function addAcupointRow(data = {}) {
+  const tb = document.getElementById('acupointTbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" class="ap-name" placeholder="예: 족삼리(ST36)" value="${escHtml(data.name || '')}"></td>
+    <td><textarea class="ap-loc" placeholder="표준 취혈 위치">${escHtml(data.loc || '')}</textarea></td>
+    <td><textarea class="ap-anat" placeholder="근육 / 신경 / 혈관">${escHtml(data.anat || '')}</textarea></td>
+    <td><textarea class="ap-safe" placeholder="안전심도·자침방향">${escHtml(data.safe || '')}</textarea></td>
+    <td><textarea class="ap-risk" placeholder="위험심도·위험구조">${escHtml(data.risk || '')}</textarea></td>
+    <td><textarea class="ap-ind" placeholder="주치 및 특수혈">${escHtml(data.ind || '')}</textarea></td>
+    <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="this.closest('tr').remove();onFormChange();" title="행 삭제">✕</button></td>
+  `;
+  tb.appendChild(tr);
+  updateStatus();
+}
+
+function addCompareRow(data = {}) {
+  const tb = document.getElementById('compareTbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" class="cmp-key" placeholder="비교 기준" value="${escHtml(data.key || '')}"></td>
+    <td><textarea class="cmp-a" placeholder="관점 A">${escHtml(data.a || '')}</textarea></td>
+    <td><textarea class="cmp-b" placeholder="관점 B">${escHtml(data.b || '')}</textarea></td>
+    <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="this.closest('tr').remove();onFormChange();" title="행 삭제">✕</button></td>
+  `;
+  tb.appendChild(tr);
+}
+
+function addRefRow(data = {}) {
+  const tb = document.getElementById('refTbody');
+  const tr = document.createElement('tr');
+  const types = ['학술지 논문', '단행본', '단행본 장', '온라인 웹자료', '강의·이미지'];
+  const opts = types.map(t => `<option value="${t}"${data.type === t ? ' selected' : ''}>${t}</option>`).join('');
+  tr.innerHTML = `
+    <td class="ref-idx" style="font-weight:700;text-align:center;color:var(--blue);">[1]</td>
+    <td><select class="ref-type">${opts}</select></td>
+    <td><textarea class="ref-text" placeholder="예: Jin Y, Zhao Q, et al. Evid Based Complement Alternat Med. 2015;2015:904926. doi:10.1155/2015/904926">${escHtml(data.text || '')}</textarea></td>
+    <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="this.closest('tr').remove();renumberRefs();onFormChange();" title="행 삭제">✕</button></td>
+  `;
+  tb.appendChild(tr);
+  renumberRefs();
+}
+
+function renumberRefs() {
+  document.querySelectorAll('#refTbody tr').forEach((tr, i) => {
+    const cell = tr.querySelector('.ref-idx');
+    if (cell) cell.textContent = `[${i + 1}]`;
+  });
+}
+
+function addAiRow(data = {}) {
+  const tb = document.getElementById('aiTbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" class="ai-tool" placeholder="예: ChatGPT-4o" value="${escHtml(data.tool || '')}"></td>
+    <td><textarea class="ai-purpose" placeholder="예: 영문 논문 Methods 번역">${escHtml(data.purpose || '')}</textarea></td>
+    <td><textarea class="ai-prompt" placeholder="입력한 프롬프트 요약">${escHtml(data.prompt || '')}</textarea></td>
+    <td><textarea class="ai-edit" placeholder="오류 검증 및 본인 수정 내역">${escHtml(data.edit || '')}</textarea></td>
+    <td><input type="text" class="ai-loc" placeholder="예: 2. 자가학습" value="${escHtml(data.loc || '')}"></td>
+    <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="this.closest('tr').remove();onFormChange();" title="행 삭제">✕</button></td>
+  `;
+  tb.appendChild(tr);
+}
+
+/* ─── Image Upload & Compression (max 1280px, JPEG 0.82) ─── */
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = e => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const MAX_W = 1280;
+        let w = img.width, h = img.height;
+        if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleImageUpload(ev, target) {
+  const files = Array.from(ev.target.files || []);
+  ev.target.value = '';
+  const arr = target === 's1' ? s1Images : s2Images;
+  for (const f of files) {
+    try {
+      const dataUrl = await compressImage(f);
+      arr.push({ dataUrl, source: '' });
+    } catch {
+      showToast('이미지 처리 중 오류가 발생했습니다.');
+    }
+  }
+  renderImages(target);
+  onFormChange();
+}
+
+function renderImages(target) {
+  const arr = target === 's1' ? s1Images : s2Images;
+  const grid = document.getElementById(target === 's1' ? 's1ImgGrid' : 's2ImgGrid');
+  grid.innerHTML = '';
+  arr.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'img-card';
+    card.innerHTML = `
+      <img src="${item.dataUrl}" alt="첨부 이미지 ${idx + 1}">
+      <div class="img-card-foot">
+        <input type="text" placeholder="이미지 출처 필수 입력 (예: 교재 p.42)" value="${escHtml(item.source || '')}" oninput="updateImgSource('${target}', ${idx}, this.value)">
+        <button type="button" class="btn btn-danger-outline btn-sm no-print" onclick="removeImage('${target}', ${idx})">✕</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function updateImgSource(target, idx, val) {
+  const arr = target === 's1' ? s1Images : s2Images;
+  if (arr[idx]) arr[idx].source = val;
+  onFormChange();
+}
+
+function removeImage(target, idx) {
+  const arr = target === 's1' ? s1Images : s2Images;
+  arr.splice(idx, 1);
+  renderImages(target);
+  onFormChange();
+}
+
+/* ─── Conditional UI ─── */
+function onPaperTypeChange() {
+  const val = document.querySelector('input[name="paper_type"]:checked')?.value;
+  document.getElementById('paperTypeWarn').style.display = val === 'non_empirical' ? 'block' : 'none';
+  onFormChange();
+}
+
+function onAiUsedChange() {
+  const val = document.querySelector('input[name="ai_used"]:checked')?.value;
+  document.getElementById('aiNoBox').style.display = val === 'no' ? 'block' : 'none';
+  document.getElementById('aiYesBox').style.display = val === 'yes' ? 'block' : 'none';
+  if (val === 'yes' && document.querySelectorAll('#aiTbody tr').length === 0) addAiRow();
+  onFormChange();
+}
+
+function onPeerUsedChange() {
+  const val = document.querySelector('input[name="peer_used"]:checked')?.value;
+  document.getElementById('peerYesBox').style.display = val === 'yes' ? 'block' : 'none';
+  onFormChange();
+}
+
+/* ─── Live Status & Filename Preview ─── */
+function updateStatus() {
+  const base = buildBaseFilename();
+  document.getElementById('filenamePreview').textContent = `저장 파일명: ${base}.html`;
+
+  const s1Mode = document.querySelector('input[name="s1_mode"]:checked')?.value || 'meridian';
+  const s1Lbl = document.getElementById('st-s1-lbl');
+  const ptEl = document.getElementById('st-points');
+  let s1Count = 0;
+  if (s1Mode === 'general') {
+    s1Count = Array.from(document.querySelectorAll('#conceptTbody tr'))
+      .filter(tr => tr.querySelector('.cp-name').value.trim().length > 0).length;
+    s1Lbl.textContent = '핵심 개념 정리표';
+    ptEl.textContent = `${s1Count}항목`;
+    ptEl.className = 'st-pill ' + (s1Count > 0 ? 'st-ok' : 'st-warn');
+    const cpBadge = document.getElementById('conceptCountBadge');
+    cpBadge.textContent = `${s1Count}항목 작성`;
+    cpBadge.className = 'st-pill ' + (s1Count > 0 ? 'st-ok' : 'st-warn');
+  } else {
+    s1Count = Array.from(document.querySelectorAll('#acupointTbody tr'))
+      .filter(tr => tr.querySelector('.ap-name').value.trim().length > 0).length;
+    s1Lbl.textContent = '정리된 경혈 수';
+    ptEl.textContent = `${s1Count}혈`;
+    ptEl.className = 'st-pill ' + (s1Count > 0 ? 'st-ok' : 'st-warn');
+    const ptBadge = document.getElementById('pointCountBadge');
+    ptBadge.textContent = `${s1Count}혈 작성`;
+    ptBadge.className = 'st-pill ' + (s1Count > 0 ? 'st-ok' : 'st-warn');
+  }
+
+  const stepsFilled = ['f_cb_1','f_cb_2','f_cb_3','f_cb_4','f_cb_5']
+    .filter(id => document.getElementById(id).value.trim().length > 0).length;
+  const stEl = document.getElementById('st-steps');
+  stEl.textContent = `${stepsFilled} / 5`;
+  stEl.className = 'st-pill ' + (stepsFilled === 5 ? 'st-ok' : stepsFilled >= 4 ? 'st-warn' : 'st-no');
+  const stBadge = document.getElementById('stepsCountBadge');
+  stBadge.textContent = `${stepsFilled} / 5 작성`;
+  stBadge.className = 'st-pill ' + (stepsFilled === 5 ? 'st-ok' : 'st-warn');
+
+  const selfOk = document.getElementById('f_self_written').checked;
+  const selfEl = document.getElementById('st-self');
+  selfEl.textContent = selfOk ? '완료' : '미체크';
+  selfEl.className = 'st-pill ' + (selfOk ? 'st-ok' : 'st-no');
+  document.getElementById('selfWrittenWarn').style.display = selfOk ? 'none' : 'block';
+
+  const aiVal = document.querySelector('input[name="ai_used"]:checked')?.value;
+  const aiEl = document.getElementById('st-ai');
+  aiEl.textContent = aiVal === 'no' ? '미사용 선언' : aiVal === 'yes' ? '활용 명세' : '미선택';
+  aiEl.className = 'st-pill ' + (aiVal ? 'st-ok' : 'st-no');
+
+  const chks = document.querySelectorAll('.final-chk:checked').length;
+  const chkEl = document.getElementById('st-chk');
+  chkEl.textContent = `${chks} / 5`;
+  chkEl.className = 'st-pill ' + (chks === 5 ? 'st-ok' : 'st-warn');
+  const chkBadge = document.getElementById('chkBadge');
+  chkBadge.textContent = `${chks} / 5 확인`;
+  chkBadge.className = 'st-pill ' + (chks === 5 ? 'st-ok' : 'st-warn');
+
+  const ready = s1Count > 0 && stepsFilled >= 4 && !!aiVal && chks === 5;
+  const totEl = document.getElementById('st-total');
+  totEl.textContent = ready ? '제출 준비' : '작성중';
+  totEl.className = 'st-pill ' + (ready ? 'st-ok' : 'st-warn');
+}
+
+/* ─── State Collect & Restore ─── */
+function collectState() {
+  return {
+    version: '3.5',
+    savedAt: new Date().toISOString(),
+    meta: {
+      course: document.getElementById('f_course').value,
+      round: document.getElementById('f_round').value,
+      topic: document.getElementById('f_topic').value,
+      sid: document.getElementById('f_sid').value,
+      name: document.getElementById('f_name').value,
+      date: document.getElementById('f_date').value,
+      isFinal: document.getElementById('f_is_final').checked
+    },
+    sec1: {
+      weekPreset: document.getElementById('f_s1_week').value,
+      mode: document.querySelector('input[name="s1_mode"]:checked')?.value || 'meridian',
+      gConcept: document.getElementById('f_s1_g_concept').value,
+      gMech: document.getElementById('f_s1_g_mech').value,
+      concepts: Array.from(document.querySelectorAll('#conceptTbody tr')).map(tr => ({
+        name: tr.querySelector('.cp-name').value,
+        def:  tr.querySelector('.cp-def').value,
+        feat: tr.querySelector('.cp-feat').value,
+        clin: tr.querySelector('.cp-clin').value
+      })),
+      origin: document.getElementById('f_s1_origin').value,
+      patho: document.getElementById('f_s1_patho').value,
+      acupoints: Array.from(document.querySelectorAll('#acupointTbody tr')).map(tr => ({
+        name: tr.querySelector('.ap-name').value,
+        loc:  tr.querySelector('.ap-loc').value,
+        anat: tr.querySelector('.ap-anat').value,
+        safe: tr.querySelector('.ap-safe').value,
+        risk: tr.querySelector('.ap-risk').value,
+        ind:  tr.querySelector('.ap-ind').value
+      })),
+      images: s1Images
+    },
+    sec2: {
+      paperType: document.querySelector('input[name="paper_type"]:checked')?.value || 'empirical',
+      title: document.getElementById('f_paper_title').value,
+      src: document.getElementById('f_paper_src').value,
+      motive: document.getElementById('f_paper_motive').value,
+      bg: document.getElementById('f_paper_bg').value,
+      cb: [1,2,3,4,5].map(i => document.getElementById(`f_cb_${i}`).value),
+      critique: document.getElementById('f_paper_critique').value,
+      images: s2Images
+    },
+    sec3: {
+      selfWritten: document.getElementById('f_self_written').checked,
+      integrate: document.getElementById('f_s3_integrate').value,
+      hypothesis: document.getElementById('f_s3_hypothesis').value,
+      compare: Array.from(document.querySelectorAll('#compareTbody tr')).map(tr => ({
+        key: tr.querySelector('.cmp-key').value,
+        a:   tr.querySelector('.cmp-a').value,
+        b:   tr.querySelector('.cmp-b').value
+      })),
+      question: document.getElementById('f_s3_question').value
+    },
+    sec4: {
+      refs: Array.from(document.querySelectorAll('#refTbody tr')).map(tr => ({
+        type: tr.querySelector('.ref-type').value,
+        text: tr.querySelector('.ref-text').value
+      }))
+    },
+    sec5: {
+      aiUsed: document.querySelector('input[name="ai_used"]:checked')?.value || '',
+      aiRows: Array.from(document.querySelectorAll('#aiTbody tr')).map(tr => ({
+        tool:    tr.querySelector('.ai-tool').value,
+        purpose: tr.querySelector('.ai-purpose').value,
+        prompt:  tr.querySelector('.ai-prompt').value,
+        edit:    tr.querySelector('.ai-edit').value,
+        loc:     tr.querySelector('.ai-loc').value
+      })),
+      peerUsed: document.querySelector('input[name="peer_used"]:checked')?.value || 'no',
+      peerSid: document.getElementById('f_peer_sid').value,
+      peerName: document.getElementById('f_peer_name').value,
+      peerScope: document.getElementById('f_peer_scope').value,
+      ckPlag: document.getElementById('f_ck_plag').value,
+      ckAi: document.getElementById('f_ck_ai').value,
+      ckDate: document.getElementById('f_ck_date').value
+    },
+    sec6: {
+      checks: [1,2,3,4,5].map(i => document.getElementById(`chk_${i}`).checked)
+    }
+  };
+}
+
+function restoreState(st) {
+  if (!st || typeof st !== 'object') return;
+  const m = st.meta || {};
+  document.getElementById('f_course').value = m.course ?? '경혈학';
+  document.getElementById('f_round').value  = m.round ?? '';
+  document.getElementById('f_topic').value  = m.topic ?? '';
+  document.getElementById('f_sid').value    = m.sid ?? '';
+  document.getElementById('f_name').value   = m.name ?? '';
+  document.getElementById('f_date').value   = m.date || localToday();
+  document.getElementById('f_is_final').checked = !!m.isFinal;
+
+  const s1 = st.sec1 || {};
+  document.getElementById('f_s1_week').value = s1.weekPreset || '';
+  const s1Mode = s1.mode || 'meridian';
+  const modeRadio = document.querySelector(`input[name="s1_mode"][value="${s1Mode}"]`);
+  if (modeRadio) modeRadio.checked = true;
+  renderWeekObjectives(s1.weekPreset || '');
+  document.getElementById('f_s1_g_concept').value = s1.gConcept ?? '';
+  document.getElementById('f_s1_g_mech').value    = s1.gMech ?? '';
+  document.getElementById('conceptTbody').innerHTML = '';
+  (s1.concepts && s1.concepts.length ? s1.concepts : [{}]).forEach(r => addConceptRow(r));
+  document.getElementById('f_s1_origin').value = s1.origin ?? '';
+  document.getElementById('f_s1_patho').value  = s1.patho ?? '';
+  document.getElementById('acupointTbody').innerHTML = '';
+  (s1.acupoints && s1.acupoints.length ? s1.acupoints : [{}]).forEach(r => addAcupointRow(r));
+  applyS1ModeUI(s1Mode);
+  s1Images = Array.isArray(s1.images) ? s1.images : [];
+  renderImages('s1');
+
+  const s2 = st.sec2 || {};
+  const ptRadio = document.querySelector(`input[name="paper_type"][value="${s2.paperType || 'empirical'}"]`);
+  if (ptRadio) ptRadio.checked = true;
+  document.getElementById('paperTypeWarn').style.display = s2.paperType === 'non_empirical' ? 'block' : 'none';
+  document.getElementById('f_paper_title').value = s2.title ?? '';
+  document.getElementById('f_paper_src').value = s2.src ?? '';
+  document.getElementById('f_paper_motive').value = s2.motive ?? '';
+  document.getElementById('f_paper_bg').value = s2.bg ?? '';
+  (s2.cb || ['','','','','']).forEach((v, i) => {
+    const el = document.getElementById(`f_cb_${i + 1}`);
+    if (el) el.value = v ?? '';
+  });
+  document.getElementById('f_paper_critique').value = s2.critique ?? '';
+  s2Images = Array.isArray(s2.images) ? s2.images : [];
+  renderImages('s2');
+
+  const s3 = st.sec3 || {};
+  document.getElementById('f_self_written').checked = !!s3.selfWritten;
+  document.getElementById('f_s3_integrate').value = s3.integrate ?? '';
+  document.getElementById('f_s3_hypothesis').value = s3.hypothesis ?? '';
+  document.getElementById('compareTbody').innerHTML = '';
+  (s3.compare || []).forEach(r => addCompareRow(r));
+  document.getElementById('f_s3_question').value = s3.question ?? '';
+
+  const s4 = st.sec4 || {};
+  document.getElementById('refTbody').innerHTML = '';
+  (s4.refs && s4.refs.length ? s4.refs : [{}]).forEach(r => addRefRow(r));
+
+  const s5 = st.sec5 || {};
+  document.querySelectorAll('input[name="ai_used"]').forEach(r => r.checked = (r.value === s5.aiUsed));
+  document.getElementById('aiNoBox').style.display = s5.aiUsed === 'no' ? 'block' : 'none';
+  document.getElementById('aiYesBox').style.display = s5.aiUsed === 'yes' ? 'block' : 'none';
+  document.getElementById('aiTbody').innerHTML = '';
+  (s5.aiRows || []).forEach(r => addAiRow(r));
+
+  const peerRadio = document.querySelector(`input[name="peer_used"][value="${s5.peerUsed || 'no'}"]`);
+  if (peerRadio) peerRadio.checked = true;
+  document.getElementById('peerYesBox').style.display = s5.peerUsed === 'yes' ? 'block' : 'none';
+  document.getElementById('f_peer_sid').value = s5.peerSid ?? '';
+  document.getElementById('f_peer_name').value = s5.peerName ?? '';
+  document.getElementById('f_peer_scope').value = s5.peerScope ?? '';
+  document.getElementById('f_ck_plag').value = s5.ckPlag ?? '';
+  document.getElementById('f_ck_ai').value = s5.ckAi ?? '';
+  document.getElementById('f_ck_date').value = s5.ckDate ?? '';
+
+  const s6 = st.sec6 || {};
+  (s6.checks || []).forEach((v, i) => {
+    const el = document.getElementById(`chk_${i + 1}`);
+    if (el) el.checked = !!v;
+  });
+
+  updateStatus();
+}
+
+/* ─── Autosave (dual layer) ─── */
+function saveToLocal() {
+  const st = collectState();
+  const statusEl = document.getElementById('autosaveStatus');
+  const nowStr = new Date().toTimeString().slice(0, 8);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    statusEl.textContent = `자동저장 완료 (${nowStr})`;
+    statusEl.style.color = 'var(--jade)';
+  } catch {
+    try {
+      const lite = JSON.parse(JSON.stringify(st));
+      lite.sec1.images = []; lite.sec2.images = [];
+      localStorage.setItem(STORAGE_FALLBACK, JSON.stringify(lite));
+      statusEl.textContent = `텍스트 백업됨 (${nowStr}) · HTML 저장 권장`;
+      statusEl.style.color = 'var(--amber)';
+    } catch {
+      statusEl.textContent = '브라우저 저장공간 부족 · HTML 저장 권장';
+      statusEl.style.color = 'var(--danger)';
+    }
+  }
+}
+
+function onFormChange() {
+  isDirty = true;
+  updateStatus();
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(saveToLocal, 1200);
+}
+
+/* ─── Standalone HTML Export (Self-Contained Report + Re-editable JSON) ─── */
+function nl2br(s) {
+  return escHtml(s || '').replace(/\n/g, '<br>');
+}
+
+function exportStandaloneHtml() {
+  const st = collectState();
+  const baseName = buildBaseFilename();
+  const m = st.meta;
+  const roundNorm = normalizeRound(m.round) || m.round || '-';
+  const stateJson = JSON.stringify(st).replace(/<\//g, '<\\/');
+
+  const apRows = (st.sec1.acupoints || []).filter(r => r.name.trim() || r.loc.trim())
+    .map(r => `<tr><td><strong>${escHtml(r.name)}</strong></td><td>${nl2br(r.loc)}</td><td>${nl2br(r.anat)}</td><td>${nl2br(r.safe)}</td><td>${nl2br(r.risk)}</td><td>${nl2br(r.ind)}</td></tr>`).join('')
+    || '<tr><td colspan="6" style="color:#888;text-align:center;">입력된 경혈 항목 없음</td></tr>';
+
+  const cpRows = (st.sec1.concepts || []).filter(r => r.name.trim() || r.def.trim())
+    .map(r => `<tr><td><strong>${escHtml(r.name)}</strong></td><td>${nl2br(r.def)}</td><td>${nl2br(r.feat)}</td><td>${nl2br(r.clin)}</td></tr>`).join('')
+    || '<tr><td colspan="4" style="color:#888;text-align:center;">입력된 개념 항목 없음</td></tr>';
+
+  const wkInfo = SYLLABUS_WEEKS[st.sec1.weekPreset];
+  const sec1BodyHtml = st.sec1.mode === 'general'
+    ? `${wkInfo ? `<div class="box"><strong>${escHtml(wkInfo.title)}</strong></div>` : ''}
+<h3>${escHtml(wkInfo ? wkInfo.g1 : '1.1. 핵심 개념·정의 및 이론의 형성·변천')}</h3>
+<div class="box">${nl2br(st.sec1.gConcept) || '-'}</div>
+<h3>${escHtml(wkInfo ? wkInfo.g2 : '1.2. 체계 분류·해부·병태생리적 특성 및 작용·술기 원리')}</h3>
+<div class="box">${nl2br(st.sec1.gMech) || '-'}</div>
+<h3>${escHtml(wkInfo ? wkInfo.g3 : '1.3. 핵심 개념·분류·특정혈·술기 비교 정리표')}</h3>
+<table>
+  <thead><tr><th>항목 / 분류명</th><th>핵심 개념 · 정의 · 분포</th><th>해부 · 병태생리적 특징 및 작용</th><th>임상 활용 및 의생명과학적 의의</th></tr></thead>
+  <tbody>${cpRows}</tbody>
+</table>`
+    : `${wkInfo ? `<div class="box"><strong>${escHtml(wkInfo.title)}</strong></div>` : ''}
+<h3>1.1. 경맥의 원류, 유주 분포 및 경락체계 구성 개괄</h3>
+<div class="box">${nl2br(st.sec1.origin) || '-'}</div>
+<h3>1.2. 경맥 병후 (시동병과 소생병의 병태생리적 분석)</h3>
+<div class="box">${nl2br(st.sec1.patho) || '-'}</div>
+<h3>1.3. 소속 경혈 및 경외기혈의 국소 해부학·안전자침심도 정리</h3>
+<table>
+  <thead><tr><th>혈위명(코드)</th><th>표준 취혈 위치</th><th>국소 해부학(근육·신경·혈관)</th><th>안전자침심도</th><th>위험심도(위험구조)</th><th>주요 주치 및 특수혈</th></tr></thead>
+  <tbody>${apRows}</tbody>
+</table>`;
+
+  const imgHtml = arr => (arr && arr.length) ? `<div class="imgs">${arr.map(im => `<figure><img src="${im.dataUrl}" alt=""><figcaption>출처: ${escHtml(im.source || '(출처 미기재)')}</figcaption></figure>`).join('')}</div>` : '';
+
+  const cbLabels = ['① 질문 (Question)', '② 조작 (Manipulation)', '③ 측정 (Measurement)', '④ 결과 (Result)', '⑤ 해석 (Interpretation)'];
+  const cbRows = cbLabels.map((lbl, i) => `<tr><th style="width:20%;">${lbl}</th><td>${nl2br(st.sec2.cb[i])}</td></tr>`).join('');
+
+  const cmpRows = (st.sec3.compare || []).filter(r => r.key.trim() || r.a.trim() || r.b.trim())
+    .map(r => `<tr><td><strong>${escHtml(r.key)}</strong></td><td>${nl2br(r.a)}</td><td>${nl2br(r.b)}</td></tr>`).join('');
+
+  const refList = (st.sec4.refs || []).filter(r => r.text.trim())
+    .map((r, i) => `<p>[${i + 1}] <span class="tag">${escHtml(r.type)}</span> ${nl2br(r.text)}</p>`).join('')
+    || '<p style="color:#888;">입력된 참고문헌 없음</p>';
+
+  let aiBlock = '<p style="color:#c0392b;">AI 활용 여부가 선택되지 않았습니다.</p>';
+  if (st.sec5.aiUsed === 'no') {
+    aiBlock = '<div class="box ok"><strong>[AI 활용 현황: 해당 없음(미사용)]</strong><br>본 학습일지 작성 과정에서 일체의 생성형 AI 도구를 활용하지 않았으며, 전 내용을 직접 교재와 원저 논문을 열람하여 작성·편집하였음을 선언합니다.</div>';
+  } else if (st.sec5.aiUsed === 'yes') {
+    const aiTrs = (st.sec5.aiRows || []).map(r => `<tr><td>${escHtml(r.tool)}</td><td>${nl2br(r.purpose)}</td><td>${nl2br(r.prompt)}</td><td>${nl2br(r.edit)}</td><td>${escHtml(r.loc)}</td></tr>`).join('');
+    aiBlock = `<p><strong>생성형 AI 활용 여부:</strong> ☑ 활용함</p><table><thead><tr><th>사용 도구·모델</th><th>활용 목적</th><th>입력 프롬프트</th><th>생성 내용 및 본인 수정 내역</th><th>적용 위치</th></tr></thead><tbody>${aiTrs}</tbody></table>`;
+  }
+
+  const peerBlock = st.sec5.peerUsed === 'yes'
+    ? `<p><strong>타인 학습일지 참고 여부:</strong> ☑ 참고함 (원작성자: ${escHtml(st.sec5.peerSid)} ${escHtml(st.sec5.peerName)} · 범위: ${escHtml(st.sec5.peerScope)})</p>`
+    : `<p><strong>타인 학습일지 참고 여부:</strong> ☑ 참고 안함</p>`;
+
+  const html = `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>${escHtml(baseName)} · 경혈학 학습일지</title>
+<style>
+  body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#192E4A;max-width:900px;margin:28px auto;padding:0 24px 48px;font-size:10.5pt;line-height:1.65;background:#fff;}
+  h1{font-size:16pt;border-bottom:2px solid #1A5F96;padding-bottom:8px;margin-bottom:14px;color:#192E4A;}
+  h2{font-size:12pt;margin:24px 0 10px;padding:6px 10px;background:#EDF3FB;border-left:4px solid #4F46E5;color:#192E4A;}
+  h3{font-size:11pt;margin:14px 0 6px;color:#1A5F96;}
+  table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:9.5pt;}
+  th,td{border:1px solid #C8D8EC;padding:6px 8px;vertical-align:top;text-align:left;}
+  th{background:#F4F8FC;font-weight:700;}
+  .box{border:1px solid #C8D8EC;background:#F4F8FC;padding:10px 12px;border-radius:6px;margin:8px 0;}
+  .box.ok{border-color:#9FD6C5;background:#E1F4EE;}
+  .box.warn{border-color:#F2C97D;background:#FEF5E6;}
+  .tag{display:inline-block;font-size:8.5pt;padding:1px 6px;border-radius:4px;background:#E1EDF8;color:#1A5F96;font-weight:700;margin-right:4px;}
+  .imgs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;}
+  figure{margin:0;max-width:46%;border:1px solid #DDE8F4;padding:6px;border-radius:6px;}
+  figure img{max-width:100%;max-height:65mm;display:block;margin:0 auto;}
+  figcaption{font-size:8.5pt;color:#4A6585;margin-top:4px;text-align:center;}
+  .foot{margin-top:28px;padding-top:10px;border-top:1px solid #C8D8EC;font-size:8.5pt;color:#7B92AE;}
+  @media print{body{margin:0;padding:0;font-size:10pt;}}
+</style>
+</head>
+<body>
+<h1>원광대학교 한의과대학 경혈학 학습일지</h1>
+<table>
+  <tr><th style="width:15%;">교과목명</th><td style="width:35%;">${escHtml(m.course)}</td><th style="width:15%;">차수 / 주제</th><td style="width:35%;">${escHtml(roundNorm)} / ${escHtml(m.topic)}</td></tr>
+  <tr><th>학번</th><td>${escHtml(m.sid)}</td><th>성명</th><td>${escHtml(m.name)}</td></tr>
+  <tr><th>제출일</th><td>${escHtml(m.date)}</td><th>표준 파일명</th><td><code>${escHtml(baseName)}.html</code></td></tr>
+</table>
+
+<h2>1. 수업 내용 요약 (30%)</h2>
+${sec1BodyHtml}
+${imgHtml(st.sec1.images)}
+
+<h2>2. 자가 학습 (탐구 학습, 40%) ― 클로드 베르나르 5단계</h2>
+<h3>2.1. 탐구 동기 및 분석 대상 논문 정보</h3>
+<table>
+  <tr><th style="width:22%;">논문 유형</th><td>${st.sec2.paperType === 'non_empirical' ? '문헌고찰·종설·설문 등 비실증 논문' : '가설연역적 실증 논문 (실험·임상 RCT 등)'}</td></tr>
+  <tr><th>선정 논문 제목</th><td>${escHtml(st.sec2.title)}</td></tr>
+  <tr><th>저자 및 출처 (DOI)</th><td>${escHtml(st.sec2.src)}</td></tr>
+  <tr><th>탐구 동기</th><td>${nl2br(st.sec2.motive)}</td></tr>
+  <tr><th>사전 배경지식</th><td>${nl2br(st.sec2.bg)}</td></tr>
+</table>
+<h3>2.2. 클로드 베르나르 5단계 과학적 방법론 분석표</h3>
+<table><tbody>${cbRows}</tbody></table>
+<h3>2.3. 연구의 한계점·모순 및 불확실성에 대한 비판적 평가</h3>
+<div class="box">${nl2br(st.sec2.critique) || '-'}</div>
+${imgHtml(st.sec2.images)}
+
+<h2>3. 요약 및 토론 (30%) ― 수업–탐구 통합 및 독자적 고찰</h2>
+<div class="box ${st.sec3.selfWritten ? 'ok' : 'warn'}">
+  <strong>[${st.sec3.selfWritten ? '☑' : '☐'}] 본인 직접 작성 확인:</strong> 본 "요약 및 토론" 내용은 생성형 AI를 사용하지 않고, 수업 내용과 자가 탐구를 종합하여 학생 본인이 직접 사유하고 독자적으로 작성하였음을 확인합니다.
+</div>
+<h3>3.1. 수업 내용과 탐구 논문의 유기적 통합 고찰</h3>
+<div class="box">${nl2br(st.sec3.integrate) || '-'}</div>
+<h3>3.2. 학습자 독자 가설 수립 및 비교 분석</h3>
+<div class="box">${nl2br(st.sec3.hypothesis) || '-'}</div>
+${cmpRows ? `<table><thead><tr><th>비교 항목</th><th>관점 A</th><th>관점 B</th></tr></thead><tbody>${cmpRows}</tbody></table>` : ''}
+<h3>3.3. 교수자에게 드리는 학술 질문</h3>
+<div class="box">${nl2br(st.sec3.question) || '-'}</div>
+
+<h2>4. 출처 및 참고문헌 표기</h2>
+${refList}
+
+<h2>5. AI 활용 현황 및 연구윤리 준수 확인</h2>
+${aiBlock}
+${peerBlock}
+${(st.sec5.ckPlag || st.sec5.ckAi || st.sec5.ckDate) ? `<p><strong>CopyKiller 검사 결과:</strong> 표절률 ${escHtml(st.sec5.ckPlag || '-')}% / AI 생성률 ${escHtml(st.sec5.ckAi || '-')}% (검사일: ${escHtml(st.sec5.ckDate || '-')})</p>` : ''}
+
+<div class="foot">원광대학교 한의과대학 경혈학교실 학습일지 v3.5 표준 폼 생성본 · 저장 시각: ${escHtml(st.savedAt)} (이 HTML 파일을 학습일지 작성 폼에서 다시 불러와 수정할 수 있습니다.)</div>
+<script id="kmed-studylog-state" type="application/json">${stateJson}<\/script>
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${baseName}.html`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  isDirty = false;
+  saveToLocal();
+  showToast(`저장 완료: ${baseName}.html`);
+}
+
+/* ─── Load Saved HTML or JSON ─── */
+function handleLoadFile(ev) {
+  const file = ev.target.files?.[0];
+  ev.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const text = e.target.result;
+    let parsed = null;
+    try {
+      if (file.name.toLowerCase().endsWith('.json')) {
+        parsed = JSON.parse(text);
+      } else {
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        const script = doc.getElementById('kmed-studylog-state');
+        if (script) parsed = JSON.parse(script.textContent);
+      }
+    } catch (err) {
+      parsed = null;
+    }
+    if (!parsed || !parsed.meta) {
+      showToast('불러올 수 있는 학습일지 데이터가 없습니다.');
+      return;
+    }
+    restoreState(parsed);
+    saveToLocal();
+    isDirty = false;
+    showToast(`불러오기 완료: ${file.name}`);
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function resetForm() {
+  if (!confirm('작성 중인 모든 내용을 초기화하시겠습니까?\n(초기화 전 HTML 파일로 저장해 두는 것을 권장합니다.)')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(STORAGE_FALLBACK);
+  restoreState({ meta: { course: '경혈학1', date: localToday() }, sec1: { weekPreset: '', mode: 'meridian', concepts: [{}], acupoints: [{}], images: [] }, sec2: { cb: ['','','','',''], images: [] }, sec3: { compare: [] }, sec4: { refs: [{}] }, sec5: { aiRows: [] }, sec6: { checks: [false,false,false,false,false] } });
+  isDirty = false;
+  showToast('폼이 초기화되었습니다.');
+}
+
+/* ─── Scroll Spy & Init ─── */
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('.doc-section');
+window.addEventListener('scroll', () => {
+  let cur = 'sec-meta';
+  sections.forEach(s => { if (s.getBoundingClientRect().top <= 100) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+document.addEventListener('input', e => {
+  if (e.target.closest('main')) onFormChange();
+});
+document.addEventListener('change', e => {
+  if (e.target.closest('main') && e.target.type !== 'file') onFormChange();
+});
+window.addEventListener('beforeunload', e => {
+  if (isDirty) { e.preventDefault(); e.returnValue = ''; }
+});
+
+(function init() {
+  document.getElementById('f_date').value = localToday();
+  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_FALLBACK);
+  if (saved) {
+    try {
+      restoreState(JSON.parse(saved));
+      document.getElementById('autosaveStatus').textContent = '이전 작성본 복원됨';
+      return;
+    } catch {}
+  }
+  addConceptRow();
+  addAcupointRow();
+  addRefRow();
+  applyS1ModeUI('general');
+  updateStatus();
+})();
+</script>
+</body>
+</html>
