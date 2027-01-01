@@ -53,8 +53,17 @@ body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:var(
 .btn-print:hover{background:var(--accent-mid);}
 
 /* ─── Meta grid ─── */
-.meta-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:9px 14px;}
+.meta-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;}
 .mf{display:flex;flex-direction:column;gap:3px;}
+.mf-full{grid-column:1 / -1;}
+.mf-span2{grid-column:span 2;}
+.date-range{display:flex;align-items:center;gap:6px;}
+.date-range .mi{flex:1;min-width:0;}
+.date-sep{color:var(--text-sec);font-weight:700;font-size:12.5px;flex-shrink:0;}
+@media(max-width:640px){
+  .meta-g{grid-template-columns:1fr 1fr;}
+  .mf-span2{grid-column:1 / -1;}
+}
 .ml{font-size:10.5px;color:var(--text-sec);font-weight:500;}
 .mi{background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;padding:5px 9px;font-size:12.5px;color:var(--text-pri);font-family:inherit;width:100%;outline:none;transition:border-color .15s;}
 .mi:focus{border-color:var(--accent-line);}
@@ -64,7 +73,14 @@ textarea.mi{min-height:56px;resize:none;line-height:1.55;overflow:hidden;box-siz
 /* ─── Participants ─── */
 .participants{border:1px solid var(--border);border-radius:5px;overflow:hidden;}
 .participants-head{background:var(--surface-alt);padding:8px 14px;font-size:11px;font-weight:600;color:var(--text-sec);letter-spacing:.5px;border-bottom:1px solid var(--border);}
-.participants-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+.p-row{display:grid;}
+.p-row + .p-row{border-top:1px solid var(--border);}
+.p-row-4{grid-template-columns:repeat(4,1fr);}
+.p-row-2{grid-template-columns:repeat(2,1fr);}
+.p-row-1{grid-template-columns:1fr;}
+@media(max-width:600px){
+  .p-row-4{grid-template-columns:repeat(2,1fr);}
+}
 .participant-cell{padding:7px 12px;border-right:1px solid var(--border-lt);display:flex;flex-direction:column;gap:3px;}
 .participant-cell:last-child{border-right:none;}
 .pc-role{font-size:10px;color:var(--accent);font-weight:600;}
@@ -133,19 +149,23 @@ select.fi{cursor:pointer;}
 /* ─── Warn note ─── */
 .warn-note{background:var(--warn-bg);border:1px solid rgba(184,50,50,.22);border-left:3px solid var(--warn);border-radius:4px;padding:7px 11px;font-size:11.5px;color:var(--warn);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
 
-/* ─── Score table ─── */
-.score-table{border:1.5px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:12px;}
-.st-head{display:grid;grid-template-columns:1fr 80px;background:var(--surface-alt);border-bottom:1.5px solid var(--border);}
-.st-th{padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-sec);letter-spacing:.4px;}
-.st-row{display:grid;grid-template-columns:1fr 80px;border-top:1px solid var(--border-lt);}
-.st-td{padding:7px 12px;font-size:12.5px;}
-.st-score{display:flex;align-items:center;gap:4px;justify-content:center;}
-.score-btn{width:24px;height:24px;border-radius:4px;border:1.5px solid var(--border);background:var(--surface-alt);font-size:11px;font-weight:700;cursor:pointer;transition:all .12s;font-family:inherit;display:flex;align-items:center;justify-content:center;}
+/* ─── Score table (per-practitioner 4-column matrix) ─── */
+.score-table{border:1.5px solid var(--border);border-radius:6px;overflow-x:auto;margin-bottom:12px;}
+.st-head{display:grid;grid-template-columns:minmax(200px,1fr) repeat(4,86px);min-width:560px;background:var(--surface-alt);border-bottom:1.5px solid var(--border);}
+.st-th{padding:8px 10px;font-size:11px;font-weight:600;color:var(--text-sec);letter-spacing:.3px;display:flex;flex-direction:column;justify-content:center;}
+.st-th-prac{text-align:center;border-left:1px solid var(--border-lt);padding:6px 4px;}
+.st-prac-name{font-size:10.5px;font-weight:700;color:var(--accent);margin-top:1px;min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.st-row{display:grid;grid-template-columns:minmax(200px,1fr) repeat(4,86px);min-width:560px;border-top:1px solid var(--border-lt);}
+.st-td{padding:7px 10px;font-size:12px;display:flex;align-items:center;}
+.st-td-score{padding:5px 4px;border-left:1px solid var(--border-lt);display:flex;align-items:center;justify-content:center;}
+.st-score{display:flex;align-items:center;gap:3px;justify-content:center;}
+.score-btn{width:22px;height:22px;border-radius:4px;border:1.5px solid var(--border);background:var(--surface-alt);font-size:11px;font-weight:700;cursor:pointer;transition:all .12s;font-family:inherit;display:flex;align-items:center;justify-content:center;padding:0;}
 .score-btn[data-v="2"]:hover,.score-btn[data-v="2"].active{background:var(--green);border-color:var(--green);color:#fff;}
 .score-btn[data-v="1"]:hover,.score-btn[data-v="1"].active{background:var(--amber);border-color:var(--amber);color:#fff;}
 .score-btn[data-v="0"]:hover,.score-btn[data-v="0"].active{background:var(--warn);border-color:var(--warn);color:#fff;}
-.st-total{background:var(--surface-alt);border-top:1.5px solid var(--border);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;}
-.st-total-val{font-size:15px;font-weight:700;color:var(--accent);}
+.st-total-grid{display:grid;grid-template-columns:minmax(200px,1fr) repeat(4,86px);min-width:560px;background:var(--surface-alt);border-top:1.5px solid var(--border);font-size:12px;font-weight:600;}
+.st-total-lbl{padding:8px 10px;display:flex;align-items:center;}
+.st-total-cell{padding:7px 4px;border-left:1px solid var(--border-lt);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent);}
 
 /* ─── Vital signs ─── */
 .vital-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
@@ -434,27 +454,38 @@ select.fi{cursor:pointer;}
       <div class="journal-sub">탐혈·자침·초음파영상 통합 실습 기록부 (Group Practice Journal)</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">
-      <span class="ver-badge"><strong>v42</strong> · 2027-01-01</span>
-      <span class="ver-badge" style="font-size:9px;padding:3px 9px;">단일 HTML 저장 방식 전환 · 저장 HTML 재불러오기 및 파일 통합 지원</span>
+      <span class="ver-badge"><strong>v43</strong> · 2027-01-01</span>
+      <span class="ver-badge" style="font-size:9px;padding:3px 9px;">실습기간 · 참여자 역할별 줄 구분 · 시술자별 위생/안전 점검</span>
     </div>
   </div>
   <div class="meta-g" style="margin-bottom:14px;">
-    <div class="mf"><span class="ml">실습 날짜 · Date</span><input class="mi" type="date" id="pd"></div>
+    <div class="mf mf-full"><span class="ml">실습 주제 · Topic</span><input class="mi" type="text" id="topic" placeholder="예) 족양명경 취혈 및 자침"></div>
+    <div class="mf mf-span2">
+      <span class="ml">실습 기간 · Practice Period (시작일 ~ 종료일)</span>
+      <div class="date-range">
+        <input class="mi" type="date" id="pd" aria-label="실습 시작일">
+        <span class="date-sep">~</span>
+        <input class="mi" type="date" id="pd-end" data-no-val="1" aria-label="실습 종료일">
+      </div>
+    </div>
     <div class="mf"><span class="ml">분반 · Section</span><select class="mi" id="cls"><option value="">— 선택 —</option><option>01분반</option><option>02분반</option></select></div>
     <div class="mf"><span class="ml">조 · Group</span><select class="mi" id="grp"><option value="">— 선택 —</option><option>1조</option><option>2조</option><option>3조</option><option>4조</option><option>5조</option><option>6조</option><option>7조</option><option>8조</option><option>9조</option><option>10조</option></select></div>
-    <div class="mf"><span class="ml">실습 주제 · Topic</span><input class="mi" type="text" id="topic" placeholder="예) 족양명경 취혈 및 자침"></div>
-    <div class="mf"><span class="ml">지도 교수 · Supervisor</span><input class="mi" type="text" placeholder=""></div>
-    <div class="mf"><span class="ml">작성자 · Author</span><input class="mi" type="text" id="author" data-no-val="1" placeholder="작성자 이름"></div>
+    <div class="mf mf-span2"><span class="ml">지도 교수 · Supervisor</span><input class="mi" type="text" placeholder=""></div>
+    <div class="mf mf-span2"><span class="ml">작성자 · Author</span><input class="mi" type="text" id="author" data-no-val="1" placeholder="작성자 이름"></div>
   </div>
   <div class="participants">
     <div class="participants-head">실습 참여자 명단 · Group Members</div>
-    <div class="participants-body">
-      <div class="participant-cell"><div class="pc-role">시술자 1 (Practitioner)</div><input class="pc-input" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">시술자 2 (Practitioner)</div><input class="pc-input" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">시술자 3 (Practitioner)</div><input class="pc-input" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">시술자 4 (Practitioner)</div><input class="pc-input" type="text" placeholder="이름"></div>
+    <div class="p-row p-row-4">
+      <div class="participant-cell"><div class="pc-role">시술자 1 (Practitioner)</div><input class="pc-input" id="prac-1" data-prac-idx="0" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">시술자 2 (Practitioner)</div><input class="pc-input" id="prac-2" data-prac-idx="1" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">시술자 3 (Practitioner)</div><input class="pc-input" id="prac-3" data-prac-idx="2" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">시술자 4 (Practitioner)</div><input class="pc-input" id="prac-4" data-prac-idx="3" type="text" placeholder="이름"></div>
+    </div>
+    <div class="p-row p-row-2">
       <div class="participant-cell"><div class="pc-role">피시술자 1 (Subject)</div><input class="pc-input" type="text" placeholder="이름"></div>
       <div class="participant-cell"><div class="pc-role">피시술자 2 (Subject)</div><input class="pc-input" type="text" placeholder="이름"></div>
+    </div>
+    <div class="p-row p-row-1">
       <div class="participant-cell"><div class="pc-role">관찰자 (Observer)</div><input class="pc-input" type="text" placeholder="이름"></div>
     </div>
   </div>
@@ -489,44 +520,48 @@ select.fi{cursor:pointer;}
     </div>
   </div>
   <div class="sc-body">
-    <div class="two" style="margin-bottom:14px;">
-      <div class="fr" style="margin-bottom:0;"><label class="fl">관찰자 이름 · Observer Name</label><input class="fi" type="text" placeholder="이름"></div>
-      <div class="fr" style="margin-bottom:0;"><label class="fl">관찰 대상 시술자 · Observed Practitioner</label><input class="fi" type="text" placeholder="시술자 이름(들)"></div>
+    <div style="font-size:11.5px;color:var(--text-sec);margin-bottom:14px;padding:8px 12px;background:var(--surface-alt);border:1px solid var(--border-lt);border-radius:5px;">
+      ※ 관찰자 및 시술자 명단은 표지의 <strong>실습 참여자 명단</strong>과 자동 연동됩니다. 각 시술자 열에 점수를 입력하시오.
     </div>
-    <div class="ssl">위생관리 점검 · Hygiene Check</div>
-    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다</div>
+    <div class="ssl">위생관리 점검 · Hygiene Check (시술자별)</div>
+    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다 (선택된 점수를 다시 클릭하면 해제)</div>
     <div class="score-table" id="hygiene-table">
-      <div class="st-head"><div class="st-th">점검 항목</div><div class="st-th" style="text-align:center;">점수</div></div>
-      <div id="hygiene-rows">
-        <div class="st-row"><div class="st-td">실습 전 손톱이 정리된 상태인가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">실습실에 들어와 세면대에서 손을 씻었는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">침 시술 직전 손을 씻었는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">시술 전 시술부위를 소독하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">시술 후 시술부위를 소독하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">실습 중 베드커버를 사용하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">시술 후 사용한 물품을 적절히 폐기하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
+      <div class="st-head">
+        <div class="st-th">점검 항목</div>
+        <div class="st-th st-th-prac"><span>시술자 1</span><span class="st-prac-name" data-prac-label="0"></span></div>
+        <div class="st-th st-th-prac"><span>시술자 2</span><span class="st-prac-name" data-prac-label="1"></span></div>
+        <div class="st-th st-th-prac"><span>시술자 3</span><span class="st-prac-name" data-prac-label="2"></span></div>
+        <div class="st-th st-th-prac"><span>시술자 4</span><span class="st-prac-name" data-prac-label="3"></span></div>
       </div>
-      <div class="st-total"><span>위생관리 총점 · Total</span><span class="st-total-val" id="hygiene-total">— / 14</span></div>
+      <div id="hygiene-rows"></div>
+      <div class="st-total-grid">
+        <div class="st-total-lbl">위생관리 총점 · Total</div>
+        <div class="st-total-cell" id="hygiene-total-0">— / 14</div>
+        <div class="st-total-cell" id="hygiene-total-1">— / 14</div>
+        <div class="st-total-cell" id="hygiene-total-2">— / 14</div>
+        <div class="st-total-cell" id="hygiene-total-3">— / 14</div>
+      </div>
     </div>
     <div class="fr"><label class="fl">점검 결과 &amp; 보완할 점</label><textarea class="fi" placeholder="위생관리 점검 결과와 개선이 필요한 부분을 기재하시오."></textarea></div>
 
-    <div class="ssl" style="margin-top:20px;">안전관리 점검 · Safety Check</div>
-    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다</div>
+    <div class="ssl" style="margin-top:20px;">안전관리 점검 · Safety Check (시술자별)</div>
+    <div style="font-size:11px;color:var(--text-sec);margin-bottom:8px;">2점: 했다 / 1점: 불완전하게 했다 / 0점: 하지 않았다 (선택된 점수를 다시 클릭하면 해제)</div>
     <div class="score-table" id="safety-table">
-      <div class="st-head"><div class="st-th">점검 항목</div><div class="st-th" style="text-align:center;">점수</div></div>
-      <div id="safety-rows">
-        <div class="st-row"><div class="st-td">시술자는 피시술자에게 실습 내용을 설명하고 동의를 받았는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">피시술자의 생체징후를 확인하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">시술 전 체크리스트를 작성하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">피시술자에게 적절한 취혈자세를 안내하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">탐혈 및 시술 시 시술부위 주변의 해부학적 구조를 고려하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">적절한 자침깊이로 자침하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">시술자는 시술 과정에서 피시술자를 배려하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">출혈 발생 시 지혈과 혈종 예방을 위한 노력을 하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">실습실 대화지침을 준수하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
-        <div class="st-row"><div class="st-td">시술 후 체크리스트를 작성하였는가?</div><div class="st-td"><div class="st-score"><button class="score-btn" data-v="2">2</button><button class="score-btn" data-v="1">1</button><button class="score-btn" data-v="0">0</button></div></div></div>
+      <div class="st-head">
+        <div class="st-th">점검 항목</div>
+        <div class="st-th st-th-prac"><span>시술자 1</span><span class="st-prac-name" data-prac-label="0"></span></div>
+        <div class="st-th st-th-prac"><span>시술자 2</span><span class="st-prac-name" data-prac-label="1"></span></div>
+        <div class="st-th st-th-prac"><span>시술자 3</span><span class="st-prac-name" data-prac-label="2"></span></div>
+        <div class="st-th st-th-prac"><span>시술자 4</span><span class="st-prac-name" data-prac-label="3"></span></div>
       </div>
-      <div class="st-total"><span>안전관리 총점 · Total</span><span class="st-total-val" id="safety-total">— / 20</span></div>
+      <div id="safety-rows"></div>
+      <div class="st-total-grid">
+        <div class="st-total-lbl">안전관리 총점 · Total</div>
+        <div class="st-total-cell" id="safety-total-0">— / 20</div>
+        <div class="st-total-cell" id="safety-total-1">— / 20</div>
+        <div class="st-total-cell" id="safety-total-2">— / 20</div>
+        <div class="st-total-cell" id="safety-total-3">— / 20</div>
+      </div>
     </div>
     <div class="fr"><label class="fl">점검 결과 &amp; 보완할 점</label><textarea class="fi" placeholder="안전관리 점검 결과와 개선이 필요한 부분을 기재하시오."></textarea></div>
   </div>
@@ -1221,30 +1256,92 @@ function toggleGuide() {
   btn.classList.toggle('open', open);
 }
 
-// ══ Score buttons ══
-function setupScoring(tableId, totalId, maxScore) {
+// ══ Score buttons (시술자 1~4별 체크리스트) ══
+const PRAC_COUNT = 4;
+const HYGIENE_ITEMS = [
+  '실습 전 손톱이 정리된 상태인가?',
+  '실습실에 들어와 세면대에서 손을 씻었는가?',
+  '침 시술 직전 손을 씻었는가?',
+  '시술 전 시술부위를 소독하였는가?',
+  '시술 후 시술부위를 소독하였는가?',
+  '실습 중 베드커버를 사용하였는가?',
+  '시술 후 사용한 물품을 적절히 폐기하였는가?',
+];
+const SAFETY_ITEMS = [
+  '시술자는 피시술자에게 실습 내용을 설명하고 동의를 받았는가?',
+  '피시술자의 생체징후를 확인하였는가?',
+  '시술 전 체크리스트를 작성하였는가?',
+  '피시술자에게 적절한 취혈자세를 안내하였는가?',
+  '탐혈 및 시술 시 시술부위 주변의 해부학적 구조를 고려하였는가?',
+  '적절한 자침깊이로 자침하였는가?',
+  '시술자는 시술 과정에서 피시술자를 배려하였는가?',
+  '출혈 발생 시 지혈과 혈종 예방을 위한 노력을 하였는가?',
+  '실습실 대화지침을 준수하였는가?',
+  '시술 후 체크리스트를 작성하였는가?',
+];
+
+function buildScoringRows(containerId, items) {
+  const wrap = document.getElementById(containerId);
+  if (!wrap) return;
+  wrap.innerHTML = items.map((text, itemIdx) => {
+    const cols = Array.from({ length: PRAC_COUNT }, (_, pIdx) =>
+      `<div class="st-td-score"><div class="st-score" data-item="${itemIdx}" data-prac="${pIdx}">` +
+      `<button type="button" class="score-btn" data-v="2">2</button>` +
+      `<button type="button" class="score-btn" data-v="1">1</button>` +
+      `<button type="button" class="score-btn" data-v="0">0</button>` +
+      `</div></div>`
+    ).join('');
+    return `<div class="st-row"><div class="st-td">${text}</div>${cols}</div>`;
+  }).join('');
+}
+
+function setupScoring(tableId, totalPrefix, maxScore) {
   const table = document.getElementById(tableId); if (!table) return;
   table.querySelectorAll('.st-score').forEach(sg => {
     sg.querySelectorAll('.score-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        const wasActive = btn.classList.contains('active');
         sg.querySelectorAll('.score-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        updateTotal(tableId, totalId, maxScore);
+        if (!wasActive) btn.classList.add('active');
+        updateTotal(tableId, totalPrefix, maxScore);
       });
     });
   });
 }
-function updateTotal(tableId, totalId, maxScore) {
-  const table = document.getElementById(tableId);
-  let total = 0, allScored = true;
-  table.querySelectorAll('.st-score').forEach(g => {
-    const a = g.querySelector('.score-btn.active');
-    if (a) total += parseInt(a.dataset.v); else allScored = false;
-  });
-  document.getElementById(totalId).textContent = (allScored ? total : total + '+') + ' / ' + maxScore;
+
+function updateTotal(tableId, totalPrefix, maxScore) {
+  const table = document.getElementById(tableId); if (!table) return;
+  for (let p = 0; p < PRAC_COUNT; p++) {
+    const groups = table.querySelectorAll(`.st-score[data-prac="${p}"]`);
+    let total = 0, scoredCount = 0;
+    groups.forEach(g => {
+      const a = g.querySelector('.score-btn.active');
+      if (a) { total += parseInt(a.dataset.v, 10); scoredCount++; }
+    });
+    const el = document.getElementById(`${totalPrefix}-${p}`);
+    if (!el) continue;
+    if (scoredCount === 0) el.textContent = `— / ${maxScore}`;
+    else el.textContent = (scoredCount === groups.length ? total : total + '+') + ' / ' + maxScore;
+  }
 }
+
+function syncPractitionerLabels() {
+  for (let p = 0; p < PRAC_COUNT; p++) {
+    const inp = document.getElementById(`prac-${p + 1}`);
+    const name = inp ? inp.value.trim() : '';
+    document.querySelectorAll(`.st-prac-name[data-prac-label="${p}"]`).forEach(el => {
+      el.textContent = name;
+    });
+  }
+}
+
+buildScoringRows('hygiene-rows', HYGIENE_ITEMS);
+buildScoringRows('safety-rows', SAFETY_ITEMS);
 setupScoring('hygiene-table', 'hygiene-total', 14);
 setupScoring('safety-table', 'safety-total', 20);
+document.querySelectorAll('[data-prac-idx]').forEach(inp => {
+  inp.addEventListener('input', syncPractitionerLabels);
+});
 
 // ══ Data Save / Load ══
 
@@ -1644,6 +1741,7 @@ function collectState() {
   // _info: 모달 표시용 메타
   state._info = {
     date:    (document.getElementById('pd')     || {}).value || '',
+    dateEnd: (document.getElementById('pd-end') || {}).value || '',
     section: (document.getElementById('cls')    || {}).value || '',
     group:   (document.getElementById('grp')    || {}).value || '',
     topic:   (document.getElementById('topic')  || {}).value || '',
@@ -1662,6 +1760,21 @@ function collectState() {
     name:    (row.querySelector('.rt-name input')    || {}).value || '',
     content: (row.querySelector('.rt-text textarea') || {}).value || '',
   }));
+  // 시술자별 점수 저장 (신규 scoresByPrac + 하위호환 scores)
+  function _collectTableScores(tableId, itemCount) {
+    const table = document.getElementById(tableId);
+    return Array.from({ length: PRAC_COUNT }, (_, p) =>
+      Array.from({ length: itemCount }, (_, i) => {
+        const sg = table && table.querySelector(`.st-score[data-item="${i}"][data-prac="${p}"]`);
+        const a = sg && sg.querySelector('.score-btn.active');
+        return a ? a.dataset.v : null;
+      })
+    );
+  }
+  state.scoresByPrac = {
+    hygiene: _collectTableScores('hygiene-table', HYGIENE_ITEMS.length),
+    safety:  _collectTableScores('safety-table',  SAFETY_ITEMS.length),
+  };
   document.querySelectorAll('.st-score').forEach(sg => {
     const a = sg.querySelector('.score-btn.active');
     state.scores.push(a ? a.dataset.v : null);
@@ -1716,6 +1829,8 @@ function applyState(state) {
   // Restore non-AE inputs (Cover, Checklist, Subjects) from state.vals
   const authorEl = document.getElementById('author');
   if (authorEl) authorEl.value = (state._info && state._info.author) || '';
+  const pdEndEl = document.getElementById('pd-end');
+  if (pdEndEl) pdEndEl.value = (state._info && state._info.dateEnd) || '';
   const aeWrap = document.getElementById('ae-wrap');
   const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
   let nonAeIdx = 0;
@@ -1729,14 +1844,50 @@ function applyState(state) {
     nonAeIdx++;
   }
 
-  // Restore scores
-  const sgs = document.querySelectorAll('.st-score');
-  (state.scores || []).forEach((v, gi) => {
-    if (gi >= sgs.length || v === null) return;
-    sgs[gi].querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
-  });
+  // Restore scores (신규 시술자별 scoresByPrac 우선, 구버전 단일 scores는 시술자 1로 호환 복원)
+  document.querySelectorAll('.score-btn').forEach(btn => btn.classList.remove('active'));
+  if (state.scoresByPrac) {
+    const applyTable = (tableId, matrix) => {
+      const table = document.getElementById(tableId); if (!table || !Array.isArray(matrix)) return;
+      matrix.forEach((pracScores, p) => {
+        if (!Array.isArray(pracScores)) return;
+        pracScores.forEach((v, i) => {
+          if (v === null || v === undefined) return;
+          const sg = table.querySelector(`.st-score[data-item="${i}"][data-prac="${p}"]`);
+          if (sg) sg.querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
+        });
+      });
+    };
+    applyTable('hygiene-table', state.scoresByPrac.hygiene);
+    applyTable('safety-table',  state.scoresByPrac.safety);
+  } else if (Array.isArray(state.scores) && state.scores.length) {
+    const hLen = HYGIENE_ITEMS.length;
+    const sLen = SAFETY_ITEMS.length;
+    if (state.scores.length === hLen + sLen) {
+      // 구버전(단일 시술자): 시술자 1(index 0) 열에 복원
+      const hTable = document.getElementById('hygiene-table');
+      const sTable = document.getElementById('safety-table');
+      for (let i = 0; i < hLen; i++) {
+        const v = state.scores[i];
+        const sg = hTable && hTable.querySelector(`.st-score[data-item="${i}"][data-prac="0"]`);
+        if (sg && v !== null) sg.querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
+      }
+      for (let i = 0; i < sLen; i++) {
+        const v = state.scores[hLen + i];
+        const sg = sTable && sTable.querySelector(`.st-score[data-item="${i}"][data-prac="0"]`);
+        if (sg && v !== null) sg.querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
+      }
+    } else {
+      const sgs = document.querySelectorAll('.st-score');
+      state.scores.forEach((v, gi) => {
+        if (gi >= sgs.length || v === null) return;
+        sgs[gi].querySelectorAll('.score-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === String(v)));
+      });
+    }
+  }
   updateTotal('hygiene-table', 'hygiene-total', 14);
   updateTotal('safety-table', 'safety-total', 20);
+  syncPractitionerLabels();
 
   // Restore non-AE images (OSCE, waffle etc.)
   Object.entries(migratedImgs).forEach(([id, src]) => {
@@ -1819,15 +1970,23 @@ function _getAuthorName() {
   return '';
 }
 
+function _getPeriodPart(compact) {
+  const s = (document.getElementById('pd')     || {}).value || new Date().toISOString().slice(0, 10);
+  const e = (document.getElementById('pd-end') || {}).value || '';
+  const fmt = v => compact ? v.replace(/-/g, '') : v;
+  if (e && e !== s) return `${fmt(s)}~${fmt(e)}`;
+  return fmt(s);
+}
+
 function saveToFile() {
   const state = collectState();
-  const date   = (document.getElementById('pd')    || {}).value || new Date().toISOString().slice(0, 10);
+  const period = _getPeriodPart(false);
   const cls    = (document.getElementById('cls')   || {}).value || '';
   const grp    = (document.getElementById('grp')   || {}).value || '';
   const topic  = (document.getElementById('topic') || {}).value || '';
   const author = _getAuthorName();
-  // 파일명 기본 형식: 실습날짜_분반_조_실습주제_작성자.json (값이 없는 부분은 생략)
-  const parts = [date, cls, grp, topic, author].filter(Boolean);
+  // 파일명 기본 형식: 실습기간_분반_조_실습주제_작성자.json (값이 없는 부분은 생략)
+  const parts = [period, cls, grp, topic, author].filter(Boolean);
   // 파일 시스템에서 사용할 수 없는 문자 제거
   const fname = parts.join('_').replace(/[\\/:*?"<>|]/g, '') + '.json';
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1872,11 +2031,10 @@ function saveToHTML() {
   if (!pw) return;
 
   const state = collectState();
-  const rawDate  = (document.getElementById('pd')    || {}).value || new Date().toISOString().slice(0, 10);
+  const date   = _getPeriodPart(true);
   const rawCls   = (document.getElementById('cls')   || {}).value || '';
   const rawGrp   = (document.getElementById('grp')   || {}).value || '';
   const rawTopic = (document.getElementById('topic') || {}).value || '';
-  const date  = rawDate.replace(/-/g, '');
   const cls   = rawCls.trim();
   const grp   = rawGrp.trim();
   const topic = rawTopic.replace(/[\\/:*?"<>|]/g, '').trim();
@@ -2017,12 +2175,15 @@ function resetForm() {
     if (el.type === 'checkbox' || el.type === 'radio') el.checked = false; else el.value = '';
   });
   document.querySelectorAll('.score-btn').forEach(btn => btn.classList.remove('active'));
-  document.getElementById('hygiene-total').textContent = '— / 14';
-  document.getElementById('safety-total').textContent = '— / 20';
+  updateTotal('hygiene-table', 'hygiene-total', 14);
+  updateTotal('safety-table', 'safety-total', 20);
+  syncPractitionerLabels();
   document.querySelectorAll('img.img-preview, img.osce-preview').forEach(img => { img.src = ''; img.style.display = 'none'; });
   document.querySelectorAll('.img-ph').forEach(ph => ph.classList.remove('has-img'));
   document.querySelectorAll('.img-ph-ico,.img-ph-txt').forEach(el => el.style.display = '');
-  document.getElementById('pd').value = new Date().toISOString().split('T')[0];
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('pd').value = today;
+  document.getElementById('pd-end').value = today;
   addAE(); setStatus('초기화 완료', true);
 }
 
@@ -2334,9 +2495,12 @@ function initAllTaResize() {
 function rtAutoResize(ta) { taAutoResize(ta); }
 
 // ══ Init ══
-document.getElementById('pd').value = new Date().toISOString().split('T')[0];
+const _todayInit = new Date().toISOString().split('T')[0];
+document.getElementById('pd').value = _todayInit;
+document.getElementById('pd-end').value = _todayInit;
 const _restored = checkAutoSave();
 if (!_restored) addAE();
+syncPractitionerLabels();
 _asTimer = setInterval(autoSave, 30000);
 initAllTaResize();
 </script>
