@@ -70,9 +70,19 @@ body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:var(
 .mi::placeholder{color:var(--text-faint);}
 textarea.mi{min-height:56px;resize:none;line-height:1.55;overflow:hidden;box-sizing:border-box;}
 
-/* ─── Participants ─── */
+/* ─── Participants (실습 날짜별 명단) ─── */
 .participants{border:1px solid var(--border);border-radius:5px;overflow:hidden;}
-.participants-head{background:var(--surface-alt);padding:8px 14px;font-size:11px;font-weight:600;color:var(--text-sec);letter-spacing:.5px;border-bottom:1px solid var(--border);}
+.participants-head{background:var(--surface-alt);padding:8px 14px;font-size:11px;font-weight:600;color:var(--text-sec);letter-spacing:.5px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.p-add-btn{background:var(--accent);color:#fff;border:none;border-radius:4px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;}
+.p-add-btn:hover{background:var(--accent-mid);}
+.member-day-card + .member-day-card{border-top:2px solid var(--border);}
+.member-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;background:var(--accent-lt);border-bottom:1px solid var(--border-lt);}
+.member-day-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.member-day-badge{font-size:10.5px;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;border-radius:10px;}
+.member-day-date-wrap{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--text-sec);}
+.member-day-date-wrap .mi{width:142px;padding:3px 7px;font-size:11.5px;background:var(--surface);}
+.member-day-del{background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:2px 8px;font-size:10.5px;cursor:pointer;font-family:inherit;}
+.member-day-del:hover{background:var(--warn);color:#fff;}
 .p-row{display:grid;}
 .p-row + .p-row{border-top:1px solid var(--border);}
 .p-row-4{grid-template-columns:repeat(4,1fr);}
@@ -484,24 +494,11 @@ select.fi{cursor:pointer;}
     <div class="mf mf-span2"><span class="ml">조장 이름 · Group Leader</span><input class="mi" type="text" id="author" data-no-val="1" placeholder="조장 이름"></div>
   </div>
   <div class="participants">
-    <div class="participants-head">실습 참여자 명단 · Group Members</div>
-    <div class="p-row p-row-4">
-      <div class="participant-cell"><div class="pc-role">시술자 1 (Practitioner)</div><input class="pc-input" id="prac-1" data-prac-idx="0" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">시술자 2 (Practitioner)</div><input class="pc-input" id="prac-2" data-prac-idx="1" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">시술자 3 (Practitioner)</div><input class="pc-input" id="prac-3" data-prac-idx="2" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">시술자 4 (Practitioner)</div><input class="pc-input" id="prac-4" data-prac-idx="3" type="text" placeholder="이름"></div>
+    <div class="participants-head">
+      <span>실습 참여자 명단 · Group Members (실습 날짜별)</span>
+      <button type="button" class="p-add-btn" id="btn-add-member-day" onclick="addMemberDay()">＋ 날짜별 명단 추가</button>
     </div>
-    <div class="p-row p-row-4">
-      <div class="participant-cell"><div class="pc-role">피시술자 1 (Subject)</div><input class="pc-input" id="subj-member-1" data-subj-idx="0" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">피시술자 2 (Subject)</div><input class="pc-input" id="subj-member-2" data-subj-idx="1" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">피시술자 3 (Subject)</div><input class="pc-input" id="subj-member-3" data-subj-idx="2" data-no-val="1" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">피시술자 4 (Subject)</div><input class="pc-input" id="subj-member-4" data-subj-idx="3" data-no-val="1" type="text" placeholder="이름"></div>
-    </div>
-    <div class="p-row p-row-3">
-      <div class="participant-cell"><div class="pc-role">관찰자 1 (Observer)</div><input class="pc-input" id="obs-member-1" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">관찰자 2 (Observer)</div><input class="pc-input" id="obs-member-2" data-no-val="1" type="text" placeholder="이름"></div>
-      <div class="participant-cell"><div class="pc-role">관찰자 3 (Observer)</div><input class="pc-input" id="obs-member-3" data-no-val="1" type="text" placeholder="이름"></div>
-    </div>
+    <div id="member-days-wrap"></div>
   </div>
 </div>
 
@@ -827,8 +824,9 @@ function addSubject() {
       <button type="button" class="subj-del-btn" onclick="delSubject(${n},event)" style="background:var(--warn-bg,#fff0f0);border:1px solid var(--warn,#e05);color:var(--warn,#e05);border-radius:4px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:inherit;">삭제</button>
     </div>${subjCardHTML(num)}`;
   wrap.appendChild(div);
-  // 표지 피시술자 명단에 이름이 입력되어 있으면 자동 채움
-  const memberInp = document.getElementById('subj-member-' + num);
+  // 표지 첫 번째 날짜 피시술자 명단에 이름이 입력되어 있으면 자동 채움
+  const firstDay = document.querySelector('#member-days-wrap .member-day-card');
+  const memberInp = firstDay && firstDay.querySelector(`.pc-input[data-role="subj"][data-idx="${num - 1}"]`);
   const nameInp = div.querySelector('.two .fi');
   if (memberInp && memberInp.value.trim() && nameInp && !nameInp.value.trim()) {
     nameInp.value = memberInp.value.trim();
@@ -1377,6 +1375,13 @@ function addObsDay(initData) {
     });
   });
 
+  // Wire date change -> re-sync matching practitioner names
+  const dateInp = card.querySelector('.obs-day-date');
+  if (dateInp) {
+    dateInp.addEventListener('input', syncPractitionerLabels);
+    dateInp.addEventListener('change', syncPractitionerLabels);
+  }
+
   // Wire delete button
   const delBtn = card.querySelector('.obs-day-del');
   if (delBtn) {
@@ -1471,19 +1476,139 @@ function restoreObsDays(state) {
   syncPractitionerLabels();
 }
 
-function syncPractitionerLabels() {
-  for (let p = 0; p < PRAC_COUNT; p++) {
-    const inp = document.getElementById(`prac-${p + 1}`);
-    const name = inp ? inp.value.trim() : '';
-    document.querySelectorAll(`.st-prac-name[data-prac-label="${p}"]`).forEach(el => {
-      el.textContent = name;
-    });
+// ══ 실습 날짜별 참여자 명단 (시술자 1~4 / 피시술자 1~4 / 관찰자 1~3) ══
+function _nextDateFrom(selector) {
+  const pad = n => String(n).padStart(2, '0');
+  const inputs = document.querySelectorAll(selector);
+  if (inputs.length > 0) {
+    const lastVal = (inputs[inputs.length - 1] || {}).value;
+    if (lastVal) {
+      const parts = lastVal.split('-').map(Number);
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        const d = new Date(parts[0], parts[1] - 1, parts[2] + 1);
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+    }
   }
+  const now = new Date();
+  return (document.getElementById('pd') || {}).value || `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
-document.querySelectorAll('[data-prac-idx]').forEach(inp => {
-  inp.addEventListener('input', syncPractitionerLabels);
-});
+function renumberMemberDays() {
+  const cards = document.querySelectorAll('#member-days-wrap .member-day-card');
+  cards.forEach((card, idx) => {
+    const badge = card.querySelector('.member-day-badge');
+    if (badge) badge.textContent = `실습일 ${idx + 1} · Day ${idx + 1}`;
+    const delBtn = card.querySelector('.member-day-del');
+    if (delBtn) delBtn.style.display = cards.length > 1 ? '' : 'none';
+  });
+}
+
+function addMemberDay(initData) {
+  const wrap = document.getElementById('member-days-wrap');
+  if (!wrap) return null;
+  const dateVal = (initData && initData.date !== undefined)
+    ? initData.date
+    : _nextDateFrom('#member-days-wrap .member-day-date');
+
+  const pracs = (initData && Array.isArray(initData.practitioners)) ? initData.practitioners : [];
+  const subjs = (initData && Array.isArray(initData.subjects))      ? initData.subjects      : [];
+  const obss  = (initData && Array.isArray(initData.observers))     ? initData.observers     : [];
+
+  const mkCells = (role, label, count, vals) =>
+    Array.from({ length: count }, (_, i) =>
+      `<div class="participant-cell"><div class="pc-role">${label} ${i + 1}</div>` +
+      `<input class="pc-input" data-role="${role}" data-idx="${i}" data-no-val="1" type="text" placeholder="이름" value="${_escHtml(vals[i] || '')}"></div>`
+    ).join('');
+
+  const card = document.createElement('div');
+  card.className = 'member-day-card';
+  card.innerHTML = `
+    <div class="member-day-head">
+      <div class="member-day-left">
+        <span class="member-day-badge">실습일</span>
+        <label class="member-day-date-wrap">
+          <span>실습 날짜</span>
+          <input type="date" class="mi member-day-date" data-no-val="1" value="${dateVal}">
+        </label>
+      </div>
+      <button type="button" class="member-day-del">삭제</button>
+    </div>
+    <div class="p-row p-row-4">${mkCells('prac', '시술자', 4, pracs)}</div>
+    <div class="p-row p-row-4">${mkCells('subj', '피시술자', 4, subjs)}</div>
+    <div class="p-row p-row-3">${mkCells('obs',  '관찰자', 3, obss)}</div>
+  `;
+
+  card.querySelectorAll('.pc-input[data-role="prac"], .member-day-date').forEach(el => {
+    el.addEventListener('input', syncPractitionerLabels);
+    el.addEventListener('change', syncPractitionerLabels);
+  });
+
+  const delBtn = card.querySelector('.member-day-del');
+  if (delBtn) {
+    delBtn.addEventListener('click', () => {
+      if (document.querySelectorAll('#member-days-wrap .member-day-card').length <= 1) return;
+      card.remove();
+      renumberMemberDays();
+      syncPractitionerLabels();
+    });
+  }
+
+  wrap.appendChild(card);
+  renumberMemberDays();
+  syncPractitionerLabels();
+  return card;
+}
+
+function collectMemberDays() {
+  const cards = Array.from(document.querySelectorAll('#member-days-wrap .member-day-card'));
+  const readRole = (card, role, count) =>
+    Array.from({ length: count }, (_, i) => {
+      const inp = card.querySelector(`.pc-input[data-role="${role}"][data-idx="${i}"]`);
+      return inp ? inp.value : '';
+    });
+  return cards.map(card => ({
+    date:          (card.querySelector('.member-day-date') || {}).value || '',
+    practitioners: readRole(card, 'prac', 4),
+    subjects:      readRole(card, 'subj', 4),
+    observers:     readRole(card, 'obs',  3),
+  }));
+}
+
+function restoreMemberDays(state) {
+  const wrap = document.getElementById('member-days-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  if (Array.isArray(state.memberDays) && state.memberDays.length > 0) {
+    state.memberDays.forEach(d => addMemberDay(d));
+  } else {
+    const info = state._info || {};
+    addMemberDay({
+      date: info.date || (document.getElementById('pd') || {}).value || '',
+      practitioners: ['', '', '', ''],
+      subjects:      ['', '', info.subj3 || '', info.subj4 || ''],
+      observers:     ['', info.obs2 || '', info.obs3 || ''],
+    });
+  }
+  syncPractitionerLabels();
+}
+
+function syncPractitionerLabels() {
+  const memberDays = collectMemberDays();
+  const obsCards = Array.from(document.querySelectorAll('#obs-days-wrap .obs-day-card'));
+  obsCards.forEach((card, idx) => {
+    const obsDate = (card.querySelector('.obs-day-date') || {}).value || '';
+    let matched = obsDate ? memberDays.find(m => m.date === obsDate) : null;
+    if (!matched) matched = memberDays[idx] || memberDays[0];
+    const pracs = matched ? matched.practitioners : [];
+    for (let p = 0; p < PRAC_COUNT; p++) {
+      const name = (pracs[p] || '').trim();
+      card.querySelectorAll(`.st-prac-name[data-prac-label="${p}"]`).forEach(el => {
+        el.textContent = name;
+      });
+    }
+  });
+}
 
 // ══ Data Save / Load ══
 
@@ -1882,17 +2007,14 @@ function collectState() {
   }
   // _info: 모달 표시용 메타
   state._info = {
-    date:    (document.getElementById('pd')            || {}).value || '',
-    dateEnd: (document.getElementById('pd-end')        || {}).value || '',
-    section: (document.getElementById('cls')           || {}).value || '',
-    group:   (document.getElementById('grp')           || {}).value || '',
-    topic:   (document.getElementById('topic')         || {}).value || '',
-    author:  (document.getElementById('author')        || {}).value || '',
-    subj3:   (document.getElementById('subj-member-3') || {}).value || '',
-    subj4:   (document.getElementById('subj-member-4') || {}).value || '',
-    obs2:    (document.getElementById('obs-member-2')  || {}).value || '',
-    obs3:    (document.getElementById('obs-member-3')  || {}).value || '',
+    date:    (document.getElementById('pd')     || {}).value || '',
+    dateEnd: (document.getElementById('pd-end') || {}).value || '',
+    section: (document.getElementById('cls')    || {}).value || '',
+    group:   (document.getElementById('grp')    || {}).value || '',
+    topic:   (document.getElementById('topic')  || {}).value || '',
+    author:  (document.getElementById('author') || {}).value || '',
   };
+  state.memberDays = collectMemberDays();
   // reflectEntries: 섹션4 성찰 데이터 (통합용)
   const reflectRows = document.querySelectorAll('#reflect-main .rt-row');
   state.reflectEntries = Array.from(reflectRows).map(row => ({
@@ -1966,14 +2088,7 @@ function applyState(state) {
   if (authorEl) authorEl.value = (state._info && state._info.author) || '';
   const pdEndEl = document.getElementById('pd-end');
   if (pdEndEl) pdEndEl.value = (state._info && state._info.dateEnd) || '';
-  const subj3El = document.getElementById('subj-member-3');
-  if (subj3El) subj3El.value = (state._info && state._info.subj3) || '';
-  const subj4El = document.getElementById('subj-member-4');
-  if (subj4El) subj4El.value = (state._info && state._info.subj4) || '';
-  const obs2El = document.getElementById('obs-member-2');
-  if (obs2El) obs2El.value = (state._info && state._info.obs2) || '';
-  const obs3El = document.getElementById('obs-member-3');
-  if (obs3El) obs3El.value = (state._info && state._info.obs3) || '';
+  restoreMemberDays(state);
   const aeWrap = document.getElementById('ae-wrap');
   const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
   let nonAeIdx = 0;
@@ -2203,7 +2318,7 @@ function saveToHTML() {
 
   // 3. Expand collapsible cards, remove editor-only buttons, strip inline handlers
   clone.querySelectorAll('.ae-body').forEach(el => { el.style.display = 'block'; });
-  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, #btn-add-subj, #btn-add-obs-day, .subj-del-btn, .obs-day-del, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
+  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, #btn-add-subj, #btn-add-obs-day, #btn-add-member-day, .p-add-btn, .member-day-del, .subj-del-btn, .obs-day-del, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
   clone.querySelectorAll('.score-btn').forEach(btn => btn.setAttribute('disabled', 'disabled'));
   clone.querySelectorAll('[onclick], [onchange], [oninput]').forEach(el => {
     el.removeAttribute('onclick');
@@ -2281,6 +2396,9 @@ function resetForm() {
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('pd').value = today;
   document.getElementById('pd-end').value = today;
+  const memWrap = document.getElementById('member-days-wrap');
+  if (memWrap) memWrap.innerHTML = '';
+  addMemberDay({ date: today });
   const obsWrap = document.getElementById('obs-days-wrap');
   if (obsWrap) obsWrap.innerHTML = '';
   addObsDay({ date: today });
@@ -2601,6 +2719,7 @@ document.getElementById('pd').value = _todayInit;
 document.getElementById('pd-end').value = _todayInit;
 const _restored = checkAutoSave();
 if (!_restored) {
+  addMemberDay({ date: _todayInit });
   addObsDay({ date: _todayInit });
   addAE();
 }
