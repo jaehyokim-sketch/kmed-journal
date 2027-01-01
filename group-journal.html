@@ -444,6 +444,7 @@ select.fi{cursor:pointer;}
     <div class="mf"><span class="ml">조 · Group</span><select class="mi" id="grp"><option value="">— 선택 —</option><option>1조</option><option>2조</option><option>3조</option><option>4조</option><option>5조</option><option>6조</option><option>7조</option><option>8조</option><option>9조</option><option>10조</option></select></div>
     <div class="mf"><span class="ml">실습 주제 · Topic</span><input class="mi" type="text" id="topic" placeholder="예) 족양명경 취혈 및 자침"></div>
     <div class="mf"><span class="ml">지도 교수 · Supervisor</span><input class="mi" type="text" placeholder=""></div>
+    <div class="mf"><span class="ml">작성자 · Author</span><input class="mi" type="text" id="author" data-no-val="1" placeholder="작성자 이름"></div>
   </div>
   <div class="participants">
     <div class="participants-head">실습 참여자 명단 · Group Members</div>
@@ -1623,7 +1624,7 @@ function collectState() {
     state.entries.push({ mer: m ? m.value : '', acu: a ? a.value : '' });
     state.aeEntries.push(collectAECard(card, n));
   });
-  const allEls = Array.from(document.querySelectorAll('input:not([type=file]), textarea, select'));
+  const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
   allEls.forEach(el => {
     if (el.type === 'checkbox' || el.type === 'radio') state.vals.push({ t: 'c', v: el.checked });
     else state.vals.push({ t: 'v', v: el.value });
@@ -1642,10 +1643,11 @@ function collectState() {
   }
   // _info: 모달 표시용 메타
   state._info = {
-    date:    (document.getElementById('pd')    || {}).value || '',
-    section: (document.getElementById('cls')   || {}).value || '',
-    group:   (document.getElementById('grp')   || {}).value || '',
-    topic:   (document.getElementById('topic') || {}).value || '',
+    date:    (document.getElementById('pd')     || {}).value || '',
+    section: (document.getElementById('cls')    || {}).value || '',
+    group:   (document.getElementById('grp')    || {}).value || '',
+    topic:   (document.getElementById('topic')  || {}).value || '',
+    author:  (document.getElementById('author') || {}).value || '',
   };
   // reflectEntries: 섹션4 성찰 데이터 (통합용)
   const reflectRows = document.querySelectorAll('#reflect-main .rt-row');
@@ -1712,8 +1714,10 @@ function applyState(state) {
   }
 
   // Restore non-AE inputs (Cover, Checklist, Subjects) from state.vals
+  const authorEl = document.getElementById('author');
+  if (authorEl) authorEl.value = (state._info && state._info.author) || '';
   const aeWrap = document.getElementById('ae-wrap');
-  const allEls = Array.from(document.querySelectorAll('input:not([type=file]), textarea, select'));
+  const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
   let nonAeIdx = 0;
   for (const el of allEls) {
     if (aeWrap.contains(el)) break; // stop at #ae-wrap boundary
@@ -1801,18 +1805,29 @@ function applyState(state) {
   setStatus('✓ 불러오기 완료', true);
 }
 
+function _getAuthorName() {
+  const direct = ((document.getElementById('author') || {}).value || '').trim();
+  if (direct) return direct;
+  const fallbackSelectors = ['#reflect-main .rt-name input', '.participants .pc-input'];
+  for (const sel of fallbackSelectors) {
+    const inputs = document.querySelectorAll(sel);
+    for (const inp of inputs) {
+      const v = (inp.value || '').trim();
+      if (v) return v;
+    }
+  }
+  return '';
+}
+
 function saveToFile() {
   const state = collectState();
-  const date  = (document.getElementById('pd')    || {}).value || new Date().toISOString().slice(0, 10);
-  const cls   = (document.getElementById('cls')   || {}).value || '';
-  const grp   = (document.getElementById('grp')   || {}).value || '';
-  const topic = (document.getElementById('topic') || {}).value || '';
-  // 저장 시간: HH-MM-SS
-  const now = new Date();
-  const hms = [now.getHours(), now.getMinutes(), now.getSeconds()]
-    .map(n => String(n).padStart(2, '0')).join('-');
-  // 파일명: 날짜_분반_조_실습주제_저장시간.json (값이 없는 부분은 생략)
-  const parts = [date, cls, grp, topic, hms].filter(Boolean);
+  const date   = (document.getElementById('pd')    || {}).value || new Date().toISOString().slice(0, 10);
+  const cls    = (document.getElementById('cls')   || {}).value || '';
+  const grp    = (document.getElementById('grp')   || {}).value || '';
+  const topic  = (document.getElementById('topic') || {}).value || '';
+  const author = _getAuthorName();
+  // 파일명 기본 형식: 실습날짜_분반_조_실습주제_작성자.json (값이 없는 부분은 생략)
+  const parts = [date, cls, grp, topic, author].filter(Boolean);
   // 파일 시스템에서 사용할 수 없는 문자 제거
   const fname = parts.join('_').replace(/[\\/:*?"<>|]/g, '') + '.json';
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
