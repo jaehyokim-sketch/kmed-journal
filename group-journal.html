@@ -301,11 +301,15 @@ select.fi{cursor:pointer;}
 
 /* ─── Reflection table ─── */
 .reflect-table{border:1.5px solid var(--border);border-radius:6px;overflow:hidden;}
-.rt-head{display:grid;grid-template-columns:120px 1fr;background:var(--surface-alt);border-bottom:1.5px solid var(--border);}
+.rt-head{display:grid;grid-template-columns:168px 1fr;background:var(--surface-alt);border-bottom:1.5px solid var(--border);}
 .rt-th{padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-sec);border-right:1px solid var(--border);}
 .rt-th:last-child{border-right:none;}
-.rt-row{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--border-lt);}
-.rt-name{padding:10px 12px;font-size:12px;font-weight:600;color:var(--text-pri);border-right:1px solid var(--border-lt);display:flex;flex-direction:column;gap:5px;justify-content:center;}
+.rt-row{display:grid;grid-template-columns:168px 1fr;border-top:1px solid var(--border-lt);}
+.rt-name{padding:10px 10px;font-size:12px;font-weight:600;color:var(--text-pri);border-right:1px solid var(--border-lt);display:flex;flex-direction:column;gap:5px;justify-content:flex-start;}
+.rt-date{background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-size:11px;font-family:inherit;color:var(--text-pri);outline:none;width:100%;}
+.rt-date:focus{border-color:var(--accent-line);}
+.rt-del{align-self:flex-start;background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:2px 7px;font-size:10.5px;cursor:pointer;font-family:inherit;margin-top:2px;}
+.rt-del:hover{background:var(--warn);color:#fff;}
 .rt-name input{background:transparent;border:none;border-bottom:1.5px solid var(--border);outline:none;font-size:12.5px;font-family:inherit;color:var(--text-pri);width:100%;}
 .rt-name input:focus{border-color:var(--accent-line);}
 .rt-role{background:transparent;border:1px solid var(--border);border-radius:4px;outline:none;font-size:11px;font-family:inherit;color:var(--text-sec);padding:2px 5px;width:100%;cursor:pointer;}
@@ -624,26 +628,12 @@ select.fi{cursor:pointer;}
     </div>
   </div>
   <div class="sc-body">
-    <div style="font-size:11.5px;color:var(--text-sec);margin-bottom:12px;padding:9px 12px;background:var(--surface-alt);border:1px solid var(--border-lt);border-radius:5px;">자신의 학습을 돌이켜보고 객관적으로 평가하시오. ① 오늘 나의 학습태도 ② 개선해야 할 점</div>
+    <div style="font-size:11.5px;color:var(--text-sec);margin-bottom:12px;padding:9px 12px;background:var(--surface-alt);border:1px solid var(--border-lt);border-radius:5px;">실습 날짜·역할·이름별로 자신의 학습을 돌이켜보고 객관적으로 평가하시오. ① 오늘 나의 학습태도 ② 개선해야 할 점</div>
     <div class="reflect-table" id="reflect-main">
-      <div class="rt-head"><div class="rt-th">역할 · 이름</div><div class="rt-th">성찰 내용 · Reflection</div></div>
-      <div class="rt-row"><div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div></div>
-      <div class="rt-row" style="border-top:1px solid var(--border-lt);"><div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div></div>
-      <div class="rt-row" style="border-top:1px solid var(--border-lt);"><div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div></div>
-      <div class="rt-row" style="border-top:1px solid var(--border-lt);"><div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div></div>
-      <div class="rt-row" style="border-top:1px solid var(--border-lt);"><div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div></div>
-      <div class="rt-row" style="border-top:1px solid var(--border-lt);"><div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div></div>
+      <div class="rt-head"><div class="rt-th">실습 날짜 · 역할 · 이름</div><div class="rt-th">성찰 내용 · Reflection</div></div>
+      <div id="reflect-rows"></div>
     </div>
-
-    <!-- 피시술자 수행 관찰 피드백 -->
-    <div style="margin-top:16px;">
-      <div style="font-size:13px;font-weight:700;color:var(--text-pri);margin-bottom:6px;">시술자별 수행 관찰 및 피드백 <span style="font-size:11.5px;font-weight:500;color:var(--text-sec);">(피시술자 작성)</span></div>
-      <div class="reflect-table" id="reflect-sf">
-        <div class="rt-head"><div class="rt-th">피시술자 이름</div><div class="rt-th">관찰 내용 및 피드백 · Practitioner Feedback</div></div>
-        <div class="rt-row"><div class="rt-name"><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="각 시술자의 수행 태도, 의사소통, 술기 능숙도 등에 대한 관찰 내용과 피드백을 기재하시오."></textarea></div></div>
-        <div class="rt-row" style="border-top:1px solid var(--border-lt);"><div class="rt-name"><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="각 시술자의 수행 태도, 의사소통, 술기 능숙도 등에 대한 관찰 내용과 피드백을 기재하시오."></textarea></div></div>
-      </div>
-    </div>
+    <button type="button" class="btn-add-acu" id="btn-add-reflect" onclick="addReflectRow()" style="margin-top:12px;">＋ 성찰 기록 추가 (실습날짜 / 역할 / 이름)</button>
   </div>
 </div>
 
@@ -1223,6 +1213,98 @@ function wafflePrev(input) {
     box.querySelectorAll('.waffle-ico,.waffle-txt').forEach(el => el.style.display = 'none');
   };
   reader.readAsDataURL(file);
+}
+
+// ══ Section 4: 학습에 대한 성찰 (실습날짜 / 역할 / 이름별 동적 행) ══
+function _updateReflectDelButtons() {
+  const rows = document.querySelectorAll('#reflect-rows .rt-row');
+  rows.forEach(r => {
+    const btn = r.querySelector('.rt-del');
+    if (btn) btn.style.display = rows.length > 1 ? '' : 'none';
+  });
+}
+
+function addReflectRow(initData) {
+  const wrap = document.getElementById('reflect-rows');
+  if (!wrap) return null;
+  const existing = wrap.querySelectorAll('.rt-row');
+  const lastDate = existing.length > 0 ? ((existing[existing.length - 1].querySelector('.rt-date') || {}).value || '') : '';
+  const defaultDate = lastDate || (document.getElementById('pd') || {}).value || new Date().toISOString().slice(0, 10);
+  const dateVal = (initData && initData.date !== undefined) ? initData.date : defaultDate;
+  const roleVal = (initData && initData.role) || '';
+  const nameVal = (initData && initData.name) || '';
+  const contVal = (initData && initData.content) || '';
+
+  const row = document.createElement('div');
+  row.className = 'rt-row';
+  row.innerHTML = `
+    <div class="rt-name">
+      <input type="date" class="rt-date" data-no-val="1" aria-label="실습 날짜" value="${dateVal}">
+      <select class="rt-role" data-no-val="1" aria-label="역할">
+        <option value="">역할 선택</option>
+        <option value="시술자"${roleVal === '시술자' ? ' selected' : ''}>시술자</option>
+        <option value="피시술자"${roleVal === '피시술자' ? ' selected' : ''}>피시술자</option>
+        <option value="관찰자"${roleVal === '관찰자' ? ' selected' : ''}>관찰자</option>
+      </select>
+      <input type="text" class="rt-person" data-no-val="1" placeholder="이름" value="${_escHtml(nameVal)}">
+      <button type="button" class="rt-del">삭제</button>
+    </div>
+    <div class="rt-text">
+      <textarea data-no-val="1" placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea>
+    </div>
+  `;
+  const ta = row.querySelector('textarea');
+  if (ta) {
+    ta.value = contVal;
+    if (typeof bindTaResize === 'function') bindTaResize(ta);
+  }
+  const delBtn = row.querySelector('.rt-del');
+  if (delBtn) {
+    delBtn.addEventListener('click', () => {
+      if (document.querySelectorAll('#reflect-rows .rt-row').length <= 1) return;
+      row.remove();
+      _updateReflectDelButtons();
+    });
+  }
+  wrap.appendChild(row);
+  _updateReflectDelButtons();
+  return row;
+}
+
+function collectReflectRows() {
+  return Array.from(document.querySelectorAll('#reflect-rows .rt-row')).map(row => ({
+    date:    (row.querySelector('.rt-date')       || {}).value || '',
+    role:    (row.querySelector('.rt-role')       || {}).value || '',
+    name:    (row.querySelector('.rt-person')     || {}).value || '',
+    content: (row.querySelector('.rt-text textarea') || {}).value || '',
+  }));
+}
+
+function restoreReflectRows(state) {
+  const wrap = document.getElementById('reflect-rows');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  const list = [];
+  if (Array.isArray(state.reflectEntries)) {
+    state.reflectEntries.forEach(e => {
+      if ((e.date || '').trim() || (e.role || '').trim() || (e.name || '').trim() || (e.content || '').trim()) {
+        list.push(e);
+      }
+    });
+  }
+  // 구버전 피시술자 피드백(subjectFeedbackEntries)이 있으면 피시술자 성찰로 보존
+  if (Array.isArray(state.subjectFeedbackEntries)) {
+    state.subjectFeedbackEntries.forEach(e => {
+      if ((e.name || '').trim() || (e.content || '').trim()) {
+        list.push({ date: (state._info && state._info.date) || '', role: '피시술자', name: e.name || '', content: e.content || '' });
+      }
+    });
+  }
+  if (list.length === 0) {
+    addReflectRow({ date: (state._info && state._info.date) || (document.getElementById('pd') || {}).value || '' });
+  } else {
+    list.forEach(e => addReflectRow(e));
+  }
 }
 
 // ══ Guide toggle ══
@@ -2082,19 +2164,9 @@ function collectState() {
     author:     (document.getElementById('author')     || {}).value || '',
   };
   state.memberDays = collectMemberDays();
-  // reflectEntries: 섹션4 성찰 데이터 (통합용)
-  const reflectRows = document.querySelectorAll('#reflect-main .rt-row');
-  state.reflectEntries = Array.from(reflectRows).map(row => ({
-    role:    (row.querySelector('.rt-name .rt-role') || {}).value || '',
-    name:    (row.querySelector('.rt-name input')    || {}).value || '',
-    content: (row.querySelector('.rt-text textarea') || {}).value || '',
-  }));
-  // subjectFeedbackEntries: 시술자별 수행 관찰 및 피드백 (피시술자 작성)
-  const sfRows = document.querySelectorAll('#reflect-sf .rt-row');
-  state.subjectFeedbackEntries = Array.from(sfRows).map(row => ({
-    name:    (row.querySelector('.rt-name input')    || {}).value || '',
-    content: (row.querySelector('.rt-text textarea') || {}).value || '',
-  }));
+  // reflectEntries: 섹션4 성찰 데이터 (실습날짜/역할/이름/내용)
+  state.reflectEntries = collectReflectRows();
+  state.subjectFeedbackEntries = [];
   // 실습 날짜별 시술자별 점검 기록 저장 (obsDays + 하위호환 scoresByPrac)
   state.obsDays = collectObsDays();
   if (state.obsDays.length > 0) {
@@ -2191,52 +2263,7 @@ function applyState(state) {
   });
 
   // Restore Section 4 reflections (reflectEntries)
-  if (state.reflectEntries && state.reflectEntries.length > 0) {
-    const reflTable = document.getElementById('reflect-main');
-    let rows = reflTable.querySelectorAll('.rt-row');
-    while (rows.length < state.reflectEntries.length) {
-      const newRow = document.createElement('div');
-      newRow.className = 'rt-row';
-      newRow.style.borderTop = '1px solid var(--border-lt)';
-      newRow.innerHTML = '<div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div>';
-      reflTable.appendChild(newRow);
-      const newTa = newRow.querySelector('textarea');
-      if (newTa) bindTaResize(newTa);
-      rows = reflTable.querySelectorAll('.rt-row');
-    }
-    state.reflectEntries.forEach((e, i) => {
-      if (i >= rows.length) return;
-      const roleEl    = rows[i].querySelector('.rt-name .rt-role');
-      const nameEl    = rows[i].querySelector('.rt-name input');
-      const contentEl = rows[i].querySelector('.rt-text textarea');
-      if (roleEl)    roleEl.value    = e.role    || '';
-      if (nameEl)    nameEl.value    = e.name    || '';
-      if (contentEl) contentEl.value = e.content || '';
-    });
-  }
-
-  // Restore Section 4b feedback (subjectFeedbackEntries)
-  if (state.subjectFeedbackEntries && state.subjectFeedbackEntries.length > 0) {
-    const sfTable = document.getElementById('reflect-sf');
-    let sfRows = sfTable.querySelectorAll('.rt-row');
-    while (sfRows.length < state.subjectFeedbackEntries.length) {
-      const newRow = document.createElement('div');
-      newRow.className = 'rt-row';
-      newRow.style.borderTop = '1px solid var(--border-lt)';
-      newRow.innerHTML = '<div class="rt-name"><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="각 시술자의 수행 태도, 의사소통, 술기 능숙도 등에 대한 관찰 내용과 피드백을 기재하시오."></textarea></div>';
-      sfTable.appendChild(newRow);
-      const newTa = newRow.querySelector('textarea');
-      if (newTa) bindTaResize(newTa);
-      sfRows = sfTable.querySelectorAll('.rt-row');
-    }
-    state.subjectFeedbackEntries.forEach((e, i) => {
-      if (i >= sfRows.length) return;
-      const nameEl    = sfRows[i].querySelector('.rt-name input');
-      const contentEl = sfRows[i].querySelector('.rt-text textarea');
-      if (nameEl)    nameEl.value    = e.name    || '';
-      if (contentEl) contentEl.value = e.content || '';
-    });
-  }
+  restoreReflectRows(state);
 
   // Auto-resize all textareas
   initAllTaResize();
@@ -2247,7 +2274,7 @@ function applyState(state) {
 function _getAuthorName() {
   const direct = ((document.getElementById('author') || {}).value || '').trim();
   if (direct) return direct;
-  const fallbackSelectors = ['#reflect-main .rt-name input', '.participants .pc-input'];
+  const fallbackSelectors = ['#reflect-rows .rt-person', '.participants .pc-input'];
   for (const sel of fallbackSelectors) {
     const inputs = document.querySelectorAll(sel);
     for (const inp of inputs) {
@@ -2390,7 +2417,7 @@ function saveToHTML() {
 
   // 3. Expand collapsible cards, remove editor-only buttons, strip inline handlers
   clone.querySelectorAll('.ae-body').forEach(el => { el.style.display = 'block'; });
-  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, #btn-add-subj, #btn-add-obs-day, #btn-add-member-day, .p-add-btn, .member-day-del, .subj-del-btn, .obs-day-del, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
+  clone.querySelectorAll('.ae-del, .btn-add-acu, #btn-add, #btn-add-subj, #btn-add-obs-day, #btn-add-member-day, #btn-add-reflect, .p-add-btn, .member-day-del, .subj-del-btn, .obs-day-del, .rt-del, .btn-print, .us-add-btn, .img-del-btn, .us-slot-del').forEach(el => el.remove());
   clone.querySelectorAll('.score-btn').forEach(btn => btn.setAttribute('disabled', 'disabled'));
   clone.querySelectorAll('[onclick], [onchange], [oninput]').forEach(el => {
     el.removeAttribute('onclick');
@@ -2474,6 +2501,9 @@ function resetForm() {
   const obsWrap = document.getElementById('obs-days-wrap');
   if (obsWrap) obsWrap.innerHTML = '';
   addObsDay({ date: today });
+  const refWrap = document.getElementById('reflect-rows');
+  if (refWrap) refWrap.innerHTML = '';
+  addReflectRow({ date: today });
   syncPractitionerLabels();
   addAE(); setStatus('초기화 완료', true);
 }
@@ -2677,84 +2707,23 @@ function executeMerge() {
     if (ph) ph.querySelectorAll('.img-ph-ico,.img-ph-txt,.osce-ico,.osce-txt,.waffle-ico,.waffle-txt').forEach(el => el.style.display = 'none');
   });
 
-  // ── STEP 3: 성찰 통합 — reflectEntries 사용, 중복 제거 ──
+  // ── STEP 3: 성찰 통합 — reflectEntries 사용 (실습날짜/역할/이름/내용 중복 제거) ──
   const seen = new Set();
   const allReflect = [];
   for (const f of filesToMerge) {
     for (const e of (f.state.reflectEntries || [])) {
       if (!(e.name || '').trim() && !(e.content || '').trim()) continue;
-      const dedupeKey = ((e.role || '').trim()) + '\x00' + ((e.name || '').trim()) + '\x00' + ((e.content || '').trim());
+      const dedupeKey = ((e.date || '').trim()) + '\x00' + ((e.role || '').trim()) + '\x00' + ((e.name || '').trim()) + '\x00' + ((e.content || '').trim());
       if (!seen.has(dedupeKey)) { seen.add(dedupeKey); allReflect.push(e); }
     }
-  }
-  const reflTable = document.getElementById('reflect-main');
-  let reflRows = reflTable.querySelectorAll('.rt-row');
-  while (reflRows.length < allReflect.length) {
-    const row = document.createElement('div');
-    row.className = 'rt-row';
-    row.style.borderTop = '1px solid var(--border-lt)';
-    row.innerHTML = '<div class="rt-name"><select class="rt-role"><option value="">역할 선택</option><option value="시술자">시술자</option><option value="관찰자">관찰자</option><option value="피시술자">피시술자</option></select><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="오늘 나의 학습 태도, 개선할 점 등을 기술하시오."></textarea></div>';
-    reflTable.appendChild(row);
-    const newTa = row.querySelector('textarea');
-    if (newTa) bindTaResize(newTa);
-    reflRows = reflTable.querySelectorAll('.rt-row');
-  }
-  allReflect.forEach((e, i) => {
-    if (i >= reflRows.length) return;
-    const roleEl = reflRows[i].querySelector('.rt-name .rt-role');
-    const nm     = reflRows[i].querySelector('.rt-name input');
-    const ct     = reflRows[i].querySelector('.rt-text textarea');
-    if (roleEl) roleEl.value = e.role    || '';
-    if (nm)     nm.value     = e.name    || '';
-    if (ct)     ct.value     = e.content || '';
-  });
-  // Clear any remaining rows beyond allReflect if base had empty rows
-  for (let i = allReflect.length; i < reflRows.length; i++) {
-    const roleEl = reflRows[i].querySelector('.rt-name .rt-role');
-    const nm     = reflRows[i].querySelector('.rt-name input');
-    const ct     = reflRows[i].querySelector('.rt-text textarea');
-    if (roleEl) roleEl.value = '';
-    if (nm)     nm.value     = '';
-    if (ct)     ct.value     = '';
-  }
-
-  // ── STEP 4: 피시술자 수행 관찰 피드백 통합 ──
-  const seenSF = new Set();
-  const allSF  = [];
-  for (const f of filesToMerge) {
     for (const e of (f.state.subjectFeedbackEntries || [])) {
       if (!(e.name || '').trim() && !(e.content || '').trim()) continue;
-      const sfKey = ((e.name || '').trim()) + '\x00' + ((e.content || '').trim());
-      if (!seenSF.has(sfKey)) { seenSF.add(sfKey); allSF.push(e); }
+      const item = { date: (f.state._info && f.state._info.date) || '', role: '피시술자', name: e.name || '', content: e.content || '' };
+      const dedupeKey = item.date + '\x00' + item.role + '\x00' + item.name.trim() + '\x00' + item.content.trim();
+      if (!seen.has(dedupeKey)) { seen.add(dedupeKey); allReflect.push(item); }
     }
   }
-  if (allSF.length > 0) {
-    const sfTable = document.getElementById('reflect-sf');
-    let sfRows = sfTable.querySelectorAll('.rt-row');
-    while (sfRows.length < allSF.length) {
-      const row = document.createElement('div');
-      row.className = 'rt-row';
-      row.style.borderTop = '1px solid var(--border-lt)';
-      row.innerHTML = '<div class="rt-name"><input type="text" placeholder="이름"></div><div class="rt-text"><textarea placeholder="각 시술자의 수행 태도, 의사소통, 술기 능숙도 등에 대한 관찰 내용과 피드백을 기재하시오."></textarea></div>';
-      sfTable.appendChild(row);
-      const newTa = row.querySelector('textarea');
-      if (newTa) bindTaResize(newTa);
-      sfRows = sfTable.querySelectorAll('.rt-row');
-    }
-    allSF.forEach((e, i) => {
-      if (i >= sfRows.length) return;
-      const nm = sfRows[i].querySelector('.rt-name input');
-      const ct = sfRows[i].querySelector('.rt-text textarea');
-      if (nm) nm.value = e.name    || '';
-      if (ct) ct.value = e.content || '';
-    });
-    for (let i = allSF.length; i < sfRows.length; i++) {
-      const nm = sfRows[i].querySelector('.rt-name input');
-      const ct = sfRows[i].querySelector('.rt-text textarea');
-      if (nm) nm.value = '';
-      if (ct) ct.value = '';
-    }
-  }
+  restoreReflectRows({ reflectEntries: allReflect });
 
   // 통합 후 전체 textarea 높이 재계산
   initAllTaResize();
@@ -2793,6 +2762,7 @@ const _restored = checkAutoSave();
 if (!_restored) {
   addMemberDay({ date: _todayInit });
   addObsDay({ date: _todayInit });
+  addReflectRow({ date: _todayInit });
   addAE();
 }
 syncPractitionerLabels();
