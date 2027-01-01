@@ -76,10 +76,12 @@ textarea.mi{min-height:56px;resize:none;line-height:1.55;overflow:hidden;box-siz
 .p-row{display:grid;}
 .p-row + .p-row{border-top:1px solid var(--border);}
 .p-row-4{grid-template-columns:repeat(4,1fr);}
+.p-row-3{grid-template-columns:repeat(3,1fr);}
 .p-row-2{grid-template-columns:repeat(2,1fr);}
 .p-row-1{grid-template-columns:1fr;}
 @media(max-width:600px){
   .p-row-4{grid-template-columns:repeat(2,1fr);}
+  .p-row-3{grid-template-columns:1fr;}
 }
 .participant-cell{padding:7px 12px;border-right:1px solid var(--border-lt);display:flex;flex-direction:column;gap:3px;}
 .participant-cell:last-child{border-right:none;}
@@ -495,8 +497,10 @@ select.fi{cursor:pointer;}
       <div class="participant-cell"><div class="pc-role">피시술자 3 (Subject)</div><input class="pc-input" id="subj-member-3" data-subj-idx="2" data-no-val="1" type="text" placeholder="이름"></div>
       <div class="participant-cell"><div class="pc-role">피시술자 4 (Subject)</div><input class="pc-input" id="subj-member-4" data-subj-idx="3" data-no-val="1" type="text" placeholder="이름"></div>
     </div>
-    <div class="p-row p-row-1">
-      <div class="participant-cell"><div class="pc-role">관찰자 (Observer)</div><input class="pc-input" type="text" placeholder="이름"></div>
+    <div class="p-row p-row-3">
+      <div class="participant-cell"><div class="pc-role">관찰자 1 (Observer)</div><input class="pc-input" id="obs-member-1" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">관찰자 2 (Observer)</div><input class="pc-input" id="obs-member-2" data-no-val="1" type="text" placeholder="이름"></div>
+      <div class="participant-cell"><div class="pc-role">관찰자 3 (Observer)</div><input class="pc-input" id="obs-member-3" data-no-val="1" type="text" placeholder="이름"></div>
     </div>
   </div>
 </div>
@@ -1886,6 +1890,8 @@ function collectState() {
     author:  (document.getElementById('author')        || {}).value || '',
     subj3:   (document.getElementById('subj-member-3') || {}).value || '',
     subj4:   (document.getElementById('subj-member-4') || {}).value || '',
+    obs2:    (document.getElementById('obs-member-2')  || {}).value || '',
+    obs3:    (document.getElementById('obs-member-3')  || {}).value || '',
   };
   // reflectEntries: 섹션4 성찰 데이터 (통합용)
   const reflectRows = document.querySelectorAll('#reflect-main .rt-row');
@@ -1964,6 +1970,10 @@ function applyState(state) {
   if (subj3El) subj3El.value = (state._info && state._info.subj3) || '';
   const subj4El = document.getElementById('subj-member-4');
   if (subj4El) subj4El.value = (state._info && state._info.subj4) || '';
+  const obs2El = document.getElementById('obs-member-2');
+  if (obs2El) obs2El.value = (state._info && state._info.obs2) || '';
+  const obs3El = document.getElementById('obs-member-3');
+  if (obs3El) obs3El.value = (state._info && state._info.obs3) || '';
   const aeWrap = document.getElementById('ae-wrap');
   const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
   let nonAeIdx = 0;
