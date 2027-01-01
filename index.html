@@ -122,7 +122,7 @@ body {
 .tool-cards { display:flex;flex-direction:column;gap:16px; }
 .tool-card {
   background:var(--surface);border:1.5px solid var(--border);border-radius:10px;
-  overflow:hidden;display:grid;grid-template-columns:auto 1fr;
+  overflow:hidden;display:grid;grid-template-columns:auto 1fr;scroll-margin-top:24px;
 }
 .tool-card-accent { width:5px; }
 .tool-card-accent.blue  { background:var(--blue); }
@@ -243,6 +243,8 @@ body {
   .tool-card-accent { width:100%;height:4px; }
 }
 </style>
+</head>
+<body>
 
 <!-- ─── SIDEBAR ─── -->
 <nav class="sidebar" aria-label="목차">
@@ -369,13 +371,14 @@ body {
               </a>
             </div>
           </div>
-          <p class="tool-card-desc">표준 파일명·제출 규격, 4대 핵심 섹션 구성, 클로드 베르나르 5단계 탐구학습, 4대 표준 참고문헌 양식, AI 활용 윤리 및 투명성 선언, 5단계 Gate 평가 기준(D1~D8 · R1~R6 · 상한선)과 제출 전 자가점검 체크리스트를 안내합니다.</p>
+          <p class="tool-card-desc">표준 파일명·제출 규격, 4대 핵심 섹션 구성, 클로드 베르나르 5단계 탐구학습, 4대 표준 참고문헌 양식, AI 활용 윤리·절차 및 투명성 선언, 5단계 Gate 평가 기준(D1~D8 · R1~R6 · 4대 상한선)과 14항목 최종 자가점검 체크리스트를 9개 섹션으로 간결하게 정리한 v3.5 정본 안내서입니다.</p>
           <div class="chip-row">
+            <div class="chip"><span class="chip-dot indigo"></span>v3.5 · 9개 핵심 섹션</div>
             <div class="chip"><span class="chip-dot indigo"></span>표준 파일명·제출 규격</div>
-            <div class="chip"><span class="chip-dot indigo"></span>4대 핵심 섹션</div>
             <div class="chip"><span class="chip-dot indigo"></span>클로드 베르나르 5단계</div>
             <div class="chip"><span class="chip-dot indigo"></span>AI 연구윤리·투명성 선언</div>
             <div class="chip"><span class="chip-dot indigo"></span>5단계 Gate 평가 기준</div>
+            <div class="chip"><span class="chip-dot indigo"></span>14항목 자가점검</div>
           </div>
         </div>
       </div>
@@ -388,7 +391,7 @@ body {
             <div class="tool-card-title-group">
               <div class="tool-tag blue">학습일지 · 경혈학1 (총론 1~8차 · 각론 9~12차)</div>
               <div class="tool-card-name">경혈학1 학습일지 작성 폼</div>
-              <div class="tool-card-en">Acupoint Science 1 Study Log Form · General Theory &amp; Hand Meridians</div>
+              <div class="tool-card-en">Acupoint Science 1 Study Log Form · General Theory (1–8) &amp; Hand Meridians (9–12)</div>
             </div>
             <div class="tool-card-links">
               <a class="link-btn primary" href="study-log-form-1.html" target="_blank">
@@ -397,12 +400,13 @@ body {
               </a>
             </div>
           </div>
-          <p class="tool-card-desc">경혈학1 12개 차수별 학습주제(총론 1~8차: 경락 정의·기능·경기론·경락계통·수혈론·특정혈·역사 / 각론 9~12차: 수태음폐경·수소음심경·수궐음심포경·수양명대장경·수태양소장경과 경외기혈)를 선택해 작성하는 HTML 폼입니다. 모든 서술항에 이미지 첨부 및 이어지는 단락 자동 생성, 단일 HTML 저장·재불러오기를 지원합니다.</p>
+          <p class="tool-card-desc">경혈학1 12개 차수별 학습주제(총론 1~8차: 경락 정의·기능·경기론·경락계통 Part 1·2·수혈론·특정혈·경락과 수혈의 역사 및 침구도구 변천 / 각론 9~12차: 수태음폐경·수소음심경·수궐음심포경·수양명대장경·수태양소장경과 경외기혈)에 맞춰 작성하는 HTML 폼입니다. 총론은 1.1·1.2 서술 중심, 각론은 소속 경혈·경외기혈 표로 자동 전환되며, 모든 서술항에서 이미지 첨부 시 이어지는 새 단락이 자동 생성됩니다.</p>
           <div class="chip-row">
             <div class="chip"><span class="chip-dot blue"></span>총론 1~8차 · 각론 9~12차 프리셋</div>
-            <div class="chip"><span class="chip-dot blue"></span>서술항별 이미지 + 새 단락 생성</div>
+            <div class="chip"><span class="chip-dot blue"></span>전 서술항 이미지 + 새 단락 생성</div>
+            <div class="chip"><span class="chip-dot blue"></span>클로드 베르나르 5단계 · AI 선언</div>
             <div class="chip"><span class="chip-dot blue"></span>표준 파일명 자동 생성</div>
-            <div class="chip"><span class="chip-dot blue"></span>단일 HTML 저장/불러오기</div>
+            <div class="chip"><span class="chip-dot blue"></span>단일 HTML 저장/불러오기 · 자동저장</div>
           </div>
         </div>
       </div>
@@ -415,7 +419,7 @@ body {
             <div class="tool-card-title-group">
               <div class="tool-tag jade">학습일지 · 경혈학2 (1차 자침 개괄 · 2~10차 경맥 및 경외기혈)</div>
               <div class="tool-card-name">경혈학2 학습일지 작성 폼</div>
-              <div class="tool-card-en">Acupoint Science 2 Study Log Form · Needling Overview &amp; 9 Meridians</div>
+              <div class="tool-card-en">Acupoint Science 2 Study Log Form · Needling Overview (1) &amp; 9 Meridians (2–10)</div>
             </div>
             <div class="tool-card-links">
               <a class="link-btn jade-btn" href="study-log-form.html" target="_blank">
@@ -424,16 +428,21 @@ body {
               </a>
             </div>
           </div>
-          <p class="tool-card-desc">경혈학2 10개 차수별 학습주제(1차 자침의 개괄, 2~10차 수소양삼초경·임맥·족양명위경·족태음비경·독맥·족태양방광경·족소음신경·족소양담경·족궐음간경과 경외기혈)에 맞춰 작성하는 HTML 폼입니다. 경혈·경외기혈 국소해부 및 안전자침심도 표, 서술항별 이미지+새 단락 생성, 단일 HTML 저장·재불러오기를 지원합니다.</p>
+          <p class="tool-card-desc">경혈학2 10개 차수별 학습주제(1차 자침의 개괄, 2~10차 수소양삼초경·임맥·족양명위경·족태음비경·독맥·족태양방광경·족소음신경·족소양담경·족궐음간경과 경외기혈)에 맞춰 작성하는 HTML 폼입니다. 1차는 자침 준비·절차와 자침법 서술 중심, 2~10차는 소속 경혈·경외기혈 국소해부 및 안전자침심도 표로 자동 전환되며, 모든 서술항에서 이미지 첨부 시 이어지는 새 단락이 자동 생성됩니다.</p>
           <div class="chip-row">
             <div class="chip"><span class="chip-dot jade"></span>1차 자침 개괄 · 2~10차 9개 경맥</div>
             <div class="chip"><span class="chip-dot jade"></span>소속 경혈·경외기혈 안전심도 표</div>
-            <div class="chip"><span class="chip-dot jade"></span>서술항별 이미지 + 새 단락 생성</div>
-            <div class="chip"><span class="chip-dot jade"></span>단일 HTML 저장/불러오기</div>
+            <div class="chip"><span class="chip-dot jade"></span>전 서술항 이미지 + 새 단락 생성</div>
+            <div class="chip"><span class="chip-dot jade"></span>클로드 베르나르 5단계 · AI 선언</div>
+            <div class="chip"><span class="chip-dot jade"></span>단일 HTML 저장/불러오기 · 자동저장</div>
           </div>
         </div>
       </div>
 
+    </div>
+
+    <div class="info-note" style="margin-top:20px;">
+      <strong>학습일지 작성 순서:</strong> ① <strong>작성가이드(v3.5)</strong>에서 평가 관문·AI 윤리 규정 확인 → ② 교과목에 맞는 <strong>경혈학1 / 경혈학2 학습일지</strong>에서 차수 선택 후 4대 섹션(수업 요약·5단계 탐구·요약 및 토론·출처 및 AI 선언) 작성 → ③ 표준 파일명(<code>[차수]_[이름]_[학번]_[주제].html</code>)으로 <strong>단일 HTML 파일 저장 제출</strong> (저장본 재불러오기 수정 가능)
     </div>
   </section>
 
@@ -560,14 +569,14 @@ body {
 
     <div class="file-tree">
       <span class="dir">kmed-journal/</span><br>
-      ├── <span style="color:var(--blue);font-weight:600;">index.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 교육과정 포털 대문 (현재 파일)</span><br>
-      ├── <span class="celadon">curriculum.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 경혈학교육과정 소개</span><br>
-      ├── <span class="indigo">study-log.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 작성가이드 (v3.5)</span><br>
-      ├── <span style="color:var(--blue);">study-log-form-1.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 경혈학1 학습일지 작성 폼</span><br>
-      ├── <span class="jade">study-log-form.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 경혈학2 학습일지 작성 폼</span><br>
-      ├── <span class="jade">checklist.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 피험자 동의서 및 사전-사후 체크리스트</span><br>
-      ├── <span style="color:var(--blue);">group-journal.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 경혈학실습 &amp; 임상술기실습 일지</span><br>
-      └── <span class="amber">vitalsign_CNT.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 생체징후 측정 &amp; 위생관리(CNT) 실습일지</span>
+      ├── <span style="color:var(--blue);font-weight:600;">index.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 교육과정 포털 대문 (현재 파일)</span><br>
+      ├── <span class="celadon">curriculum.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 경혈학교육과정 소개</span><br>
+      ├── <span class="indigo">study-log.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 작성가이드 (v3.5)</span><br>
+      ├── <span style="color:var(--blue);">study-log-form-1.html</span> &nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 경혈학1 학습일지 (1~12차)</span><br>
+      ├── <span class="jade">study-log-form.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 학습일지 관리 · 경혈학2 학습일지 (1~10차)</span><br>
+      ├── <span class="jade">checklist.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 피험자 동의서 및 사전-사후 체크리스트</span><br>
+      ├── <span style="color:var(--blue);">group-journal.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 경혈학실습 &amp; 임상술기실습 일지</span><br>
+      └── <span class="amber">vitalsign_CNT.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← 실습도구 · 생체징후 측정 &amp; 위생관리(CNT) 실습일지</span>
     </div>
 
     <div class="fn-table-wrap">
@@ -602,9 +611,9 @@ body {
           <tr><td>소속</td><td>원광대학교 한의과대학 경혈학교실 · 침구의학교실</td></tr>
           <tr><td>문의</td><td><a href="mailto:medicdog@wku.ac.kr" style="color:var(--blue);">medicdog@wku.ac.kr</a></td></tr>
           <tr><td>기술 스택</td><td>단일 HTML 파일 · Vanilla JS · CSS · Google Fonts (외부 PDF CDN 의존성 전면 제거, 오프라인 안정 동작)</td></tr>
-          <tr><td>최근 업데이트</td><td>2027-01-01 — PDF 저장 제거 → 단일 HTML 저장 전환, 이미지 자동 압축·이중 자동저장·이탈 방지·다중 JSON/HTML 무손실 통합 적용</td></tr>
+          <tr><td>최근 업데이트</td><td>2027-01-01 — 교육과정 포털 3대 메뉴 개편(경혈학교육과정 소개 · 학습일지 관리 · 실습도구), 학습일지 v3.5 가이드 및 경혈학1(12차)·경혈학2(10차) HTML 작성 폼 구축, 전 도구 PDF 저장 제거 → 단일 HTML 저장·재불러오기 및 서술항별 이미지+새 단락 생성·이중 자동저장·다중 파일 통합 적용</td></tr>
           <tr><td>브라우저 호환</td><td>Chrome, Edge, Safari, Firefox 최신 버전</td></tr>
-          <tr><td>저장소</td><td>원광대학교 한의과대학 학술지 아카이브</td></tr>
+          <tr><td>저장소</td><td>GitHub 공개 배포: <code>jaehyokim-sketch/kmed-journal</code> · 학습일지 정본 관리: <code>jaehyokim-sketch/study-log-eval</code></td></tr>
           <tr><td>GitHub Pages</td><td><a href="https://jaehyokim-sketch.github.io/kmed-journal/" target="_blank" style="color:var(--blue);">jaehyokim-sketch.github.io/kmed-journal</a></td></tr>
         </tbody>
       </table>
@@ -614,17 +623,18 @@ body {
 </main>
 
 <script>
-// Active nav highlight
+// Active nav highlight (sections + submenu cards)
 const navLinks = document.querySelectorAll('.nav-link');
-const sections = document.querySelectorAll('.doc-section, .page-header');
+const targets = document.querySelectorAll('.doc-section, .tool-card[id], .page-header');
 function updateNav() {
-  let current = '';
-  sections.forEach(sec => {
-    if (sec.getBoundingClientRect().top <= 70) current = sec.id;
+  let current = 'curriculum-sec';
+  targets.forEach(el => {
+    if (el.getBoundingClientRect().top <= 110) current = el.id;
   });
-  const map = { 'top': '#curriculum-sec', 'curriculum-sec': '#curriculum-sec', 'studylog-sec': '#studylog-sec', 'studylog-guide': '#studylog-guide', 'studylog-1': '#studylog-1', 'studylog-2': '#studylog-2', 'practice-sec': '#practice-sec', 'checklist': '#checklist', 'journal': '#journal', 'vitalsign': '#vitalsign', 'structure': '#structure', 'dev': '#dev' };
+  const map = { 'top': '#curriculum-sec', 'curriculum': '#curriculum-sec' };
+  const activeHref = map[current] || ('#' + current);
   navLinks.forEach(link => {
-    link.classList.toggle('active', link.getAttribute('href') === (map[current] || '#' + current));
+    link.classList.toggle('active', link.getAttribute('href') === activeHref);
   });
 }
 window.addEventListener('scroll', updateNav, { passive: true });
