@@ -551,27 +551,62 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
           <tr>
             <td class="step-label">① 질문<br><small>(Question)</small></td>
             <td class="step-guide">연구자가 무엇을 궁금해했는가? 임상적·학술적 미해결 질문과 검증 가능한 가설을 어떻게 구체화했는가?</td>
-            <td><textarea id="f_cb_1" placeholder="연구 질문 및 가설을 구체적으로 서술하십시오."></textarea></td>
+            <td>
+              <textarea id="f_cb_1" placeholder="연구 질문 및 가설을 구체적으로 서술하십시오."></textarea>
+              <div class="no-print" style="display:flex;justify-content:flex-end;margin-top:5px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cb1ImgInput').click()">🖼️ 이미지 추가</button>
+                <input type="file" id="cb1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'cb1')">
+              </div>
+              <div class="img-grid" id="cb1ImgGrid"></div>
+            </td>
           </tr>
           <tr>
             <td class="step-label">② 조작<br><small>(Manipulation)</small></td>
             <td class="step-guide">가설 검증을 위해 어떤 변수를 조작했는가? (실험군/대조군, 수기·전침·Sham 조건, 자극 강도·빈도)</td>
-            <td><textarea id="f_cb_2" placeholder="독립 변인, 군 배정, 처치 및 대조군(Sham 등) 조건을 기술하십시오."></textarea></td>
+            <td>
+              <textarea id="f_cb_2" placeholder="독립 변인, 군 배정, 처치 및 대조군(Sham 등) 조건을 기술하십시오."></textarea>
+              <div class="no-print" style="display:flex;justify-content:flex-end;margin-top:5px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cb2ImgInput').click()">🖼️ 이미지 추가</button>
+                <input type="file" id="cb2ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'cb2')">
+              </div>
+              <div class="img-grid" id="cb2ImgGrid"></div>
+            </td>
           </tr>
           <tr>
             <td class="step-label">③ 측정<br><small>(Measurement)</small></td>
             <td class="step-guide">조작의 결과를 무엇으로 어떻게 측정했는가? (종속 변인, 정량 생체지표, 장비, 평가 척도, 통계법)</td>
-            <td><textarea id="f_cb_3" placeholder="평가지표(EGG, fMRI, 사이토카인, 임상 척도 등)와 측정 방법을 기술하십시오."></textarea></td>
+            <td>
+              <textarea id="f_cb_3" placeholder="평가지표(EGG, fMRI, 사이토카인, 임상 척도 등)와 측정 방법을 기술하십시오."></textarea>
+              <div class="no-print" style="display:flex;justify-content:flex-end;margin-top:5px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cb3ImgInput').click()">🖼️ 이미지 추가</button>
+                <input type="file" id="cb3ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'cb3')">
+              </div>
+              <div class="img-grid" id="cb3ImgGrid"></div>
+            </td>
           </tr>
           <tr>
             <td class="step-label">④ 결과<br><small>(Result)</small></td>
             <td class="step-guide">측정된 데이터가 무엇을 보여주는가? (통계적 유의성 p값, 정량 수치, 대조군 대비 변화폭)</td>
-            <td><textarea id="f_cb_4" placeholder="핵심 정량 결과와 통계적 유의성(p-value 등)을 정리하십시오."></textarea></td>
+            <td>
+              <textarea id="f_cb_4" placeholder="핵심 정량 결과와 통계적 유의성(p-value 등)을 정리하십시오."></textarea>
+              <div class="no-print" style="display:flex;justify-content:flex-end;margin-top:5px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cb4ImgInput').click()">🖼️ 이미지 추가</button>
+                <input type="file" id="cb4ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'cb4')">
+              </div>
+              <div class="img-grid" id="cb4ImgGrid"></div>
+            </td>
           </tr>
           <tr>
             <td class="step-label">⑤ 해석<br><small>(Interpretation)</small></td>
             <td class="step-guide">결과가 최초 질문에 대해 어떤 의미를 갖는가? (신경해부생리학적 기전, 임상적 시사점)</td>
-            <td><textarea id="f_cb_5" placeholder="생체 기전 해석과 임상적 의의를 서술하십시오."></textarea></td>
+            <td>
+              <textarea id="f_cb_5" placeholder="생체 기전 해석과 임상적 의의를 서술하십시오."></textarea>
+              <div class="no-print" style="display:flex;justify-content:flex-end;margin-top:5px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cb5ImgInput').click()">🖼️ 이미지 추가</button>
+                <input type="file" id="cb5ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 'cb5')">
+              </div>
+              <div class="img-grid" id="cb5ImgGrid"></div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -581,13 +616,6 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
     <div class="field">
       <textarea id="f_paper_critique" class="tall" placeholder="예: 1) 생리지표와 임상효과의 괴리, 2) 복합 배혈로 인한 교란 변수, 3) 샴침(대조군) 맹검 및 위약 한계 등 논문 설계의 약점과 후속 연구 과제를 비판적으로 평가하십시오."></textarea>
     </div>
-
-    <h3 class="sub-h3">
-      2.4. 논문 도표·이미지 첨부 <small style="font-weight:400;color:var(--text-fnt);">(선택 · 1/4페이지 이내 · 하단 출처 필수)</small>
-      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s2ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
-      <input type="file" id="s2ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's2')">
-    </h3>
-    <div class="img-grid" id="s2ImgGrid"></div>
   </section>
 
   <!-- 03. 요약 및 토론 -->
@@ -766,7 +794,7 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
 <script>
 const STORAGE_KEY = 'kmed_studylog1_v1';
 const STORAGE_FALLBACK = 'kmed_studylog1_v1_textonly';
-const imgStore = { s1g1: [], s1g2: [], s1m1: [], s1m2: [], s2: [] };
+const imgStore = { s1g1: [], s1g2: [], s1m1: [], s1m2: [], cb1: [], cb2: [], cb3: [], cb4: [], cb5: [] };
 let isDirty = false;
 let autosaveTimer = null;
 
@@ -1320,8 +1348,8 @@ function collectState() {
       motive: document.getElementById('f_paper_motive').value,
       bg: document.getElementById('f_paper_bg').value,
       cb: [1,2,3,4,5].map(i => document.getElementById(`f_cb_${i}`).value),
-      critique: document.getElementById('f_paper_critique').value,
-      images: imgStore.s2
+      cbImages: [1,2,3,4,5].map(i => imgStore[`cb${i}`]),
+      critique: document.getElementById('f_paper_critique').value
     },
     sec3: {
       selfWritten: document.getElementById('f_self_written').checked,
@@ -1406,9 +1434,11 @@ function restoreState(st) {
     const el = document.getElementById(`f_cb_${i + 1}`);
     if (el) el.value = v ?? '';
   });
+  [1,2,3,4,5].forEach(i => {
+    imgStore[`cb${i}`] = Array.isArray(s2.cbImages && s2.cbImages[i - 1]) ? s2.cbImages[i - 1] : [];
+    renderImages(`cb${i}`);
+  });
   document.getElementById('f_paper_critique').value = s2.critique ?? '';
-  imgStore.s2 = Array.isArray(s2.images) ? s2.images : [];
-  renderImages('s2');
 
   const s3 = st.sec3 || {};
   document.getElementById('f_self_written').checked = !!s3.selfWritten;
@@ -1460,7 +1490,7 @@ function saveToLocal() {
   } catch {
     try {
       const lite = JSON.parse(JSON.stringify(st));
-      lite.sec1.gImages1 = []; lite.sec1.gImages2 = []; lite.sec1.mImages1 = []; lite.sec1.mImages2 = []; lite.sec2.images = [];
+      lite.sec1.gImages1 = []; lite.sec1.gImages2 = []; lite.sec1.mImages1 = []; lite.sec1.mImages2 = []; lite.sec2.cbImages = [[],[],[],[],[]];
       localStorage.setItem(STORAGE_FALLBACK, JSON.stringify(lite));
       statusEl.textContent = `텍스트 백업됨 (${nowStr}) · HTML 저장 권장`;
       statusEl.style.color = 'var(--amber)';
@@ -1519,7 +1549,7 @@ ${imgHtml(st.sec1.mImages2)}
 </table>`;
 
   const cbLabels = ['① 질문 (Question)', '② 조작 (Manipulation)', '③ 측정 (Measurement)', '④ 결과 (Result)', '⑤ 해석 (Interpretation)'];
-  const cbRows = cbLabels.map((lbl, i) => `<tr><th style="width:20%;">${lbl}</th><td>${nl2br(st.sec2.cb[i])}</td></tr>`).join('');
+  const cbRows = cbLabels.map((lbl, i) => `<tr><th style="width:20%;">${lbl}</th><td>${nl2br(st.sec2.cb[i])}${imgHtml((st.sec2.cbImages || [])[i])}</td></tr>`).join('');
 
   const cmpRows = (st.sec3.compare || []).filter(r => r.key.trim() || r.a.trim() || r.b.trim())
     .map(r => `<tr><td><strong>${escHtml(r.key)}</strong></td><td>${nl2br(r.a)}</td><td>${nl2br(r.b)}</td></tr>`).join('');
@@ -1591,7 +1621,6 @@ ${sec1BodyHtml}
 <table><tbody>${cbRows}</tbody></table>
 <h3>2.3. 연구의 한계점·모순 및 불확실성에 대한 비판적 평가</h3>
 <div class="box">${nl2br(st.sec2.critique) || '-'}</div>
-${imgHtml(st.sec2.images)}
 
 <h2>3. 요약 및 토론 (30%) ― 수업–탐구 통합 및 독자적 고찰</h2>
 <div class="box ${st.sec3.selfWritten ? 'ok' : 'warn'}">
