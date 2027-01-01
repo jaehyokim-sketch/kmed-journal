@@ -387,14 +387,24 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
       온라인 동영상 강의 및 실습 내용을 단순 복사·발췌하지 않고 <strong>자신의 언어로 재구성</strong>합니다. 특히 <strong>1.3 소속 경혈 정리</strong>는 「경혈학 상용경혈 필수·우선순위 표기본」 기준 <strong>80% 이상(우수) / 90% 이상(매우 우수)</strong> 포함을 목표로 빠짐없이 정리하십시오.
     </div>
 
-    <h3 class="sub-h3">1.1. 경맥의 원류 및 유주 특성 개괄</h3>
+    <h3 class="sub-h3">
+      1.1. 경맥의 원류 및 유주 특성 개괄
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1_1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="s1_1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1_1')">
+    </h3>
     <div class="field">
       <textarea id="f_s1_origin" class="tall" placeholder="예: 마왕퇴의서(『족비십일맥구경』, 『음양십일맥구경』)의 고대 유주 경로와 『영추·경맥』 십이경맥 순환 체계의 차이점, 인체 전면부와 장부(위-비) 간 상관성 유주 분지를 자신의 언어로 서술하십시오."></textarea>
+      <div class="img-grid" id="s1_1ImgGrid"></div>
     </div>
 
-    <h3 class="sub-h3">1.2. 경맥 병후 (시동병과 소생병의 병태생리적 분석)</h3>
+    <h3 class="sub-h3">
+      1.2. 경맥 병후 (시동병과 소생병의 병태생리적 분석)
+      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1_2ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+      <input type="file" id="s1_2ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1_2')">
+    </h3>
     <div class="field">
       <textarea id="f_s1_patho" class="tall" placeholder="예: 시동병과 소생병의 특징을 단순 나열하지 않고, 해당 경맥의 유주·장부 연관성과 현대 신경생리학(예: 장-뇌 축, 자율신경 반사 등) 관점을 연결하여 분석하십시오."></textarea>
+      <div class="img-grid" id="s1_2ImgGrid"></div>
     </div>
 
     <h3 class="sub-h3">
@@ -418,13 +428,6 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
         <tbody id="acupointTbody"></tbody>
       </table>
     </div>
-
-    <h3 class="sub-h3">
-      1.4. 수업 관련 참고 이미지 첨부 <small style="font-weight:400;color:var(--text-fnt);">(선택 · 1/4페이지 이내 · 하단 출처 필수)</small>
-      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
-      <input type="file" id="s1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1')">
-    </h3>
-    <div class="img-grid" id="s1ImgGrid"></div>
   </section>
 
   <!-- 02. 자가 학습 (탐구 학습) -->
@@ -703,8 +706,7 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
 <script>
 const STORAGE_KEY = 'kmed_studylog_v1';
 const STORAGE_FALLBACK = 'kmed_studylog_v1_textonly';
-let s1Images = []; // [{dataUrl, source}]
-let s2Images = [];
+const imgStore = { s1_1: [], s1_2: [], s2: [] };
 let isDirty = false;
 let autosaveTimer = null;
 
@@ -841,7 +843,8 @@ function compressImage(file) {
 async function handleImageUpload(ev, target) {
   const files = Array.from(ev.target.files || []);
   ev.target.value = '';
-  const arr = target === 's1' ? s1Images : s2Images;
+  const arr = imgStore[target];
+  if (!arr) return;
   for (const f of files) {
     try {
       const dataUrl = await compressImage(f);
@@ -855,8 +858,9 @@ async function handleImageUpload(ev, target) {
 }
 
 function renderImages(target) {
-  const arr = target === 's1' ? s1Images : s2Images;
-  const grid = document.getElementById(target === 's1' ? 's1ImgGrid' : 's2ImgGrid');
+  const arr = imgStore[target] || [];
+  const grid = document.getElementById(`${target}ImgGrid`);
+  if (!grid) return;
   grid.innerHTML = '';
   arr.forEach((item, idx) => {
     const card = document.createElement('div');
@@ -873,13 +877,14 @@ function renderImages(target) {
 }
 
 function updateImgSource(target, idx, val) {
-  const arr = target === 's1' ? s1Images : s2Images;
-  if (arr[idx]) arr[idx].source = val;
+  const arr = imgStore[target];
+  if (arr && arr[idx]) arr[idx].source = val;
   onFormChange();
 }
 
 function removeImage(target, idx) {
-  const arr = target === 's1' ? s1Images : s2Images;
+  const arr = imgStore[target];
+  if (!arr) return;
   arr.splice(idx, 1);
   renderImages(target);
   onFormChange();
@@ -979,7 +984,8 @@ function collectState() {
         risk: tr.querySelector('.ap-risk').value,
         ind:  tr.querySelector('.ap-ind').value
       })),
-      images: s1Images
+      images1: imgStore.s1_1,
+      images2: imgStore.s1_2
     },
     sec2: {
       paperType: document.querySelector('input[name="paper_type"]:checked')?.value || 'empirical',
@@ -989,7 +995,7 @@ function collectState() {
       bg: document.getElementById('f_paper_bg').value,
       cb: [1,2,3,4,5].map(i => document.getElementById(`f_cb_${i}`).value),
       critique: document.getElementById('f_paper_critique').value,
-      images: s2Images
+      images: imgStore.s2
     },
     sec3: {
       selfWritten: document.getElementById('f_self_written').checked,
@@ -1047,8 +1053,10 @@ function restoreState(st) {
   document.getElementById('f_s1_patho').value  = s1.patho ?? '';
   document.getElementById('acupointTbody').innerHTML = '';
   (s1.acupoints && s1.acupoints.length ? s1.acupoints : [{}]).forEach(r => addAcupointRow(r));
-  s1Images = Array.isArray(s1.images) ? s1.images : [];
-  renderImages('s1');
+  imgStore.s1_1 = Array.isArray(s1.images1) ? s1.images1 : (Array.isArray(s1.images) ? s1.images : []);
+  imgStore.s1_2 = Array.isArray(s1.images2) ? s1.images2 : [];
+  renderImages('s1_1');
+  renderImages('s1_2');
 
   const s2 = st.sec2 || {};
   const ptRadio = document.querySelector(`input[name="paper_type"][value="${s2.paperType || 'empirical'}"]`);
@@ -1063,7 +1071,7 @@ function restoreState(st) {
     if (el) el.value = v ?? '';
   });
   document.getElementById('f_paper_critique').value = s2.critique ?? '';
-  s2Images = Array.isArray(s2.images) ? s2.images : [];
+  imgStore.s2 = Array.isArray(s2.images) ? s2.images : [];
   renderImages('s2');
 
   const s3 = st.sec3 || {};
@@ -1116,7 +1124,7 @@ function saveToLocal() {
   } catch {
     try {
       const lite = JSON.parse(JSON.stringify(st));
-      lite.sec1.images = []; lite.sec2.images = [];
+      lite.sec1.images1 = []; lite.sec1.images2 = []; lite.sec2.images = [];
       localStorage.setItem(STORAGE_FALLBACK, JSON.stringify(lite));
       statusEl.textContent = `텍스트 백업됨 (${nowStr}) · HTML 저장 권장`;
       statusEl.style.color = 'var(--amber)';
@@ -1210,14 +1218,15 @@ function exportStandaloneHtml() {
 <h2>1. 수업 내용 요약 (30%)</h2>
 <h3>1.1. 경맥의 원류 및 유주 특성 개괄</h3>
 <div class="box">${nl2br(st.sec1.origin) || '-'}</div>
+${imgHtml(st.sec1.images1)}
 <h3>1.2. 경맥 병후 (시동병과 소생병의 병태생리적 분석)</h3>
 <div class="box">${nl2br(st.sec1.patho) || '-'}</div>
+${imgHtml(st.sec1.images2)}
 <h3>1.3. 소속 경혈의 국소 해부학 및 안전자침심도 정리</h3>
 <table>
   <thead><tr><th>혈위명(코드)</th><th>표준 취혈 위치</th><th>국소 해부학(근육·신경·혈관)</th><th>안전자침심도</th><th>위험심도(위험구조)</th><th>주요 주치 및 특수혈</th></tr></thead>
   <tbody>${apRows}</tbody>
 </table>
-${imgHtml(st.sec1.images)}
 
 <h2>2. 자가 학습 (탐구 학습, 40%) ― 클로드 베르나르 5단계</h2>
 <h3>2.1. 탐구 동기 및 분석 대상 논문 정보</h3>

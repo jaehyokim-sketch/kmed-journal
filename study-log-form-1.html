@@ -423,27 +423,47 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
 
     <!-- [A] 총론 모드 (경혈학1 1~8차) -->
     <div id="s1GeneralWrap" style="display:none;">
-      <h3 class="sub-h3" id="s1_g1_title">1.1. 핵심 개념·정의 및 이론의 형성·변천</h3>
+      <h3 class="sub-h3">
+        <span id="s1_g1_title">1.1. 핵심 개념·정의 및 이론의 형성·변천</span>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1g1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+        <input type="file" id="s1g1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1g1')">
+      </h3>
       <div class="field">
         <textarea id="f_s1_g_concept" class="tall" placeholder="해당 차수의 핵심 개념(경락·경기·영기·위기·종기·수혈·특정혈 등)의 정의, 동아시아 전통 물질관 및 이론의 기원·변천 과정을 자신의 언어로 요약하십시오."></textarea>
+        <div class="img-grid" id="s1g1ImgGrid"></div>
       </div>
 
-      <h3 class="sub-h3" id="s1_g2_title">1.2. 체계 분류·해부·병태생리적 특성 및 작용 원리</h3>
+      <h3 class="sub-h3">
+        <span id="s1_g2_title">1.2. 체계 분류·해부·병태생리적 특성 및 작용 원리</span>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1g2ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+        <input type="file" id="s1g2ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1g2')">
+      </h3>
       <div class="field">
         <textarea id="f_s1_g_mech" class="tall" placeholder="경락계통 구성(경맥·기경팔맥·경별·락맥·경근·피부)의 분포·해부학적 특징, 시동병/소생병, 수혈의 정위(골도분촌·체표표지·동신촌법) 및 근치·원치·특수작용 등을 체계적으로 정리하십시오."></textarea>
+        <div class="img-grid" id="s1g2ImgGrid"></div>
       </div>
     </div>
 
     <!-- [B] 각론 모드 (경혈학1 9~12차 · 경맥 및 경외기혈) -->
     <div id="s1MeridianWrap">
-      <h3 class="sub-h3" id="s1_m1_title">1.1. 경맥의 유주 분포, 경맥병후 및 소속 경락체계의 특징</h3>
+      <h3 class="sub-h3">
+        <span id="s1_m1_title">1.1. 경맥의 유주 분포, 경맥병후 및 소속 경락체계의 특징</span>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1m1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+        <input type="file" id="s1m1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1m1')">
+      </h3>
       <div class="field">
         <textarea id="f_s1_origin" class="tall" placeholder="해당 경맥의 유주분포와 경맥병후(시동병·소생병), 해당 경맥에 분류된 경락체계(경별·락맥·경근·피부)의 분포와 특징을 자신의 언어로 서술하십시오."></textarea>
+        <div class="img-grid" id="s1m1ImgGrid"></div>
       </div>
 
-      <h3 class="sub-h3" id="s1_m2_title">1.2. 해당 영역 경혈·경외기혈의 해부학적 특징 및 탐혈·취혈·시술 안전성·유효성</h3>
+      <h3 class="sub-h3">
+        <span id="s1_m2_title">1.2. 해당 영역 경혈·경외기혈의 해부학적 특징 및 탐혈·취혈·시술 안전성·유효성</span>
+        <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1m2ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
+        <input type="file" id="s1m2ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1m2')">
+      </h3>
       <div class="field">
         <textarea id="f_s1_patho" class="tall" placeholder="해당 경맥 소속 경혈(몸통·팔·얼굴 등)과 영역 내 분포 경외기혈의 국소 해부학적 특징, 탐혈·취혈 기준 및 침구치료 과정의 안전성·유효성 확보 요인을 분석하십시오."></textarea>
+        <div class="img-grid" id="s1m2ImgGrid"></div>
       </div>
 
       <h3 class="sub-h3">
@@ -468,13 +488,6 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
         </table>
       </div>
     </div>
-
-    <h3 class="sub-h3">
-      <span id="s1_img_title">1.3. 수업 관련 참고 이미지 첨부</span> <small style="font-weight:400;color:var(--text-fnt);">(선택 · 1/4페이지 이내 · 하단 출처 필수)</small>
-      <button type="button" class="btn btn-outline btn-sm no-print" onclick="document.getElementById('s1ImgInput').click()" style="margin-left:auto;">🖼️ 이미지 추가</button>
-      <input type="file" id="s1ImgInput" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event, 's1')">
-    </h3>
-    <div class="img-grid" id="s1ImgGrid"></div>
   </section>
 
   <!-- 02. 자가 학습 (탐구 학습) -->
@@ -753,8 +766,7 @@ td input[type="text"], td select { font-size:12.5px; padding:6px 8px; }
 <script>
 const STORAGE_KEY = 'kmed_studylog1_v1';
 const STORAGE_FALLBACK = 'kmed_studylog1_v1_textonly';
-let s1Images = []; // [{dataUrl, source}]
-let s2Images = [];
+const imgStore = { s1g1: [], s1g2: [], s1m1: [], s1m2: [], s2: [] };
 let isDirty = false;
 let autosaveTimer = null;
 
@@ -1009,7 +1021,6 @@ function applyS1ModeUI(mode) {
   const isGen = mode === 'general';
   document.getElementById('s1GeneralWrap').style.display = isGen ? 'block' : 'none';
   document.getElementById('s1MeridianWrap').style.display = isGen ? 'none' : 'block';
-  document.getElementById('s1_img_title').textContent = isGen ? '1.3. 수업 관련 참고 이미지 첨부' : '1.4. 수업 관련 참고 이미지 첨부';
   if (!isGen && document.querySelectorAll('#acupointTbody tr').length === 0) addAcupointRow();
 }
 
@@ -1128,7 +1139,8 @@ function compressImage(file) {
 async function handleImageUpload(ev, target) {
   const files = Array.from(ev.target.files || []);
   ev.target.value = '';
-  const arr = target === 's1' ? s1Images : s2Images;
+  const arr = imgStore[target];
+  if (!arr) return;
   for (const f of files) {
     try {
       const dataUrl = await compressImage(f);
@@ -1142,8 +1154,9 @@ async function handleImageUpload(ev, target) {
 }
 
 function renderImages(target) {
-  const arr = target === 's1' ? s1Images : s2Images;
-  const grid = document.getElementById(target === 's1' ? 's1ImgGrid' : 's2ImgGrid');
+  const arr = imgStore[target] || [];
+  const grid = document.getElementById(`${target}ImgGrid`);
+  if (!grid) return;
   grid.innerHTML = '';
   arr.forEach((item, idx) => {
     const card = document.createElement('div');
@@ -1160,13 +1173,14 @@ function renderImages(target) {
 }
 
 function updateImgSource(target, idx, val) {
-  const arr = target === 's1' ? s1Images : s2Images;
-  if (arr[idx]) arr[idx].source = val;
+  const arr = imgStore[target];
+  if (arr && arr[idx]) arr[idx].source = val;
   onFormChange();
 }
 
 function removeImage(target, idx) {
-  const arr = target === 's1' ? s1Images : s2Images;
+  const arr = imgStore[target];
+  if (!arr) return;
   arr.splice(idx, 1);
   renderImages(target);
   onFormChange();
@@ -1282,7 +1296,10 @@ function collectState() {
         risk: tr.querySelector('.ap-risk').value,
         ind:  tr.querySelector('.ap-ind').value
       })),
-      images: s1Images
+      gImages1: imgStore.s1g1,
+      gImages2: imgStore.s1g2,
+      mImages1: imgStore.s1m1,
+      mImages2: imgStore.s1m2
     },
     sec2: {
       paperType: document.querySelector('input[name="paper_type"]:checked')?.value || 'empirical',
@@ -1292,7 +1309,7 @@ function collectState() {
       bg: document.getElementById('f_paper_bg').value,
       cb: [1,2,3,4,5].map(i => document.getElementById(`f_cb_${i}`).value),
       critique: document.getElementById('f_paper_critique').value,
-      images: s2Images
+      images: imgStore.s2
     },
     sec3: {
       selfWritten: document.getElementById('f_self_written').checked,
@@ -1358,8 +1375,12 @@ function restoreState(st) {
   document.getElementById('acupointTbody').innerHTML = '';
   (s1.acupoints && s1.acupoints.length ? s1.acupoints : [{}]).forEach(r => addAcupointRow(r));
   applyS1ModeUI(s1Mode);
-  s1Images = Array.isArray(s1.images) ? s1.images : [];
-  renderImages('s1');
+  const legacyS1 = Array.isArray(s1.images) ? s1.images : [];
+  imgStore.s1g1 = Array.isArray(s1.gImages1) ? s1.gImages1 : (s1Mode === 'general' ? legacyS1 : []);
+  imgStore.s1g2 = Array.isArray(s1.gImages2) ? s1.gImages2 : [];
+  imgStore.s1m1 = Array.isArray(s1.mImages1) ? s1.mImages1 : (s1Mode !== 'general' ? legacyS1 : []);
+  imgStore.s1m2 = Array.isArray(s1.mImages2) ? s1.mImages2 : [];
+  ['s1g1', 's1g2', 's1m1', 's1m2'].forEach(renderImages);
 
   const s2 = st.sec2 || {};
   const ptRadio = document.querySelector(`input[name="paper_type"][value="${s2.paperType || 'empirical'}"]`);
@@ -1374,7 +1395,7 @@ function restoreState(st) {
     if (el) el.value = v ?? '';
   });
   document.getElementById('f_paper_critique').value = s2.critique ?? '';
-  s2Images = Array.isArray(s2.images) ? s2.images : [];
+  imgStore.s2 = Array.isArray(s2.images) ? s2.images : [];
   renderImages('s2');
 
   const s3 = st.sec3 || {};
@@ -1427,7 +1448,7 @@ function saveToLocal() {
   } catch {
     try {
       const lite = JSON.parse(JSON.stringify(st));
-      lite.sec1.images = []; lite.sec2.images = [];
+      lite.sec1.gImages1 = []; lite.sec1.gImages2 = []; lite.sec1.mImages1 = []; lite.sec1.mImages2 = []; lite.sec2.images = [];
       localStorage.setItem(STORAGE_FALLBACK, JSON.stringify(lite));
       statusEl.textContent = `텍스트 백업됨 (${nowStr}) · HTML 저장 권장`;
       statusEl.style.color = 'var(--amber)';
@@ -1461,25 +1482,29 @@ function exportStandaloneHtml() {
     .map(r => `<tr><td><strong>${escHtml(r.name)}</strong></td><td>${nl2br(r.loc)}</td><td>${nl2br(r.anat)}</td><td>${nl2br(r.safe)}</td><td>${nl2br(r.risk)}</td><td>${nl2br(r.ind)}</td></tr>`).join('')
     || '<tr><td colspan="6" style="color:#888;text-align:center;">입력된 경혈 항목 없음</td></tr>';
 
+  const imgHtml = arr => (arr && arr.length) ? `<div class="imgs">${arr.map(im => `<figure><img src="${im.dataUrl}" alt=""><figcaption>출처: ${escHtml(im.source || '(출처 미기재)')}</figcaption></figure>`).join('')}</div>` : '';
+
   const wkInfo = SYLLABUS_WEEKS[st.sec1.weekPreset];
   const sec1BodyHtml = st.sec1.mode === 'general'
     ? `${wkInfo ? `<div class="box"><strong>${escHtml(wkInfo.title)}</strong></div>` : ''}
 <h3>${escHtml(wkInfo ? wkInfo.g1 : '1.1. 핵심 개념·정의 및 이론의 형성·변천')}</h3>
 <div class="box">${nl2br(st.sec1.gConcept) || '-'}</div>
+${imgHtml(st.sec1.gImages1)}
 <h3>${escHtml(wkInfo ? wkInfo.g2 : '1.2. 체계 분류·해부·병태생리적 특성 및 작용 원리')}</h3>
-<div class="box">${nl2br(st.sec1.gMech) || '-'}</div>`
+<div class="box">${nl2br(st.sec1.gMech) || '-'}</div>
+${imgHtml(st.sec1.gImages2)}`
     : `${wkInfo ? `<div class="box"><strong>${escHtml(wkInfo.title)}</strong></div>` : ''}
 <h3>${escHtml(wkInfo && wkInfo.m1 ? wkInfo.m1 : '1.1. 경맥의 유주 분포, 경맥병후 및 소속 경락체계의 특징')}</h3>
 <div class="box">${nl2br(st.sec1.origin) || '-'}</div>
+${imgHtml(st.sec1.mImages1)}
 <h3>${escHtml(wkInfo && wkInfo.m2 ? wkInfo.m2 : '1.2. 해당 영역 경혈·경외기혈의 해부학적 특징 및 탐혈·취혈·시술 안전성·유효성')}</h3>
 <div class="box">${nl2br(st.sec1.patho) || '-'}</div>
+${imgHtml(st.sec1.mImages2)}
 <h3>${escHtml(wkInfo && wkInfo.m3 ? wkInfo.m3 : '1.3. 소속 경혈 및 영역 내 경외기혈 정리표 (해부학·안전자침심도)')}</h3>
 <table>
   <thead><tr><th>혈위명(코드)</th><th>표준 취혈 위치</th><th>국소 해부학(근육·신경·혈관)</th><th>안전자침심도</th><th>위험심도(위험구조)</th><th>주요 주치 및 특수혈</th></tr></thead>
   <tbody>${apRows}</tbody>
 </table>`;
-
-  const imgHtml = arr => (arr && arr.length) ? `<div class="imgs">${arr.map(im => `<figure><img src="${im.dataUrl}" alt=""><figcaption>출처: ${escHtml(im.source || '(출처 미기재)')}</figcaption></figure>`).join('')}</div>` : '';
 
   const cbLabels = ['① 질문 (Question)', '② 조작 (Manipulation)', '③ 측정 (Measurement)', '④ 결과 (Result)', '⑤ 해석 (Interpretation)'];
   const cbRows = cbLabels.map((lbl, i) => `<tr><th style="width:20%;">${lbl}</th><td>${nl2br(st.sec2.cb[i])}</td></tr>`).join('');
@@ -1538,7 +1563,6 @@ function exportStandaloneHtml() {
 
 <h2>1. 수업 내용 요약 (30%)</h2>
 ${sec1BodyHtml}
-${imgHtml(st.sec1.images)}
 
 <h2>2. 자가 학습 (탐구 학습, 40%) ― 클로드 베르나르 5단계</h2>
 <h3>2.1. 탐구 동기 및 분석 대상 논문 정보</h3>
