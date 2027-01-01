@@ -224,12 +224,12 @@ select.fi{cursor:pointer;}
 .it-cell{padding:11px 12px;border-right:1px solid var(--border);}
 .it-cell:last-child{border-right:none;}
 .it-cell-lbl{font-size:10.5px;font-weight:600;color:var(--text-sec);margin-bottom:7px;}
-.img-ph{border:2px dashed var(--border);border-radius:5px;background:var(--surface-alt);min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;page-break-inside:avoid;break-inside:avoid;}
+.img-ph{border:2px dashed var(--border);border-radius:5px;background:var(--surface-alt);min-height:130px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;page-break-inside:avoid;break-inside:avoid;}
 .img-ph:hover{border-color:var(--accent-line);background:var(--accent-lt);}
 .img-ph input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
 .img-ph-ico{font-size:26px;opacity:.35;}
-.img-ph-txt{font-size:10.5px;color:var(--text-faint);text-align:center;line-height:1.4;}
-.img-preview{max-width:100%;max-height:200px;border-radius:4px;display:none;object-fit:contain;}
+.img-ph-txt{font-size:11px;color:var(--text-faint);text-align:center;line-height:1.45;}
+.img-preview{width:100%;max-width:100%;max-height:240px;border-radius:4px;display:none;object-fit:contain;margin:0 auto;}
 /* ── 이미지 삭제 버튼 ── */
 .img-del-btn{display:none;position:absolute;top:5px;right:5px;width:22px;height:22px;background:rgba(184,50,50,.88);color:#fff;border:none;border-radius:50%;font-size:14px;line-height:1;cursor:pointer;z-index:10;align-items:center;justify-content:center;font-family:inherit;transition:background .12s;padding:0;flex-shrink:0;}
 .img-del-btn:hover{background:#B83232;}
@@ -250,8 +250,8 @@ select.fi{cursor:pointer;}
 @media(max-width:560px){.it-head,.it-row{grid-template-columns:1fr;}.it-cell{border-right:none;border-top:1px solid var(--border);}.it-ch{border-right:none;border-bottom:1px solid var(--border);}.it-ch:last-child{border-bottom:none;}}
 
 /* ─── Multi-image ultrasound slots ─── */
-.us-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:14px;page-break-inside:avoid;break-inside:avoid;}
-.us-col{padding:12px;}
+.us-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1.5px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:14px;page-break-inside:avoid;break-inside:avoid;}
+.us-col{padding:12px;min-width:0;}
 .us-col:first-child{border-right:1px solid var(--border);}
 .us-col-head{font-size:11px;font-weight:700;color:var(--accent);background:var(--surface-alt);margin:-12px -12px 10px;padding:9px 12px;border-bottom:1px solid var(--border);}
 .us-img-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
@@ -319,7 +319,7 @@ select.fi{cursor:pointer;}
 .rt-name input:focus{border-color:var(--accent-line);}
 .rt-role{background:transparent;border:1px solid var(--border);border-radius:4px;outline:none;font-size:11px;font-family:inherit;color:var(--text-sec);padding:2px 5px;width:100%;cursor:pointer;}
 .rt-role:focus{border-color:var(--accent-line);color:var(--text-pri);}
-.rt-text textarea{background:transparent;border:none;width:100%;padding:10px 12px;font-size:12.5px;font-family:inherit;color:var(--text-pri);resize:none;min-height:66px;line-height:1.6;outline:none;overflow:hidden;box-sizing:border-box;}
+.rt-text textarea{background:transparent;border:none;width:100%;padding:10px 12px;font-size:13.5px;font-family:inherit;color:var(--text-pri);resize:none;min-height:72px;line-height:1.68;outline:none;overflow:hidden;box-sizing:border-box;}
 .rt-text textarea::placeholder{color:var(--text-faint);}
 
 /* ─── WAFFLE ─── */
@@ -1087,20 +1087,59 @@ function updateAESub(n) {
   sub.textContent = '시술자: ' + (inp.value.trim() || '미입력');
 }
 
-// ══ Image preview ══
+// ══ Image preview (자동 리사이즈·압축으로 메모리 폭주·사진 밀림·저장 용량 초과 방지) ══
+function _compressImageFile(file, maxDim, quality) {
+  maxDim = maxDim || 1280;
+  quality = quality || 0.82;
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('이미지 읽기 실패'));
+    reader.onload = ev => {
+      const origDataUrl = ev.target.result;
+      const img = new Image();
+      img.onerror = () => resolve(origDataUrl); // fallback if browser cannot decode
+      img.onload = () => {
+        try {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h) { resolve(origDataUrl); return; }
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else        { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const out = canvas.toDataURL('image/jpeg', quality);
+          canvas.width = 0; canvas.height = 0;
+          resolve(out.length < origDataUrl.length ? out : origDataUrl);
+        } catch (err) {
+          resolve(origDataUrl);
+        }
+      };
+      img.src = origDataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function prevImgAE(input, phId, ivId) {
   const file = input.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
+  _compressImageFile(file, 1280, 0.82).then(dataUrl => {
     const ph = document.getElementById(phId);
     const iv = document.getElementById(ivId);
     if (!ph || !iv) return;
-    iv.src = e.target.result;
+    iv.src = dataUrl;
     iv.style.display = 'block';
     ph.classList.add('has-img');
     ph.querySelectorAll('.img-ph-ico,.img-ph-txt').forEach(el => el.style.display = 'none');
-  };
-  reader.readAsDataURL(file);
+    markDirty();
+  }).catch(() => {
+    alert('이미지를 불러오지 못했습니다. 다른 사진으로 다시 시도해 주세요.');
+  });
 }
 
 /* 이미지 삭제 — img-ph 플레이스홀더로 초기화 */
@@ -2396,6 +2435,7 @@ function saveToFile() {
   a.download = fname;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  _dirty = false;
   setStatus('✓ 파일로 저장됨 — ' + fname, true);
 }
 
@@ -2565,7 +2605,7 @@ ${safeJson}
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-
+  _dirty = false;
   setStatus('✓ HTML 저장 완료 — ' + fname, true);
 }
 
@@ -2596,7 +2636,7 @@ function resetForm() {
   if (refWrap) refWrap.innerHTML = '';
   addReflectRow({ date: today });
   syncPractitionerLabels();
-  addAE(); setStatus('초기화 완료', true);
+  addAE(); _dirty = false; setStatus('초기화 완료', true);
 }
 
 function setStatus(msg, flash) {
@@ -2606,27 +2646,54 @@ function setStatus(msg, flash) {
 }
 
 let _asTimer;
+let _debounceTimer;
+let _dirty = false;
+
+function markDirty() {
+  _dirty = true;
+  clearTimeout(_debounceTimer);
+  _debounceTimer = setTimeout(() => { autoSave(); }, 2000);
+}
+
 function autoSave() {
+  const t = new Date();
+  const ts = t.getHours().toString().padStart(2,'0') + ':' + t.getMinutes().toString().padStart(2,'0') + ':' + t.getSeconds().toString().padStart(2,'0');
+  const state = collectState();
   try {
-    localStorage.setItem('kmed_jnl_v3', JSON.stringify(collectState()));
-    const t = new Date();
-    const ts = t.getHours().toString().padStart(2,'0') + ':' + t.getMinutes().toString().padStart(2,'0') + ':' + t.getSeconds().toString().padStart(2,'0');
+    localStorage.setItem('kmed_jnl_v3', JSON.stringify(state));
+    localStorage.removeItem('kmed_jnl_v3_text');
     setStatus('자동저장 ' + ts);
-  } catch(e) { /* storage blocked */ }
+  } catch(e) {
+    // 사진 용량 등으로 localStorage 한도 초과 시 텍스트 데이터만이라도 안전 백업
+    try {
+      const textOnly = { ...state, imgs: {}, _textOnlyBackup: true };
+      localStorage.setItem('kmed_jnl_v3_text', JSON.stringify(textOnly));
+      setStatus('⚠ 용량 초과: 텍스트만 자동저장 (' + ts + ') · 데이터 저장 권장');
+    } catch(e2) {
+      setStatus('⚠ 자동저장 불가 · 수동 [데이터 저장]을 이용하세요');
+    }
+  }
 }
 
 function checkAutoSave() {
   try {
-    const saved = localStorage.getItem('kmed_jnl_v3');
+    const saved = localStorage.getItem('kmed_jnl_v3') || localStorage.getItem('kmed_jnl_v3_text');
     if (!saved) return false;
     const state = JSON.parse(saved);
     const ts = state.ts ? new Date(state.ts).toLocaleString('ko-KR') : '알 수 없음';
-    if (confirm('이전 작업 내용이 있습니다.\n(저장: ' + ts + ')\n\n불러오시겠습니까?')) {
+    const extra = state._textOnlyBackup ? '\n(※ 사진 용량 초과로 텍스트만 백업된 데이터입니다)' : '';
+    if (confirm('이전 작업 내용이 있습니다.\n(저장: ' + ts + ')' + extra + '\n\n불러오시겠습니까?')) {
       applyState(state); return true;
     }
   } catch(e) { /* ignore */ }
   return false;
 }
+
+window.addEventListener('beforeunload', function(e) {
+  if (!_dirty) return;
+  e.preventDefault();
+  e.returnValue = '';
+});
 
 
 // ══ Merge ══
@@ -3000,7 +3067,9 @@ if (!_restored) {
   addAE();
 }
 syncPractitionerLabels();
-_asTimer = setInterval(autoSave, 30000);
+document.querySelector('.pw').addEventListener('input', markDirty);
+document.querySelector('.pw').addEventListener('change', markDirty);
+_asTimer = setInterval(() => { if (_dirty) autoSave(); }, 30000);
 initAllTaResize();
 </script>
 </body>
