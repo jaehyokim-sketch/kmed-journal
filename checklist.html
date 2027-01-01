@@ -937,9 +937,21 @@ function closeHtmlModal() {
 }
 
 /* ─── HTML filename helper ─── */
+function _extractSubjectNamePart() {
+  const raw = document.getElementById('sig-pat')?.value || '';
+  const names = raw
+    .split(/[\n\r,;/·•]+/)
+    .map(s => s.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  if (!names.length) return '';
+  return names.join('_').slice(0, 60).replace(/_+$/, '');
+}
+
 function buildHtmlFilename(label) {
   const base = buildFilename().replace(/\.json$/, '');
-  return (label ? label + '_' : '') + base + '.html';
+  const subj = _extractSubjectNamePart();
+  const parts = [label, base, subj].filter(Boolean);
+  return parts.join('_') + '.html';
 }
 
 /* ─── HTML 저장 (단일 자체완결 읽기전용 HTML 문서 + 재불러오기용 데이터 내장) ─── */
