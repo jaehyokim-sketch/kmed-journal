@@ -274,6 +274,10 @@ select.fi{cursor:pointer;}
 .ae-head:hover{background:var(--accent-lt);}
 .ae-hinfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;}
 .ae-title{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ae-acu-name{color:#C62828;font-weight:700;font-size:calc(13px + 2pt);}
+select.fi.ae-acu-selected{color:#C62828;font-weight:700;font-size:calc(13px + 2pt);}
+select.fi.ae-acu-selected option{color:var(--text-pri);font-weight:400;font-size:13px;}
+.ro-val.ae-acu-selected{color:#C62828;font-weight:700;font-size:calc(13px + 2pt);}
 .ae-sub{font-size:11px;color:var(--text-sec);}
 .ae-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
 .ae-del{background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s;}
@@ -1075,9 +1079,11 @@ function updateAETitle(n) {
   const merKey = merSel.value;
   const mer = MERIDIANS.find(m => m.key === merKey);
   if (acu && mer) {
-    titleEl.textContent = `경혈 ${n+1} — ${acu}`;
+    titleEl.innerHTML = `경혈 ${n+1} — <span class="ae-acu-name">${_escHtml(acu)}</span>`;
+    acuSel.classList.add('ae-acu-selected');
   } else {
     titleEl.textContent = `경혈 ${n+1} — 미선택`;
+    acuSel.classList.remove('ae-acu-selected');
   }
 }
 
@@ -2514,7 +2520,7 @@ function saveToHTML() {
     if (orig.tagName === 'SELECT') {
       const selTxt = (orig.selectedIndex >= 0 && orig.value) ? orig.options[orig.selectedIndex].text : '';
       const box = document.createElement('div');
-      box.className = 'ro-val' + (selTxt ? '' : ' ro-empty');
+      box.className = 'ro-val' + (selTxt ? '' : ' ro-empty') + (orig.classList.contains('ae-acu-selected') ? ' ae-acu-selected' : '');
       box.textContent = selTxt || '미선택';
       cl.replaceWith(box);
       continue;
