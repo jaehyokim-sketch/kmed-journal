@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>경혈학실습 &amp; 경혈학임상술기실습 일지</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap">
 
@@ -391,6 +396,8 @@ select.fi{cursor:pointer;}
 .merge-warn{background:var(--amber-bg);border:1px solid rgba(160,92,0,.3);border-left:3px solid var(--amber);border-radius:5px;padding:9px 13px;font-size:11.5px;color:var(--amber);line-height:1.55;}
 .merge-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;}
 </style>
+</head>
+<body>
 
 <!-- ══ TOOLBAR ══ -->
 <div class="toolbar" id="toolbar">
@@ -430,7 +437,7 @@ select.fi{cursor:pointer;}
       <button class="modal-close" onclick="closeMergeModal()">✕</button>
     </div>
     <div class="modal-body">
-      <p class="modal-desc">각 실습 참여자가 개별 저장한 JSON 또는 HTML 파일을 불러와 통합된 최종 실습일지를 완성합니다. 섹션 3 경혈 기록·섹션 4 성찰·섹션 5 OSCE 이미지는 모든 파일에서 수집하여 통합하고, 기본정보·체크리스트(섹션 1·2)는 기준 파일을 선택하여 적용합니다.</p>
+      <p class="modal-desc">각 실습 참여자가 개별 저장한 JSON 또는 HTML 파일을 불러와 통합된 최종 실습일지를 완성합니다. <strong>날짜별 참여자 명단·날짜별 위생/안전 점검·피시술자 정보·경혈 기록(섹션 3)·성찰(섹션 4)</strong>을 모든 파일에서 날짜/항목별로 자동 병합하며, 표지 기본정보(주제·분반·조·지도교수·조장)는 기준 파일 값을 우선 적용합니다.</p>
 
       <label class="merge-drop" id="merge-drop">
         <svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/></svg>
@@ -445,16 +452,16 @@ select.fi{cursor:pointer;}
         <div class="merge-sec-lbl" style="margin-top:16px;">통합 설정</div>
         <div class="merge-cfg">
           <div class="mcfg-row">
-            <span class="mcfg-key">기본정보 · 체크리스트 (섹션 1·2)</span>
+            <span class="mcfg-key">표지 기본정보 기준 파일</span>
             <select class="mi" id="merge-base-sel" style="max-width:220px;font-size:12px;padding:4px 8px;"></select>
           </div>
           <div class="mcfg-row">
-            <span class="mcfg-key">섹션 3 경혈 기록 · 섹션 4 성찰</span>
+            <span class="mcfg-key">통합 대상 요약</span>
             <span class="mcfg-val" id="merge-ae-info">—</span>
           </div>
           <div class="mcfg-row">
-            <span class="mcfg-key">섹션 5 OSCE 이미지</span>
-            <span class="mcfg-val">모든 파일에서 통합 (기준 파일 우선)</span>
+            <span class="mcfg-key">날짜별 명단 · 점검 · 피시술자</span>
+            <span class="mcfg-val">날짜·이름 기준 자동 병합 (기준 파일 우선, 빈 칸 보완)</span>
           </div>
         </div>
 
@@ -730,11 +737,20 @@ const MERIDIANS = [
 ];
 
 // ══ Entry counter ══
+// ══ Local KST date helper (YYYY-MM-DD) ══
+function _localToday() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 let aeCount = 0;
+let aeSeq = 0;
 const MAX_AE = MERIDIANS.reduce((s, m) => s + m.pts.length, 0); // 모든 경맥 경혈 수 합계
 
 // ══ Subject counter ══
 let subjCount = 0;
+let subjSeq = 0;
 const MAX_SUBJ = 3;
 
 // 상용수혈 (SCM0003-2009, 130穴) — 세계중의학본과교육표준 기준
@@ -806,11 +822,13 @@ function subjCardHTML(num) {
 }
 
 function addSubject() {
-  if (subjCount >= MAX_SUBJ) return;
-  subjCount++;
-  const n = subjCount;
-  const num = n + 1;
   const wrap = document.getElementById('subj-wrap');
+  const activeCount = wrap ? wrap.querySelectorAll('.subj-card').length : subjCount;
+  if (activeCount >= MAX_SUBJ) return;
+  subjSeq++;
+  const n = subjSeq;
+  subjCount = activeCount + 1;
+  const num = subjCount + 1;
   const div = document.createElement('div');
   div.className = 'subj-card';
   div.id = 'subjc-' + n;
@@ -831,12 +849,13 @@ function addSubject() {
 }
 
 function delSubject(n, e) {
-  e.stopPropagation();
+  if (e) e.stopPropagation();
   const card = document.getElementById('subjc-' + n);
   if (card) card.remove();
-  subjCount--;
+  const cards = document.querySelectorAll('#subj-wrap .subj-card');
+  subjCount = cards.length;
   // Renumber remaining dynamic subject labels
-  document.querySelectorAll('#subj-wrap .subj-card').forEach((c, i) => {
+  cards.forEach((c, i) => {
     const num = i + 2;
     const lbl = c.querySelector('.subj-lbl');
     if (lbl) lbl.textContent = `피시술자 ${num} · Subject ${num}`;
@@ -845,9 +864,11 @@ function delSubject(n, e) {
 }
 
 function addAE() {
-  if (aeCount >= MAX_AE) { alert('경혈 기록은 최대 ' + MAX_AE + '개까지 추가 가능합니다.'); return; }
-  const n = aeCount++;
   const wrap = document.getElementById('ae-wrap');
+  const activeCount = wrap ? wrap.querySelectorAll('.ae-card').length : 0;
+  if (activeCount >= MAX_AE) { alert('경혈 기록은 최대 ' + MAX_AE + '개까지 추가 가능합니다.'); return; }
+  const n = aeSeq++;
+  aeCount = activeCount + 1;
   const card = document.createElement('div');
   card.className = 'ae-card';
   card.id = 'ae-' + n;
@@ -1017,11 +1038,11 @@ function toggleAE(n) {
 }
 
 function delAE(n, e) {
-  e.stopPropagation();
+  if (e) e.stopPropagation();
   if (!confirm('이 경혈 기록을 삭제하시겠습니까?')) return;
   const card = document.getElementById('ae-' + n);
   if (card) card.remove();
-  aeCount = Math.max(0, aeCount - 1);
+  aeCount = document.querySelectorAll('#ae-wrap .ae-card').length;
   document.getElementById('btn-add').style.display = '';
 }
 
@@ -1200,7 +1221,10 @@ function removePhSlot(n, slotIdx, e) {
 function oscePrev(input, previewId) {
   const file = input.files[0]; if (!file) return;
   const reader = new FileReader();
-  reader.onload = e => { const img = document.getElementById(previewId); img.src = e.target.result; img.style.display = 'block'; };
+  reader.onload = e => {
+    const img = document.getElementById(previewId);
+    if (img) { img.src = e.target.result; img.style.display = 'block'; }
+  };
   reader.readAsDataURL(file);
 }
 function wafflePrev(input) {
@@ -1209,8 +1233,8 @@ function wafflePrev(input) {
   reader.onload = e => {
     const box = document.querySelector('.waffle-box');
     const prev = document.getElementById('waffle-preview');
-    prev.src = e.target.result; prev.style.display = 'block';
-    box.querySelectorAll('.waffle-ico,.waffle-txt').forEach(el => el.style.display = 'none');
+    if (prev) { prev.src = e.target.result; prev.style.display = 'block'; }
+    if (box) box.querySelectorAll('.waffle-ico,.waffle-txt').forEach(el => el.style.display = 'none');
   };
   reader.readAsDataURL(file);
 }
@@ -1229,7 +1253,7 @@ function addReflectRow(initData) {
   if (!wrap) return null;
   const existing = wrap.querySelectorAll('.rt-row');
   const lastDate = existing.length > 0 ? ((existing[existing.length - 1].querySelector('.rt-date') || {}).value || '') : '';
-  const defaultDate = lastDate || (document.getElementById('pd') || {}).value || new Date().toISOString().slice(0, 10);
+  const defaultDate = lastDate || (document.getElementById('pd') || {}).value || _localToday();
   const dateVal = (initData && initData.date !== undefined) ? initData.date : defaultDate;
   const roleVal = (initData && initData.role) || '';
   const nameVal = (initData && initData.name) || '';
@@ -2124,26 +2148,75 @@ function renderAECard(n, cardData, cardImgs) {
   cardEl.querySelectorAll('textarea').forEach(ta => { bindTaResize(ta); taAutoResize(ta); });
 }
 
+function _collectSubjectEntries() {
+  const cards = [];
+  const s0 = document.getElementById('subj-0');
+  if (s0) cards.push(s0);
+  document.querySelectorAll('#subj-wrap .subj-card').forEach(c => cards.push(c));
+  return cards.map(card => {
+    const inps = card.querySelectorAll('input[type="text"]');
+    const ta   = card.querySelector('textarea');
+    return {
+      name:      inps[0] ? inps[0].value : '',
+      posture:   inps[1] ? inps[1].value : '',
+      temp:      inps[2] ? inps[2].value : '',
+      bpHi:      inps[3] ? inps[3].value : '',
+      bpLo:      inps[4] ? inps[4].value : '',
+      pulse:     inps[5] ? inps[5].value : '',
+      glucose:   inps[6] ? inps[6].value : '',
+      mealHours: inps[7] ? inps[7].value : '',
+      notes:     ta ? ta.value : '',
+    };
+  });
+}
+
+function _restoreSubjectEntries(entries) {
+  if (!Array.isArray(entries) || entries.length === 0) return false;
+  subjCount = 0; subjSeq = 0;
+  document.getElementById('subj-wrap').querySelectorAll('.subj-card').forEach(c => c.remove());
+  document.getElementById('btn-add-subj').style.display = '';
+  for (let i = 1; i < entries.length && i <= MAX_SUBJ; i++) addSubject();
+  const cards = [document.getElementById('subj-0'), ...document.querySelectorAll('#subj-wrap .subj-card')].filter(Boolean);
+  entries.forEach((e, idx) => {
+    const card = cards[idx]; if (!card || !e) return;
+    const inps = card.querySelectorAll('input[type="text"]');
+    const ta   = card.querySelector('textarea');
+    const vals = [e.name, e.posture, e.temp, e.bpHi, e.bpLo, e.pulse, e.glucose, e.mealHours];
+    vals.forEach((v, i) => { if (inps[i] && v !== undefined) inps[i].value = v || ''; });
+    if (ta && e.notes !== undefined) ta.value = e.notes || '';
+  });
+  return true;
+}
+
 function collectState() {
+  const dynSubjs = document.querySelectorAll('#subj-wrap .subj-card').length;
   const state = {
     v: 3,
     ts: new Date().toISOString(),
     nEntries: 0,
     entries: [],
     aeEntries: [],
-    nSubjects: subjCount,
+    nSubjects: dynSubjs,
+    subjectEntries: _collectSubjectEntries(),
     vals: [],
     scores: [],
     imgs: {}
   };
   const cards = document.querySelectorAll('#ae-wrap .ae-card');
   state.nEntries = cards.length;
-  cards.forEach(card => {
-    const n = parseInt(card.id.split('-')[1]);
+  cards.forEach((card, cIdx) => {
+    const n = parseInt(card.id.split('-')[1], 10);
     const m = document.getElementById('ae-mer-' + n);
     const a = document.getElementById('ae-acu-' + n);
     state.entries.push({ mer: m ? m.value : '', acu: a ? a.value : '' });
     state.aeEntries.push(collectAECard(card, n));
+    // 카드 삭제 후에도 인덱스가 밀리지 않도록 cIdx 기준으로 이미지 키 정규화
+    card.querySelectorAll('img.img-preview').forEach(img => {
+      if (img.id && img.src && img.src.startsWith('data:')) {
+        const suffix = img.id.replace(/^ae\d+-/, '');
+        state.imgs[`ae${cIdx}-${suffix}`] = img.src;
+      }
+    });
   });
   const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
   allEls.forEach(el => {
@@ -2184,7 +2257,7 @@ function collectState() {
       safety:  state.obsDays[0].safety,
     };
   }
-  document.querySelectorAll('img.img-preview, img.osce-preview').forEach(img => {
+  document.querySelectorAll('img.osce-preview').forEach(img => {
     if (img.id && img.src && img.src.startsWith('data:')) state.imgs[img.id] = img.src;
   });
   return state;
@@ -2193,17 +2266,20 @@ function collectState() {
 function applyState(state) {
   if (!state || (!state.v && state.v !== 0)) { alert('올바른 저장 파일이 아닙니다.'); return; }
   // Rebuild dynamic subject cards first
-  subjCount = 0;
-  document.getElementById('subj-wrap').querySelectorAll('.subj-card').forEach(c => c.remove());
-  document.getElementById('btn-add-subj').style.display = '';
-  const nS = state.nSubjects || 0;
-  for (let i = 0; i < nS; i++) addSubject();
+  const restoredSubjs = _restoreSubjectEntries(state.subjectEntries);
+  if (!restoredSubjs) {
+    subjCount = 0; subjSeq = 0;
+    document.getElementById('subj-wrap').querySelectorAll('.subj-card').forEach(c => c.remove());
+    document.getElementById('btn-add-subj').style.display = '';
+    const nS = state.nSubjects || 0;
+    for (let i = 0; i < nS; i++) addSubject();
+  }
 
   // Extract AE cards with full structure
   const aeCards = extractAECards(state);
 
   // Clear AE cards
-  aeCount = 0;
+  aeCount = 0; aeSeq = 0;
   document.getElementById('ae-wrap').querySelectorAll('.ae-card').forEach(c => c.remove());
   document.getElementById('btn-add').style.display = '';
 
@@ -2243,16 +2319,18 @@ function applyState(state) {
   setVal('author',     info.author);
   restoreMemberDays(state);
   const aeWrap = document.getElementById('ae-wrap');
-  const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
-  let nonAeIdx = 0;
-  for (const el of allEls) {
-    if (aeWrap.contains(el)) break; // stop at #ae-wrap boundary
-    if (nonAeIdx < (state.vals || []).length) {
-      const item = state.vals[nonAeIdx];
-      if (item.t === 'c') el.checked = item.v;
-      else el.value = item.v;
+  if (!restoredSubjs) {
+    const allEls = Array.from(document.querySelectorAll('input:not([type=file]):not([data-no-val]), textarea:not([data-no-val]), select:not([data-no-val])'));
+    let nonAeIdx = 0;
+    for (const el of allEls) {
+      if (aeWrap.contains(el)) break; // stop at #ae-wrap boundary
+      if (nonAeIdx < (state.vals || []).length) {
+        const item = state.vals[nonAeIdx];
+        if (item.t === 'c') el.checked = item.v;
+        else el.value = item.v;
+      }
+      nonAeIdx++;
     }
-    nonAeIdx++;
   }
 
   // Restore 실습 날짜별 관찰자 점검 기록
@@ -2295,7 +2373,7 @@ function _getAuthorName() {
 }
 
 function _getPeriodPart(compact) {
-  const s = (document.getElementById('pd')     || {}).value || new Date().toISOString().slice(0, 10);
+  const s = (document.getElementById('pd')     || {}).value || _localToday();
   const e = (document.getElementById('pd-end') || {}).value || '';
   const fmt = v => compact ? v.replace(/-/g, '') : v;
   if (e && e !== s) return `${fmt(s)}~${fmt(e)}`;
@@ -2441,6 +2519,7 @@ function saveToHTML() {
 .export-banner { background: var(--accent-lt); border: 1px solid var(--accent-line); border-radius: 7px; padding: 10px 16px; margin-bottom: 16px; font-size: 12px; color: var(--text-pri); display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
 .export-banner strong { color: var(--accent); }
 .ro-val { font-family: inherit; font-size: 12.5px; color: var(--text-pri); background: var(--surface-alt); border: 1px solid var(--border-lt); border-radius: 4px; padding: 5px 8px; min-height: 28px; line-height: 1.55; word-break: break-word; width: 100%; }
+.date-range .ro-val { flex: 1; min-width: 0; }
 .ro-ta { white-space: pre-wrap; min-height: 54px; }
 .ro-empty { color: var(--text-faint); font-style: italic; }
 .score-btn { cursor: default !important; }
@@ -2492,16 +2571,19 @@ ${safeJson}
 
 function resetForm() {
   if (!confirm('모든 입력 내용을 초기화하시겠습니까?\n저장되지 않은 데이터는 사라집니다.')) return;
-  aeCount = 0;
+  aeCount = 0; aeSeq = 0;
+  subjCount = 0; subjSeq = 0;
   document.getElementById('ae-wrap').querySelectorAll('.ae-card').forEach(c => c.remove());
   document.getElementById('btn-add').style.display = '';
+  document.getElementById('subj-wrap').querySelectorAll('.subj-card').forEach(c => c.remove());
+  document.getElementById('btn-add-subj').style.display = '';
   document.querySelectorAll('input:not([type=file]), textarea, select').forEach(el => {
     if (el.type === 'checkbox' || el.type === 'radio') el.checked = false; else el.value = '';
   });
   document.querySelectorAll('img.img-preview, img.osce-preview').forEach(img => { img.src = ''; img.style.display = 'none'; });
   document.querySelectorAll('.img-ph').forEach(ph => ph.classList.remove('has-img'));
   document.querySelectorAll('.img-ph-ico,.img-ph-txt').forEach(el => el.style.display = '');
-  const today = new Date().toISOString().split('T')[0];
+  const today = _localToday();
   document.getElementById('pd').value = today;
   document.getElementById('pd-end').value = today;
   const memWrap = document.getElementById('member-days-wrap');
@@ -2564,15 +2646,20 @@ function onMergeFilesSelected(event) {
   const files = Array.from(event.target.files); event.target.value = '';
   if (!files.length) return;
   let pending = files.length;
-  files.forEach(file => {
+  const ordered = new Array(files.length).fill(null);
+  files.forEach((file, idx) => {
     const reader = new FileReader();
     reader.onload = e => {
       try {
         const state = _parseJournalFile(e.target.result, file.name);
-        if (!state || !state.v) { alert(file.name + ': 올바른 저장 파일이 아닙니다.'); pending--; if(!pending) renderMergeUI(); return; }
-        _mf.push({ name: file.name, state });
+        if (!state || !state.v) { alert(file.name + ': 올바른 저장 파일이 아닙니다.'); }
+        else { ordered[idx] = { name: file.name, state }; }
       } catch(err) { alert(file.name + ' 읽기 오류: ' + err.message); }
-      pending--; if (!pending) renderMergeUI();
+      pending--;
+      if (!pending) {
+        ordered.forEach(item => { if (item) _mf.push(item); });
+        renderMergeUI();
+      }
     };
     reader.readAsText(file, 'utf-8');
   });
@@ -2598,10 +2685,11 @@ function renderMergeUI() {
       nE + '개 경혈기록',
       isLegacy ? '복원완료 (호환모드)' : 'v40 고정밀',
     ].filter(Boolean).join(' · ');
+    const safeName = _escHtml(f.name);
     return `<div class="mcard">
   <div class="mcard-badge">파일 ${i+1}</div>
   <div class="mcard-info">
-    <div class="mcard-name" title="${f.name}">${f.name}</div>
+    <div class="mcard-name" title="${safeName}">${safeName}</div>
     <div class="mcard-meta">${meta}</div>
   </div>
   <button class="mcard-del" onclick="removeMergeFile(${i})" title="목록에서 제거">✕</button>
@@ -2611,7 +2699,7 @@ function renderMergeUI() {
   // 기준 파일 선택
   const sel = document.getElementById('merge-base-sel');
   const prev = sel.value;
-  sel.innerHTML = _mf.map((f, i) => `<option value="${i}">파일 ${i+1}: ${f.name}</option>`).join('');
+  sel.innerHTML = _mf.map((f, i) => `<option value="${i}">파일 ${i+1}: ${_escHtml(f.name)}</option>`).join('');
   if (prev && parseInt(prev) < _mf.length) sel.value = prev;
 
   // AE 통합 요약
@@ -2636,25 +2724,171 @@ function renderMergeUI() {
   } else { warn.style.display = 'none'; }
 }
 
+function _isAEEmpty(c, hasImg) {
+  if (hasImg) return false;
+  if (!c) return true;
+  return !((c.mer || '').trim() || (c.acu || '').trim() || (c.practitioner || '').trim()
+    || (c.preMethod || '').trim() || (c.preAnatomy || '').trim() || (c.prePrecautions || '').trim()
+    || (c.locProcess || '').trim() || (c.needleDir || '').trim() || (c.needleLength || '').trim()
+    || (c.needleDepth || '').trim() || (c.subcutThickness || '').trim() || (c.deqiText || '').trim()
+    || (c.adverseEvent || '').trim() || (c.usSummary || '').trim());
+}
+
 function executeMerge() {
   if (_mf.length === 0) { alert('파일을 먼저 불러오세요.'); return; }
   const filesToMerge = [..._mf];
-  const baseIdx  = parseInt(document.getElementById('merge-base-sel').value) || 0;
+  const baseIdx  = parseInt(document.getElementById('merge-base-sel').value, 10) || 0;
   const baseFile = filesToMerge[baseIdx] || filesToMerge[0];
   const base     = baseFile.state;
+  const orderedFiles = [baseFile, ...filesToMerge.filter(f => f !== baseFile)];
 
-  // ── STEP 1: 기준 파일을 완전히 적용 (cover·체크리스트·OSCE·성찰 포함) ──
+  // ── STEP 1: 기준 파일 기본 적용 ──
   applyState(base);
 
-  // ── STEP 2: AE 섹션만 초기화하고 모든 파일에서 카드 단위로 무손실 정밀 통합 ──
-  aeCount = 0;
+  // ── STEP 1b: 표지 기본정보 빈 칸 보완 & 실습기간(최소 시작일 ~ 최대 종료일) 자동 산출 ──
+  const allDates = [];
+  orderedFiles.forEach(f => {
+    const inf = f.state._info || {};
+    if (inf.date)    allDates.push(inf.date);
+    if (inf.dateEnd) allDates.push(inf.dateEnd);
+    (f.state.memberDays || []).forEach(d => { if (d && d.date) allDates.push(d.date); });
+    (f.state.obsDays    || []).forEach(d => { if (d && d.date) allDates.push(d.date); });
+  });
+  const validDates = allDates.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  if (validDates.length > 0) {
+    document.getElementById('pd').value     = validDates[0];
+    document.getElementById('pd-end').value = validDates[validDates.length - 1];
+  }
+  ['topic', 'cls', 'grp', 'supervisor', 'author'].forEach(id => {
+    const keyMap = { topic: 'topic', cls: 'section', grp: 'group', supervisor: 'supervisor', author: 'author' };
+    const el = document.getElementById(id);
+    if (el && !el.value.trim()) {
+      for (const f of orderedFiles) {
+        const v = ((f.state._info || {})[keyMap[id]] || '').trim();
+        if (v) { el.value = v; break; }
+      }
+    }
+  });
+
+  // ── STEP 1c: 날짜별 실습 참여자 명단(memberDays) 병합 ──
+  const memberMap = new Map();
+  const mergeArr = (baseArr, addArr, len) => Array.from({ length: len }, (_, i) => {
+    const a = (baseArr && baseArr[i] || '').trim();
+    const b = (addArr  && addArr[i]  || '').trim();
+    return a || b;
+  });
+  orderedFiles.forEach(f => {
+    const mList = Array.isArray(f.state.memberDays) && f.state.memberDays.length
+      ? f.state.memberDays
+      : [];
+    mList.forEach(d => {
+      if (!d) return;
+      const hasAny = (d.practitioners || []).some(v => (v || '').trim())
+        || (d.subjects || []).some(v => (v || '').trim())
+        || (d.observers || []).some(v => (v || '').trim());
+      if (!hasAny && !d.date) return;
+      const key = (d.date || '').trim() || '__nodate__';
+      if (!memberMap.has(key)) {
+        memberMap.set(key, {
+          date:          d.date || '',
+          practitioners: mergeArr(d.practitioners, [], 4),
+          subjects:      mergeArr(d.subjects, [], 3),
+          observers:     mergeArr(d.observers, [], 1),
+        });
+      } else {
+        const cur = memberMap.get(key);
+        cur.practitioners = mergeArr(cur.practitioners, d.practitioners, 4);
+        cur.subjects      = mergeArr(cur.subjects,      d.subjects,      3);
+        cur.observers     = mergeArr(cur.observers,     d.observers,     1);
+      }
+    });
+  });
+  if (memberMap.size > 0) {
+    const mergedMembers = Array.from(memberMap.values()).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    restoreMemberDays({ memberDays: mergedMembers });
+  }
+
+  // ── STEP 1d: 날짜별 관찰자 위생/안전 점검(obsDays) 시술자별 셀 단위 병합 ──
+  const obsMap = new Map();
+  const mergeMatrix = (baseMat, addMat, itemCount) =>
+    Array.from({ length: PRAC_COUNT }, (_, p) =>
+      Array.from({ length: itemCount }, (_, i) => {
+        const bv = baseMat && baseMat[p] ? baseMat[p][i] : null;
+        const av = addMat  && addMat[p]  ? addMat[p][i]  : null;
+        return (bv !== null && bv !== undefined && bv !== '') ? bv : ((av !== null && av !== undefined && av !== '') ? av : null);
+      })
+    );
+  const mergeNote = (a, b) => {
+    const ta = (a || '').trim(), tb = (b || '').trim();
+    if (!ta) return tb;
+    if (!tb || ta.includes(tb)) return ta;
+    return ta + '\n' + tb;
+  };
+  orderedFiles.forEach(f => {
+    let oList = [];
+    if (Array.isArray(f.state.obsDays) && f.state.obsDays.length) {
+      oList = f.state.obsDays;
+    } else if (f.state.scoresByPrac) {
+      oList = [{ date: (f.state._info && f.state._info.date) || '', hygiene: f.state.scoresByPrac.hygiene, safety: f.state.scoresByPrac.safety, hygieneNote: '', safetyNote: '' }];
+    }
+    oList.forEach(d => {
+      if (!d) return;
+      const key = (d.date || '').trim() || '__nodate__';
+      if (!obsMap.has(key)) {
+        obsMap.set(key, {
+          date:        d.date || '',
+          hygiene:     mergeMatrix(d.hygiene, null, HYGIENE_ITEMS.length),
+          hygieneNote: (d.hygieneNote || '').trim(),
+          safety:      mergeMatrix(d.safety,  null, SAFETY_ITEMS.length),
+          safetyNote:  (d.safetyNote  || '').trim(),
+        });
+      } else {
+        const cur = obsMap.get(key);
+        cur.hygiene     = mergeMatrix(cur.hygiene, d.hygiene, HYGIENE_ITEMS.length);
+        cur.hygieneNote = mergeNote(cur.hygieneNote, d.hygieneNote);
+        cur.safety      = mergeMatrix(cur.safety,  d.safety,  SAFETY_ITEMS.length);
+        cur.safetyNote  = mergeNote(cur.safetyNote,  d.safetyNote);
+      }
+    });
+  });
+  if (obsMap.size > 0) {
+    const mergedObs = Array.from(obsMap.values()).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    restoreObsDays({ obsDays: mergedObs });
+  }
+
+  // ── STEP 1e: 섹션 2 피시술자 정보(subjectEntries) 병합 (최대 4명, 이름 기준 중복 방지·빈 필드 보완) ──
+  const mergedSubjects = [];
+  const subjByName = new Map();
+  const isSubjFilled = e => e && Object.values(e).some(v => (v || '').trim());
+  orderedFiles.forEach(f => {
+    const sList = Array.isArray(f.state.subjectEntries) ? f.state.subjectEntries : [];
+    sList.forEach(e => {
+      if (!isSubjFilled(e)) return;
+      const nm = (e.name || '').trim();
+      if (nm && subjByName.has(nm)) {
+        const cur = subjByName.get(nm);
+        Object.keys(e).forEach(k => {
+          if (!(cur[k] || '').trim() && (e[k] || '').trim()) cur[k] = e[k];
+        });
+      } else if (mergedSubjects.length < MAX_SUBJ + 1) {
+        const copy = { ...e };
+        mergedSubjects.push(copy);
+        if (nm) subjByName.set(nm, copy);
+      }
+    });
+  });
+  if (mergedSubjects.length > 0) {
+    _restoreSubjectEntries(mergedSubjects);
+  }
+
+  // ── STEP 2: AE 섹션만 초기화하고 모든 파일에서 카드 단위로 무손실 정밀 통합 (빈 카드 제외) ──
+  aeCount = 0; aeSeq = 0;
   document.getElementById('ae-wrap').querySelectorAll('.ae-card').forEach(c => c.remove());
   document.getElementById('btn-add').style.display = '';
 
   let globalCardIdx = 0;
   const nonAeImgs = {};
 
-  // 비-AE 이미지(OSCE 등): 기준 파일이 최우선으로 덮어씀
   for (const f of filesToMerge) {
     if (f === baseFile) continue;
     Object.entries(f.state.imgs || {}).forEach(([id, src]) => {
@@ -2665,8 +2899,7 @@ function executeMerge() {
     if (!id.startsWith('ae')) nonAeImgs[id] = src;
   });
 
-  // 각 파일의 AE 카드를 순서대로 통합
-  for (const f of filesToMerge) {
+  for (const f of orderedFiles) {
     const fState = f.state;
     const cards = extractAECards(fState);
     if (!cards || cards.length === 0) continue;
@@ -2674,38 +2907,28 @@ function executeMerge() {
     for (let cIdx = 0; cIdx < cards.length; cIdx++) {
       if (globalCardIdx >= MAX_AE) break;
       const cardData = cards[cIdx];
-      const n = globalCardIdx; // 통합 결과에서의 카드 번호
+      const n = globalCardIdx;
 
-      // AE 이미지 수집 — 소스 파일의 cIdx → 통합 결과의 n 번 카드 ID로 매핑
       const cardImgs = {};
       Object.entries(fState.imgs || {}).forEach(([id, src]) => {
-        // 탐혈/자침 사진: ae{cIdx}-iv-ph-{slotIdx} (신형) 또는 ae{cIdx}-iv-ph (구형 → ph-0으로)
         const needleM = id.match(/^ae(\d+)-iv-ph-(\d+)$/);
-        if (needleM && parseInt(needleM[1]) === cIdx) {
-          cardImgs[`ae${n}-iv-ph-${needleM[2]}`] = src;
-        }
+        if (needleM && parseInt(needleM[1], 10) === cIdx) cardImgs[`ae${n}-iv-ph-${needleM[2]}`] = src;
         const needleOld = id.match(/^ae(\d+)-iv-ph$/);
-        if (needleOld && parseInt(needleOld[1]) === cIdx) {
-          cardImgs[`ae${n}-iv-ph-0`] = src;
-        }
-        // 초음파 영상: ae{cIdx}-iv-{t|l}-{slotIdx}
+        if (needleOld && parseInt(needleOld[1], 10) === cIdx) cardImgs[`ae${n}-iv-ph-0`] = src;
         const usM = id.match(/^ae(\d+)-iv-([tl])-(\d+)$/);
-        if (usM && parseInt(usM[1]) === cIdx) {
-          cardImgs[`ae${n}-iv-${usM[2]}-${usM[3]}`] = src;
-        }
-        // 구형 형식: ae{cIdx}-iv-{t|l}
+        if (usM && parseInt(usM[1], 10) === cIdx) cardImgs[`ae${n}-iv-${usM[2]}-${usM[3]}`] = src;
         const oldUsM = id.match(/^ae(\d+)-iv-([tl])$/);
-        if (oldUsM && parseInt(oldUsM[1]) === cIdx) {
-          cardImgs[`ae${n}-iv-${oldUsM[2]}-0`] = src;
-        }
+        if (oldUsM && parseInt(oldUsM[1], 10) === cIdx) cardImgs[`ae${n}-iv-${oldUsM[2]}-0`] = src;
       });
 
-      // renderAECard를 통해 슬롯 동적 생성, Probe/Depth/Gain, 관측조직 8개 층, 이미지 등을 완전 복원
+      if (_isAEEmpty(cardData, Object.keys(cardImgs).length > 0)) continue;
+
       renderAECard(n, cardData, cardImgs);
       globalCardIdx++;
     }
     if (globalCardIdx >= MAX_AE) break;
   }
+  if (globalCardIdx === 0) addAE();
 
   // 비-AE 이미지 복원
   Object.entries(nonAeImgs).forEach(([id, src]) => {
@@ -2732,7 +2955,9 @@ function executeMerge() {
       if (!seen.has(dedupeKey)) { seen.add(dedupeKey); allReflect.push(item); }
     }
   }
+  allReflect.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   restoreReflectRows({ reflectEntries: allReflect });
+  syncPractitionerLabels();
 
   // 통합 후 전체 textarea 높이 재계산
   initAllTaResize();
@@ -2764,7 +2989,7 @@ function initAllTaResize() {
 function rtAutoResize(ta) { taAutoResize(ta); }
 
 // ══ Init ══
-const _todayInit = new Date().toISOString().split('T')[0];
+const _todayInit = _localToday();
 document.getElementById('pd').value = _todayInit;
 document.getElementById('pd-end').value = _todayInit;
 const _restored = checkAutoSave();
@@ -2778,3 +3003,5 @@ syncPractitionerLabels();
 _asTimer = setInterval(autoSave, 30000);
 initAllTaResize();
 </script>
+</body>
+</html>
