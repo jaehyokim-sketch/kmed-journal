@@ -306,12 +306,10 @@ tr.row-muted  td { background:var(--surf-alt); }
   <a class="nav-link" href="#section3"><span class="nav-num">03</span>클로드 베르나르 5단계</a>
   <a class="nav-link" href="#section4"><span class="nav-num">04</span>편집 규격 · 이미지 규칙</a>
   <a class="nav-link" href="#section5"><span class="nav-num">05</span>출처 · 4대 참고문헌</a>
-  <a class="nav-link" href="#section6"><span class="nav-num">06</span>AI 윤리 · 허용·금지</a>
-  <a class="nav-link" href="#section7"><span class="nav-num">07</span>AI 활용 3단계 절차</a>
-  <a class="nav-link" href="#section8"><span class="nav-num">08</span>AI 투명성 기재 양식</a>
-  <a class="nav-link" href="#section9"><span class="nav-num">09</span>5단계 Gate 평가 기준</a>
-  <a class="nav-link" href="#section10"><span class="nav-num">10</span>제출 전 자가점검 (19)</a>
-  <a class="nav-link" href="#section11"><span class="nav-num">11</span>FAQ · 학술 윤리</a>
+  <a class="nav-link" href="#section6"><span class="nav-num">06</span>AI 윤리 · 투명성 기재</a>
+  <a class="nav-link" href="#section7"><span class="nav-num">07</span>5단계 Gate 평가 기준</a>
+  <a class="nav-link" href="#section8"><span class="nav-num">08</span>제출 전 자가점검 (14)</a>
+  <a class="nav-link" href="#section9"><span class="nav-num">09</span>FAQ · 학술 윤리</a>
 
   <div class="sidebar-footer">
     경혈학교실 · 침구의학교실<br>
@@ -460,9 +458,8 @@ tr.row-muted  td { background:var(--surf-alt); }
       <h3>탐구 논문 선정 가이드 및 적합성 평가 기준</h3>
       <p><strong>"클로드 베르나르의 실험적 추론 5단계 분석에는 관찰에서 시작해 명확한 가설을 세우고, 통제된 실험을 통해 이를 검증한 뒤 새로운 후속 가설로 이어지는 가설연역적(Hypothetico-deductive) 실증 논문이 가장 적합"</strong>합니다.</p>
       <ul>
-        <li><strong>가설연역적 실증 논문 선정 시 (매우 우수 자격):</strong> 관찰-가설-통제된 처치(수기/전침 vs Sham/대조군)-정량적 측정(생체지표)-해석이 체계적으로 수반된 실험/임상 연구 논문을 선정하고 5단계 분석을 완결(5/5)한 경우 자가 학습 평가는 <strong>'매우 우수'</strong>로 평가됩니다.</li>
-        <li><strong>비실증 논문 선정 시 상한 적용 (우수 상한):</strong> 단순 문헌고찰, 고전 원전 비교, 종설(Review), 비실증 설문 논문 등은 5단계 형식을 갖추었더라도 <strong>최고 '우수'로 상한이 제한</strong>됩니다. (4/5 충족 시 완화 세칙으로 우수 가능, 3/5 이하는 보통)</li>
-        <li><strong>표준 템플릿(소제목 구조) 활용:</strong> 학과 배포 표준 소제목(<code>1. 연구 질문</code>, <code>2. 실험 조작</code>, <code>3. 측정 지표</code>, <code>4. 핵심 결과</code>, <code>5. 기전 해석 및 한계</code>)을 준용하여 단계 누락을 예방할 수 있습니다.</li>
+        <li><strong>권장 논문 유형:</strong> 통제된 처치(수기/전침 vs Sham/대조군)와 정량적 생체지표 측정이 수반된 실험·임상 실증 논문 (5/5 완결 시 '매우 우수' 자격, 비실증·종설 논문은 최고 '우수' 상한 — 상세는 <a href="#section7" style="color:var(--jade);font-weight:600;">7장 평가 기준</a> 참고).</li>
+        <li><strong>표준 소제목 템플릿 활용:</strong> 학과 배포 표준 소제목(<code>1. 연구 질문</code>, <code>2. 실험 조작</code>, <code>3. 측정 지표</code>, <code>4. 핵심 결과</code>, <code>5. 기전 해석 및 한계</code>)을 준용하면 단계 누락을 예방할 수 있습니다.</li>
       </ul>
     </div>
   </section>
@@ -542,73 +539,52 @@ tr.row-muted  td { background:var(--surf-alt); }
     </div>
   </section>
 
-  <!-- 6. AI 활용 윤리 규범 -->
+  <!-- 6. AI 활용 윤리·절차 및 투명성 기재 (통합) -->
   <section class="doc-section" id="section6">
-    <h2 class="section-h2"><span class="h2-num">6</span>AI 활용 윤리 규범 및 허용·금지 범위</h2>
+    <h2 class="section-h2"><span class="h2-num">6</span>AI 활용 윤리 규범 및 투명성 기재 지침</h2>
 
+    <h3>1. 허용 및 금지 범위</h3>
     <div class="box box-danger">
-      <h3>❌ AI 활용이 엄격히 금지되는 경우 (학술 부정행위)</h3>
+      <h3>❌ AI 활용 금지 행위 (학술 부정행위 · 결격 대상)</h3>
       <ul>
-        <li><strong>대리 작성 (Ghostwriting):</strong> 프롬프트 하나로 학습일지 본문 전체나 특정 섹션 전체를 생성하게 하고 그대로 제출하는 행위</li>
-        <li><strong>AI 생성물 본인 저작 거짓 표시:</strong> AI가 작성한 문장을 자신이 직접 작성한 것처럼 꾸며 제출하는 행위</li>
-        <li><strong>타인 자료의 AI 재가공 표절:</strong> 선배나 동기의 학습일지 텍스트를 AI에 입력하여 번역·어조 변경·패러프레이징하여 제출하는 행위</li>
-        <li><strong>무검증 의료 오정보(환각) 전파:</strong> AI가 지어낸 가짜 한의학 이론, 허위 DOI, 존재하지 않는 경혈 배혈법을 검증 없이 본문에 수록하는 행위</li>
+        <li><strong>대리 작성 (Ghostwriting):</strong> 본문 전체나 특정 섹션 전체를 AI로 생성해 그대로 제출</li>
+        <li><strong>본인 저작 거짓 표시 (D5):</strong> AI가 작성한 문장을 자신이 직접 작성한 것처럼 기만</li>
+        <li><strong>타인 자료 AI 재가공 표절 (D6):</strong> 선배·동기의 학습일지를 AI로 번역·어조 변경·패러프레이징하여 제출</li>
+        <li><strong>무검증 의료 오정보 전파 (D7):</strong> AI 환각(가짜 한의학 이론, 허위 DOI, 존재하지 않는 배혈법)을 검증 없이 수록</li>
       </ul>
     </div>
 
     <div class="box box-success">
-      <h3>✅ AI 활용이 허용되는 합법적 범위 (보조 도구)</h3>
+      <h3>✅ 허용되는 보조 활용 범위</h3>
       <div class="tbl-wrap" style="margin-bottom:0;">
         <table>
           <thead><tr><th style="width:28%;">허용 분야</th><th>적정 활용 가이드라인</th></tr></thead>
           <tbody>
             <tr><td><strong>외국어 논문 번역 지원</strong></td><td>영문 학술 논문 초록(Abstract)이나 난해한 의학 구문의 번역 초안 참조 (본인 감수 필수)</td></tr>
             <tr><td><strong>문법·맞춤법 교정</strong></td><td>학생 본인이 직접 작성한 원고의 띄어쓰기, 오탈자, 어색한 문장 표현 다듬기</td></tr>
-            <tr><td><strong>참고문헌 포맷 정리</strong></td><td>수집한 참고문헌 정보를 Vancouver 등 지정된 학술 규격 양식으로 정렬</td></tr>
-            <tr><td><strong>배경 개념 탐색 보조</strong></td><td>이해가 어려운 생화학/신경과학 용어에 대한 배경 설명 검색 (교과서로 교차 검증 필수)</td></tr>
+            <tr><td><strong>참고문헌 포맷 정리</strong></td><td>수집한 참고문헌 정보를 지정된 4대 학술 규격(Vancouver 등) 양식으로 정렬</td></tr>
+            <tr><td><strong>배경 개념 탐색 보조</strong></td><td>생화학·신경과학 용어의 배경 설명 검색 (교과서·원문 교차 검증 필수)</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-  </section>
 
-  <!-- 7. AI 활용 3단계 절차 -->
-  <section class="doc-section" id="section7">
-    <h2 class="section-h2"><span class="h2-num">7</span>AI 활용 시 올바른 3단계 절차</h2>
-
+    <h3>2. AI 활용 3단계 원칙</h3>
     <div class="box box-info">
-      <h3>Step 1. 학생 본인의 학습과 사고가 먼저</h3>
-      <p><strong>동영상 수강 및 강의록 학습</strong> → <strong>학생 본인의 호기심 및 의문 도출</strong> → <strong>필요한 특정 부분에만 AI 보조 활용</strong> → <strong>최종 검토 및 자기 언어화</strong></p>
+      <ol style="margin:0;padding-left:18px;">
+        <li><strong>본인 사고 우선:</strong> 강의 수강 및 본인 의문 도출 → 필요한 부분에만 AI 보조 → 최종 자기 언어화</li>
+        <li><strong>작업 기록 유지:</strong> 사용 도구·모델명, 입력 프롬프트, 활용 목적, 본인 수정 내역, 적용 위치를 작성 즉시 기록</li>
+        <li><strong>교차 검증 (Fact-check):</strong> AI가 제시한 경혈 위치·학술 논문·DOI가 PubMed 및 교과서에 실재하는지 직접 확인</li>
+      </ol>
     </div>
 
-    <div class="box box-info">
-      <h3>Step 2. 투명하고 구체적인 작업 기록 유지</h3>
-      <ul>
-        <li>사용 소프트웨어 및 정확한 모델명 기록 (예: OpenAI ChatGPT-4o, Anthropic Claude)</li>
-        <li>AI에 입력한 프롬프트 내용 및 질문 목적 기록</li>
-        <li>AI 출력물을 어떻게 검증하고 학생 본인이 어떻게 수정·발전시켰는지 대비 기록</li>
-      </ul>
-    </div>
-
-    <div class="box box-info">
-      <h3>Step 3. 비판적 검증 및 교차 대조 (Fact-check)</h3>
-      <ul>
-        <li>생성형 AI의 <strong>할루시네이션(환각)</strong>으로 인한 거짓 경혈 위치, 가짜 문헌 인용 여부 철저히 확인</li>
-        <li>제시된 학술 논문과 DOI가 실제 PubMed 및 원문 데이터베이스에 존재하는지 직접 확인</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 8. AI 활용 투명성 기재 양식 -->
-  <section class="doc-section" id="section8">
-    <h2 class="section-h2"><span class="h2-num">8</span>AI 활용 투명성 기재 양식 (필수 선언문)</h2>
-
+    <h3>3. AI 활용 투명성 기재 양식 (필수 선언문)</h3>
     <div class="box box-warning">
-      <h3>⚠️ AI 활용 표기 시 주의사항 (투명성 5대 지표 필수)</h3>
-      <p>단순히 "ChatGPT 사용"과 같이 도구 이름만 적거나 프롬프트를 누락하면 <strong>최고 등급이 '우수'로 상한 제한(Gate 4)</strong>되며, AI 활용 정황이 명백함에도 미기재한 경우 즉시 감점 대신 <code>잠정: 우수 (AI 활용 여부 확인 필요)</code>로 소명을 유도하고 기만 확인 시 결격(D4/D5) 처리합니다.<br>아래 5대 지표(도구·모델, 목적, 입력 프롬프트, 수정 내역, 적용 위치)를 투명하게 작성해야 하며, <strong>AI를 전혀 사용하지 않은 경우에도 반드시 <code>[AI 활용 현황: 해당 없음(미사용)]</code>으로 명시</strong>해야 R6 요건을 충족합니다.</p>
+      <h3>⚠️ 투명성 5대 지표 및 미사용 선언</h3>
+      <p>AI를 조금이라도 활용한 경우 <strong>5대 지표(도구·모델명, 목적, 입력 프롬프트, 수정 내역, 적용 위치)</strong>를 모두 기재해야 합니다. 도구명만 적거나 프롬프트를 누락하면 <strong>최고 '우수' 상한(Gate 4)</strong>이 적용되며, AI 활용 정황이 명백함에도 미기재 시 <code>잠정: 우수 (AI 활용 여부 확인 필요)</code>로 소명을 유도하고 기만 확인 시 결격(D4/D5) 처리합니다.<br><strong>AI를 전혀 사용하지 않은 경우에도 반드시 <code>[AI 활용 현황: 해당 없음(미사용)]</code>을 명시</strong>해야 R6 요건을 충족합니다.</p>
     </div>
 
-    <h3>표준 기재 예시 1: AI를 활용한 경우</h3>
+    <h4>표준 기재 예시 1: AI를 활용한 경우</h4>
     <div class="code-block">[4. 출처 및 AI 활용 현황]
 
 1) 참고문헌
@@ -627,19 +603,19 @@ tr.row-muted  td { background:var(--surf-alt); }
     - 입력 프롬프트: "다음 논문 서지사항을 학술지 인용 표준(Vancouver 스타일)으로 변환해줘"
     - 결과 반영: DOI 링크 및 저자 이니셜 표기 오류를 수작업으로 재검증함.</div>
 
-    <h3>표준 기재 예시 2: AI를 전혀 활용하지 않은 경우</h3>
+    <h4>표준 기재 예시 2: AI를 전혀 활용하지 않은 경우</h4>
     <div class="code-block">[4. 출처 및 AI 활용 현황]
 
 1) 참고문헌
 [1] ...
 
 2) AI 활용 선언
-- AI 활용 현황: 본 학습일지 작성 과정에서 일체의 생성형 AI 도구를 활용하지 않았으며, 전 내용을 직접 교재와 원저 논문을 열람하여 자필 작성 및 편집하였음을 선언합니다.</div>
+- AI 활용 현황: 해당 없음(미사용). 본 학습일지 작성 과정에서 일체의 생성형 AI 도구를 활용하지 않았으며, 전 내용을 직접 교재와 원저 논문을 열람하여 작성·편집하였음을 선언합니다.</div>
   </section>
 
-  <!-- 9. 평가 기준 및 등급 판정 -->
-  <section class="doc-section" id="section9">
-    <h2 class="section-h2"><span class="h2-num">9</span>평가 기준 및 등급 판정 절차 (5단계 Gate 관문 체계)</h2>
+  <!-- 7. 평가 기준 및 등급 판정 -->
+  <section class="doc-section" id="section7">
+    <h2 class="section-h2"><span class="h2-num">7</span>평가 기준 및 등급 판정 절차 (5단계 Gate 관문 체계)</h2>
 
     <div class="box box-danger">
       <h3>5단계 관문(Gate) 순차 판정 원칙</h3>
@@ -655,10 +631,10 @@ tr.row-muted  td { background:var(--surf-alt); }
             <td><strong>⭐ 매우 우수</strong></td>
             <td><span class="badge badge-success">5 / 5점</span></td>
             <td>
-              • <strong>우수(4/5)의 모든 요건(R1~R6)을 완벽히 충족</strong>한 학생 중 선정<br>
-              • <strong>[필수 관문 1]</strong> 「3️⃣ 요약 및 토론」 <strong>AI 미사용 학생 본인 직접 작성 표기 완료 및 독자적 고찰(가설/비교표/임상 비판) 입증</strong><br>
-              • <strong>[필수 관문 2]</strong> <strong>가설연역적 실증 논문 기준 충족 및 클로드 베르나르 5단계 탐구 완결(5/5)</strong><br>
-              • <strong>[필수 관문 3]</strong> 필수·우선순위 상용경혈 학습 충실도 <strong>90% 이상</strong> + 직전 차수 피드백 반영 발전<br>
+              • <strong>우수 요건(R1~R6) 완비</strong> + <strong>Gate 3 3대 필수 관문</strong> 모두 통과:<br>
+              &nbsp;&nbsp;① 「3. 요약 및 토론」 AI 미사용 본인 직접 작성 표기 및 독자적 고찰(가설·비교표·임상 비판) 입증<br>
+              &nbsp;&nbsp;② 가설연역적 실증 논문 선정 및 클로드 베르나르 5단계 완결(5/5)<br>
+              &nbsp;&nbsp;③ 필수·우선순위 상용경혈 학습 충실도 <strong>90% 이상</strong> + 직전 차수 피드백 반영 발전<br>
               <small>*(교수자의 최종 정성 평가로 확정)*</small>
             </td>
           </tr>
@@ -666,24 +642,24 @@ tr.row-muted  td { background:var(--surf-alt); }
             <td><strong>👍 우수</strong></td>
             <td><span class="badge badge-success">4 / 5점</span></td>
             <td>
-              • <strong>6대 요건(R1~R6)을 모두 충족</strong>한 학습일지 (상용경혈 80% 이상, 10쪽 이상 성실 분량, AI 활용 투명 기재)<br>
-              • <strong>[형성평가 완화 세칙]</strong> 5단계 분석 충족도가 4/5이더라도 기본 요건(R1 기본구조, R2 분량 10쪽 이상, R4 성찰, R5 출처)이 충실하면 <strong>우수 등급 유연 부여</strong> (피드백으로 보완 권고)
+              • <strong>6대 우수 요건(R1~R6) 모두 충족</strong><br>
+              • <strong>[형성평가 완화 세칙]</strong> 5단계 분석이 4/5이더라도 R1·R2(10쪽 이상)·R4·R5가 충실하면 우수 등급 유연 부여 (피드백으로 보완 권고)
             </td>
           </tr>
           <tr class="row-amber">
             <td><strong>😐 보통</strong></td>
             <td><span class="badge badge-warning">3 / 5점</span></td>
-            <td>• 기본 형식은 갖추었으나 6대 우수 요건 중 일부 미충족 (5단계 3/5 이하·단순 요약, 상용경혈 70~80%, 단순 소감 나열, AI 기재 불투명 등)</td>
+            <td>• 기본 형식은 갖추었으나 R1~R6 중 일부 미충족 (5단계 3/5 이하·단순 요약, 상용경혈 70~80%, 단순 소감 나열 등)</td>
           </tr>
           <tr class="row-danger">
             <td><strong>😞 미흡</strong></td>
             <td><span class="badge badge-danger">≤ 2 / 5점</span></td>
-            <td>• <strong>8대 결격 사유(D1~D8) 중 단 하나라도 해당</strong>하는 경우 (출처 누락·5쪽 미만·허위 출처·무단 표절·AI 미기재/기만·필수 섹션 2개 이상 누락 등)</td>
+            <td>• <strong>8대 결격 사유(D1~D8)</strong> 중 1개 이상 해당 또는 필수·우선순위 상용경혈 학습률 <strong>70% 미만</strong></td>
           </tr>
           <tr class="row-muted">
             <td><strong>❌ 미제출</strong></td>
             <td><span class="badge badge-danger">0점</span></td>
-            <td>• 공지된 주차별 마감 기한(일요일 23:59)까지 미제출한 경우</td>
+            <td>• 공지된 주차별 마감 기한(일요일 23:59)까지 미제출</td>
           </tr>
         </tbody>
       </table>
@@ -712,117 +688,77 @@ tr.row-muted  td { background:var(--surf-alt); }
         <thead><tr><th style="width:10%;">코드</th><th style="width:24%;">요건 명칭</th><th>충족 기준 및 점검 포인트</th></tr></thead>
         <tbody>
           <tr><td><span class="badge badge-success">R1</span></td><td><strong>섹션 구성</strong></td><td>①수업요약, ②자가학습, ③요약및토론, ④출처및AI표기의 4대 섹션이 모두 존재함</td></tr>
-          <tr><td><span class="badge badge-success">R2</span></td><td><strong>수업 요약의 질 및<br>상용경혈 학습도</strong></td><td>동영상 강의를 자기 언어화하여 10쪽 이상 성실히 체계화하고, 해당 경맥 <strong>필수·우선순위 상용경혈 80% 이상</strong> 포함 (90%↑ 매우우수, 80%~90% 우수, 70%~80% 보통, 70%↓ 미흡)</td></tr>
-          <tr><td><span class="badge badge-success">R3</span></td><td><strong>탐구 학습의 질</strong></td><td>학술 논문 1편 이상에 <strong>클로드 베르나르 5단계 분석법</strong> 적용 (가설연역적 실증 논문 5/5 완결 시 매우 우수 자격, 4/5 완화 세칙 적용, 비실증 논문은 최고 '우수' 상한)</td></tr>
-          <tr><td><span class="badge badge-success">R4</span></td><td><strong>토론 및 성찰</strong></td><td>수업과 탐구를 통합해 과학적·비판적 소견과 후속 질문을 독자적으로 개진하고, <strong>본인 직접 작성 사실</strong>을 명시적으로 표기함</td></tr>
-          <tr><td><span class="badge badge-success">R5</span></td><td><strong>출처 및 참고문헌</strong></td><td><strong>본문에 부합하는 참고문헌 양식 4종 준수</strong> (오직 서지 4종 준수 여부만 등급 판정에 반영, 기타 편집 형식 미흡은 피드백 권고)</td></tr>
-          <tr><td><span class="badge badge-success">R6</span></td><td><strong>AI 활용 투명성</strong></td><td>[AI 활용 현황]에 5대 지표(도구, 목적, 프롬프트, 수정내역, 위치)를 완비했거나 '미사용'을 명시함</td></tr>
+          <tr><td><span class="badge badge-success">R2</span></td><td><strong>수업 요약의 질 및<br>상용경혈 학습도</strong></td><td>동영상 강의를 자기 언어화하여 <strong>10쪽 이상</strong> 성실히 체계화하고, 「경혈학 상용경혈 필수·우선순위 표기본」(세계중의학본과교육표준 130혈·교육과정 정경혈 235혈 기반) 해당 경맥 커버리지 <strong>80% 이상</strong> 달성<br><small>• 90% 이상: 매우 우수 · 80~90% 미만: 우수(R2 충족) · 70~80% 미만: 보통 · 70% 미만: 미흡</small></td></tr>
+          <tr><td><span class="badge badge-success">R3</span></td><td><strong>탐구 학습의 질</strong></td><td>학술 논문 1편 이상에 클로드 베르나르 5단계 분석 적용 (실증 논문 5/5: 매우 우수 자격 · 4/5: 완화 세칙으로 우수 가능 · 3/5 이하: 보통)</td></tr>
+          <tr><td><span class="badge badge-success">R4</span></td><td><strong>토론 및 성찰</strong></td><td>수업과 탐구를 통합해 비판적 소견과 교수자 학술 질문을 독자적으로 개진하고 본인 직접 작성 확인을 표기함</td></tr>
+          <tr><td><span class="badge badge-success">R5</span></td><td><strong>출처 및 참고문헌</strong></td><td>본문에 부합하는 <strong>4대 참고문헌 양식 준수</strong> (기타 편집 규격 미흡은 등급 강등 없이 피드백 권고)</td></tr>
+          <tr><td><span class="badge badge-success">R6</span></td><td><strong>AI 활용 투명성</strong></td><td>[AI 활용 현황]에 5대 지표(도구, 목적, 프롬프트, 수정내역, 위치) 완비 또는 '미사용' 명시</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>4. Gate 4 상한선 적용 기준 (최고 '우수'로 제한)</h3>
+    <h3>4. Gate 4 상한선 적용 (최고 '우수') 및 CopyKiller 검증</h3>
     <div class="box box-warning">
-      <p>다른 요건을 모두 충족했더라도 아래 <strong>4가지 중 하나라도 해당</strong>하면 부여 가능한 최고 등급은 <strong>'우수(4/5)'로 상한 제한</strong>되며 '매우 우수(5/5)'는 부여되지 않습니다.</p>
+      <p>R1~R6를 모두 충족했더라도 아래 <strong>4가지 중 1개 이상 해당</strong>하면 최고 등급이 <strong>'우수(4/5)'로 제한</strong>됩니다.</p>
       <ul>
-        <li><strong>타인 학습일지 참고:</strong> 선배나 동료의 학습일지를 참고해 확장한 경우 (최초 작성자 학번·성명 출처 표기 시 최고 '우수', 출처 미표기 시 즉시 D3 '미흡').</li>
-        <li><strong>비실증 논문 선정:</strong> 단순 문헌고찰, 고전 원전 비교, 종설(Review), 비실증 설문 논문 등을 선정한 경우 (5단계 형식을 갖추었더라도 최고 '우수' 상한).</li>
-        <li><strong>「요약 및 토론」 본인 직접 작성 미선언:</strong> AI 미사용 본인 직접 작성 확인 표기가 누락되었거나 AI 생성 정황이 있는 경우.</li>
-        <li><strong>AI 세부 내역 미기재:</strong> AI 도구명만 기재하고 활용 목적·프롬프트·수정 내역 등 5대 지표가 불충분한 경우.</li>
+        <li><strong>타인 학습일지 참고:</strong> 선배·동료 학습일지를 참고·확장한 경우 (최초 작성자 학번·성명 출처 표기 시 최고 '우수', 미표기 시 즉시 D3 '미흡')</li>
+        <li><strong>비실증 논문 선정:</strong> 문헌고찰·고전 원전 비교·종설(Review)·비실증 설문 논문을 선정한 경우</li>
+        <li><strong>「요약 및 토론」 본인 직접 작성 미선언:</strong> AI 미사용 확인 표기 누락 또는 AI 생성 정황 확인 시</li>
+        <li><strong>AI 세부 내역 미기재:</strong> 도구명만 적고 목적·프롬프트·수정 내역 등 5대 지표가 불충분한 경우</li>
       </ul>
-    </div>
-
-    <h3>5. 필수·우선순위 상용경혈 학습 충실도 기준 (R2)</h3>
-    <div class="box box-info">
-      <p><strong>「경혈학 상용경혈 필수·우선순위 표기본」</strong>(세계중의학본과교육표준 130개 상용혈 및 교육과정 반영 정경혈 235혈)에 기반하여, 해당 경맥 범위의 필수·우선순위 경혈 포함율을 평가합니다.</p>
-      <div class="tbl-wrap" style="margin-bottom:0;">
-        <table>
-          <thead><tr><th style="width:24%;">달성률 (커버리지)</th><th style="width:20%;">해당 등급</th><th>세부 평가 기준</th></tr></thead>
-          <tbody>
-            <tr class="row-jade"><td><strong>90% 이상</strong></td><td><span class="badge badge-success">매우 우수</span></td><td>핵심 필수·우선순위 상용경혈을 망라하고 골도분촌, 해부구조, 임상응용을 탁월하게 정리</td></tr>
-            <tr><td><strong>80% ~ 90% 미만</strong></td><td><span class="badge badge-success">우수 (R2 충족)</span></td><td>주요 필수·우선순위 경혈을 성실하게 대부분 포함하여 기준 요건 충족</td></tr>
-            <tr class="row-amber"><td><strong>70% ~ 80% 미만</strong></td><td><span class="badge badge-warning">보통</span></td><td>기본 경맥 흐름은 정리되었으나 필수·우선순위 경혈 중 다수 누락</td></tr>
-            <tr class="row-danger"><td><strong>70% 미만</strong></td><td><span class="badge badge-danger">미흡</span></td><td>해당 범위의 핵심 필수·우선순위 경혈 정리가 현저히 결여됨</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <h3>6. CopyKiller 표절 검증 연계 안내</h3>
-    <div class="box box-danger">
-      <p>원광대학교 중앙도서관에서는 재학생에게 <strong>카피킬러(CopyKiller, <a href="https://wku.copykiller.com/" target="_blank" style="color:var(--danger);">https://wku.copykiller.com/</a>)</strong> 표절 검사 서비스를 무료로 제공합니다. AI 대리 작성이나 표기 누락 정황이 의심되는 제출물은 전산 표절 검사를 실시하며, 표기 내역과 실제 유사도 간 괴리가 확인될 경우 결격(D4/D5) 처리될 수 있습니다.</p>
+      <p style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--amber-bd);font-size:12.5px;"><strong>※ CopyKiller 표절 검증 연계:</strong> 원광대학교 중앙도서관 무료 제공 <a href="https://wku.copykiller.com/" target="_blank" style="color:var(--amber);font-weight:600;">카피킬러(wku.copykiller.com)</a>를 통해 AI 대리 작성·표기 누락 의심 제출물을 전산 검증하며, 표기 내역과 유사도 간 괴리 확인 시 D4/D5 결격 처리될 수 있습니다.</p>
     </div>
   </section>
 
-  <!-- 10. 체크리스트 -->
-  <section class="doc-section" id="section10">
-    <h2 class="section-h2"><span class="h2-num">10</span>제출 전 최종 자가점검 체크리스트</h2>
-    <p>제출 버튼을 누르기 전, 다음 19개 항목을 반드시 점검하십시오.</p>
+  <!-- 8. 체크리스트 -->
+  <section class="doc-section" id="section8">
+    <h2 class="section-h2"><span class="h2-num">8</span>제출 전 최종 자가점검 체크리스트 (14항목)</h2>
+    <p>제출 버튼을 누르기 전, 핵심 14개 항목을 반드시 점검하십시오.</p>
 
-    <h3>[A] 기본 형식 및 규격</h3>
+    <h3>[A] 기본 형식 및 편집 규격</h3>
     <ul class="checklist">
-      <li><input type="checkbox"><span>파일명이 <code>[차수]_[이름]_[학번]_[경맥명 또는 학습주제].pdf</code> 형식(차수 앞 0 생략, 재제출 시 <code>_최종</code>)으로 바르게 작성되었는가?</span></li>
+      <li><input type="checkbox"><span>파일명이 <code>[차수]_[이름]_[학번]_[경맥명 또는 학습주제].pdf</code> 형식(차수 앞 0 생략, 수정 재제출 시 <code>_최종</code>)으로 작성되었는가?</span></li>
       <li><input type="checkbox"><span>본문 머리표(차수/주제·성명·학번)에서 템플릿 예시를 지우고 본인 정보로 정확히 입력하였는가?</span></li>
-      <li><input type="checkbox"><span>한글(HWP)이나 워드(DOCX)가 아닌 <strong>단일 PDF 파일</strong>로 변환하였는가?</span></li>
-      <li><input type="checkbox"><span>전체 분량이 10쪽 이상으로 성실하게 작성되었는가? (5쪽 미만은 D1 결격)</span></li>
-      <li><input type="checkbox"><span>본문 10pt, 제목 12pt Bold, 줄간격(한글 150%, 워드 1.0배) 편집 기준을 준수했는가?</span></li>
-      <li><input type="checkbox"><span>모든 삽입 이미지의 크기가 1/4페이지 이내이며 하단에 출처가 적혀 있는가?</span></li>
+      <li><input type="checkbox"><span><strong>단일 PDF 파일</strong>이며 전체 분량이 <strong>10쪽 이상</strong>인가? (5쪽 미만 D1 결격)</span></li>
+      <li><input type="checkbox"><span>편집 규격(본문 10pt, 제목 12pt Bold, 줄간격 한글 150%/워드 1.0배)과 이미지 기준(1/4페이지 이내·하단 출처 명시)을 지켰는가?</span></li>
     </ul>
 
-    <h3>[B] 내용 구성 및 5단계 탐구학습 (클로드 베르나르)</h3>
+    <h3>[B] 내용 구성 및 5단계 탐구학습</h3>
     <ul class="checklist">
       <li><input type="checkbox"><span>4대 필수 섹션(수업 요약, 자가 학습, 요약 및 토론, 출처 및 AI)이 모두 포함되었는가?</span></li>
-      <li><input type="checkbox"><span>동영상 강의 내용을 본인의 언어로 재구성하고, 해당 경맥 <strong>필수·우선순위 상용경혈을 80% 이상</strong>(매우 우수 90% 이상) 포함하였는가?</span></li>
-      <li><input type="checkbox"><span><strong>① 연구 질문</strong>: 명확하고 검증 가능한 가설/의문이 도출되었는가?</span></li>
-      <li><input type="checkbox"><span><strong>② 실험 조작</strong>: 독립 변인과 처치군/대조군 조건이 기술되었는가?</span></li>
-      <li><input type="checkbox"><span><strong>③ 측정 지표</strong>: 종속 변인과 정량적 평가 도구가 제시되었는가?</span></li>
-      <li><input type="checkbox"><span><strong>④ 연구 결과</strong>: 통계 유의성(p값)과 정량 데이터가 분석되었는가?</span></li>
-      <li><input type="checkbox"><span><strong>⑤ 기전 해석</strong>: 신경생리학적 메커니즘과 연구 한계가 고찰되었는가?</span></li>
-      <li><input type="checkbox"><span>「3. 요약 및 토론」에 비판적 시각과 함께 <strong>본인 직접 작성(AI 미사용) 확인 표기</strong>를 완료하였는가?</span></li>
+      <li><input type="checkbox"><span>강의를 자기 언어화하고 해당 경맥 <strong>필수·우선순위 상용경혈 80% 이상</strong>(매우 우수 90% 이상)을 포함하였는가?</span></li>
+      <li><input type="checkbox"><span>가설연역적 실증 논문을 선정하고 <strong>클로드 베르나르 5단계</strong>(①질문 ②조작 ③측정 ④결과 ⑤기전 해석·한계)를 빠짐없이 분석하였는가?</span></li>
+      <li><input type="checkbox"><span>「3. 요약 및 토론」에 비판적 고찰과 <strong>본인 직접 작성(AI 미사용) 확인 표기</strong>를 완료하였는가?</span></li>
       <li><input type="checkbox"><span>「3.3. 교수자에게 드리는 학술 질문」에 템플릿 안내문구를 지우고 본인 질문을 기재하였는가?</span></li>
     </ul>
 
-    <h3>[C] 출처 표기 및 AI 투명성 (결격 사유 방지)</h3>
+    <h3>[C] 출처 표기 및 AI 투명성 (결격 방지)</h3>
     <ul class="checklist">
-      <li><input type="checkbox"><span>본문의 모든 인용문에 <code>[1]</code> 어깨번호를 달고 4대 참고문헌 양식에 맞추었는가?</span></li>
-      <li><input type="checkbox"><span>AI를 조금이라도 썼다면 <strong>[도구·모델명, 목적, 프롬프트, 수정내역, 위치]</strong>를 적었는가?</span></li>
-      <li><input type="checkbox"><span>AI를 전혀 쓰지 않았다면 <strong>[AI 활용 현황: 해당 없음(미사용)]</strong>을 선언했는가?</span></li>
-      <li><input type="checkbox"><span>AI가 제시한 의학 정보와 DOI가 실재하는지 교차 검증(Fact-check)을 완료했는가?</span></li>
+      <li><input type="checkbox"><span>본문 모든 인용문에 <code>[1]</code> 어깨번호를 달고 4대 참고문헌 양식에 맞추었는가?</span></li>
+      <li><input type="checkbox"><span>AI를 활용한 경우 <strong>5대 지표(도구·모델명, 목적, 프롬프트, 수정내역, 적용위치)</strong>를 빠짐없이 기재하였는가?</span></li>
+      <li><input type="checkbox"><span>AI를 전혀 쓰지 않은 경우 <strong>[AI 활용 현황: 해당 없음(미사용)]</strong>을 선언하였는가?</span></li>
+      <li><input type="checkbox"><span>AI가 제시한 의학 정보와 DOI가 실제 PubMed·교재에 존재하는지 교차 검증(Fact-check)을 마쳤는가?</span></li>
+      <li><input type="checkbox"><span>타인·선배 자료를 참고한 경우 최초 작성자의 학번·성명 출처를 명시하였는가?</span></li>
     </ul>
   </section>
 
-  <!-- 11. FAQ -->
-  <section class="doc-section" id="section11">
-    <h2 class="section-h2"><span class="h2-num">11</span>자주 묻는 질문 (FAQ) 및 학술 윤리</h2>
+  <!-- 9. FAQ -->
+  <section class="doc-section" id="section9">
+    <h2 class="section-h2"><span class="h2-num">9</span>자주 묻는 질문 (FAQ) 및 학술 윤리</h2>
 
     <div class="faq-item">
       <strong class="q">Q1. 5단계 분석법에서 1개 단계(예: 측정 지표)가 논문에 뚜렷하지 않아 4개만 채웠는데 감점되나요?</strong>
-      <p>A. 형성평가 완화 세칙에 따라 전체 보고서 완성도(10쪽 이상 분량, 충실한 성찰, 완벽한 출처)가 뒷받침된다면 기계적으로 '보통'으로 강등하지 않고 <strong>'우수' 등급으로 유연하게 인정</strong>됩니다. 다만, 다음 회차에서는 실험·임상 논문을 선정하고 표준 소제목 템플릿을 활용하시기 바랍니다.</p>
+      <p>A. 형성평가 완화 세칙에 따라 전체 완성도(10쪽 이상, 충실한 성찰, 완벽한 출처)가 뒷받침된다면 기계적으로 '보통'으로 강등하지 않고 <strong>'우수' 등급으로 유연하게 인정</strong>됩니다. 다음 회차에서는 실험·임상 실증 논문과 표준 소제목 템플릿을 활용하시기 바랍니다.</p>
     </div>
 
     <div class="faq-item">
-      <strong class="q">Q2. '매우 우수(5/5)' 등급은 어떤 기준으로 선발되나요?</strong>
-      <p>A. Gate 2 '우수(R1~R6)' 요건을 모두 충족한 학생 중 <strong>Gate 3의 3대 필수 관문</strong> — ①「요약 및 토론」 AI 미사용 본인 직접 작성 선언 및 독자적 고찰 입증, ② 가설연역적 실증 논문 선정 및 5단계 완결(5/5), ③ 해당 경맥 필수·우선순위 상용경혈 학습률 90% 이상 — 을 모두 통과하고, 직전 차수 교수자 피드백을 충실히 반영하여 학술 성취도가 발전한 학생에게 교수자의 최종 정성 평가로 부여됩니다.</p>
+      <strong class="q">Q2. 맞춤법 검사기나 ChatGPT로 문장 1~2줄만 다듬은 경우에도 AI 활용을 적어야 하나요?</strong>
+      <p>A. <strong>네, 반드시 적어야 합니다.</strong> AI 연구윤리의 핵심은 분량이 아니라 '투명성'입니다. 단 1문장을 교정했더라도 사용 도구와 목적(문법 교정) 등 5대 지표를 간략히 기재하십시오.</p>
     </div>
 
     <div class="faq-item">
-      <strong class="q">Q3. 맞춤법 검사기나 ChatGPT로 문장 다듬기만 한 경우에도 AI 활용을 적어야 하나요?</strong>
-      <p>A. <strong>네, 반드시 적어야 합니다.</strong> AI 연구윤리의 핵심은 분량이 아니라 '투명성'입니다. 단 1문장을 교정했더라도 사용 도구와 목적(문법 교정)을 기재하십시오.</p>
-    </div>
-
-    <div class="faq-item">
-      <strong class="q">Q4. AI를 전혀 쓰지 않았는데도 AI 항목을 작성해야 하나요?</strong>
-      <p>A. 네. <code>[AI 활용 현황: 해당 없음(미사용)]</code>이라고 1줄 명시해야 합니다. 이를 누락하면 채점 과정에서 AI 사용 여부가 불분명하여 R6 요건 미충족으로 처리될 수 있습니다.</p>
-    </div>
-
-    <div class="faq-item">
-      <strong class="q">Q5. 다른 학생이나 선배의 이전 학습일지를 인용해도 되나요?</strong>
-      <p>A. 참고는 가능하지만 <strong>최초 작성자의 학번과 이름을 명확히 인용 표기</strong>해야 합니다. 출처 없이 사용하면 D3(무단 인용, 미흡)이며, 출처를 밝혔더라도 타인 자료 기반 보고서는 최고 등급이 '우수'로 제한됩니다.</p>
-    </div>
-
-    <div class="faq-item">
-      <strong class="q">Q6. 이미 제출한 학습일지를 수정해서 다시 제출하면 파일명은 어떻게 처리되나요?</strong>
-      <p>A. 마감 기한 내 수정본을 재제출할 때는 파일명 끝에 <code>_최종</code>을 붙여 제출하는 것을 권장합니다(예: <code>6차_홍길동_20240001_독맥_최종.pdf</code>). 같은 차수·학번·주제의 파일이 여러 개 접수된 경우 평가 전 파일명 표준화 단계에서 수정 시각이 가장 최근인 파일에 <code>_최종</code>이 자동 부여되며, 평가 엔진은 이전본을 건너뛰고 <code>_최종</code> 본을 채점합니다.</p>
+      <strong class="q">Q3. 선배나 동기의 이전 학습일지를 참고해서 작성해도 되나요?</strong>
+      <p>A. 참고는 가능하지만 <strong>최초 작성자의 학번과 성명을 반드시 출처로 명시</strong>해야 합니다. 출처 없이 사용하면 D3(무단 인용, 미흡)이며, 출처를 밝혔더라도 타인 자료 기반 보고서는 Gate 4에 따라 최고 등급이 '우수'로 제한됩니다.</p>
     </div>
 
     <div class="box box-indigo" style="margin-top:28px;">
